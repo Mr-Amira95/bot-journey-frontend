@@ -1,0 +1,285 @@
+Build a premium, highly interactive homepage for a B2B SaaS company named "BotJourney".
+
+### 🎯 Product Context
+
+BotJourney is a data intelligence platform that:
+
+* Integrates with Databricks
+* Transforms raw company data into real-time dashboards
+* Provides an AI assistant that allows employees to ask questions about company data
+* Offers a custom-built frontend dashboard experience
+* Can extend to mobile applications
+
+This is NOT a typical corporate website. It should feel like a **live product experience**.
+
+---
+
+# 🌐 Technical Requirements
+
+### Framework & Stack
+
+* Use React (Next.js preferred)
+* Use Tailwind CSS
+* Use Framer Motion for animations
+* Use modern component-based architecture
+
+---
+
+# 🎨 Design System
+
+### Colors
+
+* Primary Orange: #fd7112
+* Primary Blue: #1474aa
+* Support both Light & Dark mode
+
+### Theme Behavior
+
+* Detect system default theme (light/dark) automatically
+* Provide manual toggle (smooth animated transition)
+
+---
+
+# 🌍 Language Support
+
+* Support:
+
+  * English (LTR)
+  * Arabic (RTL)
+* Automatically detect browser language
+* Provide toggle switch
+* Ensure full RTL layout support (not just text flipping)
+
+---
+
+# ⚡ Core Experience Concept
+
+The homepage should feel like:
+👉 A **live data dashboard**
+👉 Constant motion, flowing data, transitions
+👉 AI + Analytics + Real-time insights
+
+Avoid static sections. Everything should feel alive.
+
+---
+
+# ⏳ Immersive Loading Experience
+
+Create a **full-screen animated loader** before the homepage appears:
+
+### Loader Concept:
+
+* Simulate "data streaming"
+* Animated charts loading (line charts, bars, numbers counting up)
+* Floating metrics appearing (Revenue, Users, Ops data)
+* AI typing effect: “Analyzing data…”, “Generating insights…”
+* Smooth transition into homepage (no hard cut)
+
+---
+
+# 🏠 Homepage Structure
+
+## 1. Hero Section (Full Screen)
+
+### Content:
+
+* Headline:
+  "Turn Your Data Into Instant Decisions"
+* Subheadline:
+  "Live dashboards, AI-powered answers, and fully customized data experiences."
+
+### Visual:
+
+* Animated dashboard in background (charts updating in real-time)
+* Floating widgets (KPIs, graphs)
+
+### Animations:
+
+* Numbers counting up
+* Graph lines moving
+* Subtle parallax movement
+
+### CTA:
+
+* "Book a Demo"
+* "See How It Works"
+
+---
+
+## 2. Live Dashboard Showcase Section
+
+### Concept:
+
+Simulate a real dashboard UI
+
+### Elements:
+
+* Charts (line, bar, pie)
+* Filters
+* Switching data views
+* Animated transitions between datasets
+
+### Behavior:
+
+* Auto-play transitions (like a demo)
+* Hover interactions
+
+---
+
+## 3. AI Assistant Section
+
+### Concept:
+
+Show a chat interface
+
+### Features:
+
+* Typing animation
+* Example queries:
+
+  * "What were yesterday’s sales?"
+  * "Which branch is underperforming?"
+
+### Response:
+
+* AI responds with:
+
+  * Text
+  * Mini charts
+  * Insights
+
+---
+
+## 4. How It Works (Animated Flow)
+
+### Steps:
+
+1. Connect Data
+2. Transform via Databricks
+3. Visualize
+4. Ask AI
+
+### Animation:
+
+* Flowing lines connecting steps
+* Data moving through pipeline
+
+---
+
+## 5. Use Cases Section
+
+### Cards:
+
+* Operations
+* Finance
+* HR
+* Customer Experience
+
+### Animation:
+
+* Hover expands card
+* Background transitions
+
+---
+
+## 6. Mobile Experience Section
+
+### Visual:
+
+* Phone mockup
+* Dashboard inside mobile screen
+
+### Animation:
+
+* Scroll triggers phone interaction
+* UI transitions inside device
+
+---
+
+## 7. Why BotJourney
+
+### Content:
+
+* Fast implementation
+* Fully customized UI
+* AI-powered insights
+
+### Visual:
+
+* Animated icons
+* Micro-interactions
+
+---
+
+## 8. Final CTA Section
+
+### Content:
+
+* "Start your data journey today"
+
+### Animation:
+
+* Glowing button
+* Subtle motion background
+
+---
+
+# ✨ Animation Guidelines
+
+* Use smooth easing (no abrupt motion)
+* Add micro-interactions everywhere:
+
+  * Hover
+  * Scroll
+  * Click
+* Use scroll-based animations
+* Use subtle glowing effects (especially in dark mode)
+
+---
+
+# 📊 Dashboard Components
+
+Use realistic analytics UI:
+
+* Line charts
+* Bar charts
+* Pie charts
+* KPI cards
+* Tables
+
+These should feel like real enterprise dashboards.
+
+---
+
+# 🧠 UX Principles
+
+* Fast loading after initial animation
+* Clean layout despite heavy motion
+* Clear CTAs
+* Prioritize storytelling
+
+---
+
+# 🚀 Output Expectation
+
+Generate:
+
+* Full React page (componentized)
+* Clean, scalable structure
+* Ready-to-run UI
+* Include dummy data for dashboards
+* Fully responsive
+
+---
+
+# ⚠️ Important Notes
+
+* Avoid generic corporate design
+* Avoid static sections
+* Focus on:
+  👉 Motion
+  👉 Data visualization
+  👉 AI interaction feel
+
+This homepage should feel like:
+"A live window into a company's data intelligence system"

@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "BotJourney Homepage"
+version = "1.0.0"
+id = "artifacts/botjourney"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23803
+
+[services.development]
+run = "pnpm --filter @workspace/botjourney run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/botjourney", "run", "build" ]
+publicDir = "artifacts/botjourney/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23803"
+BASE_PATH = "/"
