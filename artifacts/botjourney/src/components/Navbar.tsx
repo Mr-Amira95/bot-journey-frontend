@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
-import { Moon, Sun, Menu, X } from "lucide-react";
+import { useStyle } from "@/context/StyleContext";
+import { Moon, Sun, Menu, X, Sparkles, Building2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export function Navbar() {
@@ -9,6 +10,8 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { language, setLanguage, t } = useLanguage();
   const { theme, setTheme } = useTheme();
+  const { style, setStyle } = useStyle();
+  const isAurora = style === "aurora";
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -28,6 +31,11 @@ export function Navbar() {
       ? window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
       : theme;
 
+  const accentColor = isAurora ? "#a855f7" : "#fd7112";
+  const accentGlow = isAurora
+    ? "rgba(168,85,247,0.4)"
+    : "rgba(253,113,18,0.4)";
+
   return (
     <>
       <nav
@@ -39,7 +47,6 @@ export function Navbar() {
         data-testid="navbar"
       >
         <div className="container mx-auto px-4 md:px-8 flex items-center justify-between">
-          {/* Logo */}
           <a href="#" className="flex items-center gap-2.5">
             <img
               src={`${import.meta.env.BASE_URL}logo.png`}
@@ -47,11 +54,10 @@ export function Navbar() {
               className="h-8 w-auto"
             />
             <span className="font-bold text-lg tracking-tight hidden sm:block text-foreground">
-              BotJourney<span className="text-[#fd7112]">.</span>
+              BotJourney<span style={{ color: accentColor }}>.</span>
             </span>
           </a>
 
-          {/* Desktop nav links */}
           <div className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium">
             {navLinks.map((link) => (
               <a
@@ -60,12 +66,14 @@ export function Navbar() {
                 className="text-muted-foreground hover:text-foreground transition-colors relative group"
               >
                 {link.label}
-                <span className="absolute -bottom-0.5 start-0 w-0 h-0.5 bg-[#fd7112] group-hover:w-full transition-all duration-300" />
+                <span
+                  className="absolute -bottom-0.5 start-0 w-0 h-0.5 group-hover:w-full transition-all duration-300"
+                  style={{ background: accentColor }}
+                />
               </a>
             ))}
           </div>
 
-          {/* Controls */}
           <div className="flex items-center gap-2 sm:gap-3">
             {/* Language toggle */}
             <button
@@ -73,11 +81,57 @@ export function Navbar() {
               data-testid="btn-toggle-lang"
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border text-xs font-bold uppercase hover:bg-muted/50 transition-colors text-foreground"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#fd7112]" />
+              <span className="w-1.5 h-1.5 rounded-full" style={{ background: accentColor }} />
               {language === "en" ? "AR" : "EN"}
             </button>
 
-            {/* Theme toggle */}
+            {/* Visual Style Toggle */}
+            <motion.button
+              onClick={() => setStyle(isAurora ? "corporate" : "aurora")}
+              data-testid="btn-toggle-style"
+              className="relative flex items-center gap-2 px-3 py-1.5 rounded-lg border border-border text-xs font-semibold transition-all duration-300 overflow-hidden"
+              style={
+                isAurora
+                  ? {
+                      background: "linear-gradient(135deg, rgba(168,85,247,0.15), rgba(6,182,212,0.15))",
+                      borderColor: "rgba(168,85,247,0.4)",
+                      color: "#a855f7",
+                    }
+                  : {}
+              }
+              whileHover={{ scale: 1.03, boxShadow: `0 0 12px ${accentGlow}` }}
+              whileTap={{ scale: 0.97 }}
+            >
+              <AnimatePresence mode="wait">
+                {isAurora ? (
+                  <motion.div
+                    key="aurora-active"
+                    initial={{ opacity: 0, rotate: -20, scale: 0.5 }}
+                    animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                    exit={{ opacity: 0, rotate: 20, scale: 0.5 }}
+                    transition={{ duration: 0.25 }}
+                    className="flex items-center gap-1.5"
+                  >
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>Aurora</span>
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="corporate-active"
+                    initial={{ opacity: 0, rotate: 20, scale: 0.5 }}
+                    animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                    exit={{ opacity: 0, rotate: -20, scale: 0.5 }}
+                    transition={{ duration: 0.25 }}
+                    className="flex items-center gap-1.5"
+                  >
+                    <Building2 className="w-3.5 h-3.5" />
+                    <span>Corporate</span>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </motion.button>
+
+            {/* Dark/Light toggle */}
             <button
               onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
               data-testid="btn-toggle-theme"
@@ -98,15 +152,19 @@ export function Navbar() {
 
             {/* Book Demo CTA */}
             <motion.button
-              whileHover={{ scale: 1.03, boxShadow: "0 0 20px rgba(253,113,18,0.4)" }}
+              whileHover={{ scale: 1.03, boxShadow: `0 0 20px ${accentGlow}` }}
               whileTap={{ scale: 0.97 }}
-              className="hidden sm:flex items-center px-5 py-2.5 bg-[#fd7112] text-white font-semibold rounded-xl text-sm shadow-md shadow-[#fd7112]/20 transition-shadow"
+              className="hidden sm:flex items-center px-5 py-2.5 text-white font-semibold rounded-xl text-sm shadow-md transition-shadow"
+              style={
+                isAurora
+                  ? { background: "linear-gradient(135deg, #a855f7, #06b6d4)" }
+                  : { background: "#fd7112", boxShadow: "0 4px 15px rgba(253,113,18,0.2)" }
+              }
               data-testid="btn-book-demo-nav"
             >
               {t("nav.bookDemo")}
             </motion.button>
 
-            {/* Mobile hamburger */}
             <button
               className="md:hidden w-9 h-9 rounded-lg border border-border flex items-center justify-center text-foreground"
               onClick={() => setMobileOpen(!mobileOpen)}
@@ -118,7 +176,6 @@ export function Navbar() {
         </div>
       </nav>
 
-      {/* Mobile menu */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -134,12 +191,20 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="py-2 text-foreground font-medium hover:text-[#fd7112] transition-colors"
+                  className="py-2 text-foreground font-medium transition-colors hover:text-primary"
                 >
                   {link.label}
                 </a>
               ))}
-              <button className="mt-2 w-full py-3 bg-[#fd7112] text-white font-semibold rounded-xl text-sm" data-testid="btn-book-demo-mobile">
+              <button
+                className="mt-2 w-full py-3 text-white font-semibold rounded-xl text-sm"
+                style={
+                  isAurora
+                    ? { background: "linear-gradient(135deg, #a855f7, #06b6d4)" }
+                    : { background: "#fd7112" }
+                }
+                data-testid="btn-book-demo-mobile"
+              >
                 {t("nav.bookDemo")}
               </button>
             </div>

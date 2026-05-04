@@ -69,6 +69,9 @@
 
 /* LIGHT MODE */
 :root {
+  --brand-1: #fd7112;
+  --brand-2: #1474aa;
+
   --button-outline: rgba(0,0,0, .10);
   --badge-outline: rgba(0,0,0, .05);
 
@@ -215,6 +218,149 @@
   --shadow-xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 8px 10px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
   --shadow-2xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
 
+}
+
+/* =============================================
+   AURORA THEME — Deep space glassmorphism
+   ============================================= */
+.aurora {
+  --button-outline: rgba(168, 85, 247, .15);
+  --badge-outline: rgba(168, 85, 247, .08);
+  --opaque-button-border-intensity: 9;
+  --elevate-1: rgba(168, 85, 247, .06);
+  --elevate-2: rgba(168, 85, 247, .12);
+
+  --brand-1: #a855f7;
+  --brand-2: #06b6d4;
+
+  --background: 248 80% 4%;
+  --foreground: 270 60% 97%;
+  --border: 263 40% 18%;
+  --card: 255 70% 7%;
+  --card-foreground: 270 60% 97%;
+  --card-border: 263 40% 18%;
+  --sidebar: 255 70% 7%;
+  --sidebar-foreground: 270 60% 97%;
+  --sidebar-border: 263 40% 18%;
+  --sidebar-primary: 263 70% 65%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 192 91% 44%;
+  --sidebar-accent-foreground: 0 0% 100%;
+  --sidebar-ring: 263 70% 65%;
+  --popover: 255 70% 7%;
+  --popover-foreground: 270 60% 97%;
+  --popover-border: 263 40% 18%;
+  --primary: 263 70% 65%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 192 91% 44%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 263 45% 11%;
+  --muted-foreground: 263 25% 60%;
+  --accent: 330 86% 60%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 63% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --input: 263 35% 16%;
+  --ring: 263 70% 65%;
+  --chart-1: 263 70% 65%;
+  --chart-2: 192 91% 44%;
+  --chart-3: 330 86% 60%;
+  --chart-4: 158 64% 52%;
+  --chart-5: 38 92% 50%;
+
+  --radius: .625rem;
+
+  --shadow-2xs: 0 2px 8px rgba(168,85,247,0.08);
+  --shadow-xs: 0 2px 8px rgba(168,85,247,0.08);
+  --shadow-sm: 0 4px 16px rgba(168,85,247,0.1), 0 1px 3px rgba(0,0,0,0.3);
+  --shadow: 0 4px 16px rgba(168,85,247,0.1), 0 2px 6px rgba(0,0,0,0.3);
+  --shadow-md: 0 8px 24px rgba(168,85,247,0.12), 0 4px 8px rgba(0,0,0,0.3);
+  --shadow-lg: 0 16px 40px rgba(168,85,247,0.15), 0 8px 16px rgba(0,0,0,0.4);
+  --shadow-xl: 0 24px 60px rgba(168,85,247,0.18), 0 12px 24px rgba(0,0,0,0.4);
+  --shadow-2xl: 0 40px 80px rgba(168,85,247,0.2);
+}
+
+/* Aurora animated page background */
+.aurora body {
+  background: linear-gradient(135deg, #050415 0%, #0a051f 50%, #04081a 100%);
+  background-attachment: fixed;
+}
+
+/* Aurora glass card effect */
+.aurora .aurora-glass {
+  background: rgba(255, 255, 255, 0.03) !important;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+/* Aurora neon border glow on focus/hover */
+.aurora .border-border {
+  border-color: rgba(168, 85, 247, 0.2) !important;
+}
+
+/* Aurora scrollbar */
+.aurora ::-webkit-scrollbar { width: 6px; }
+.aurora ::-webkit-scrollbar-track { background: #050415; }
+.aurora ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #a855f7, #06b6d4);
+  border-radius: 3px;
+}
+
+/* =============================================
+   AURORA ANIMATIONS
+   ============================================= */
+
+@keyframes aurora-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes aurora-shimmer {
+  0% { transform: translateX(-100%) skewX(-15deg); opacity: 0; }
+  40% { opacity: 0.6; }
+  100% { transform: translateX(300%) skewX(-15deg); opacity: 0; }
+}
+
+@keyframes neon-pulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(168,85,247,0.3), 0 0 20px rgba(168,85,247,0.1); }
+  50% { box-shadow: 0 0 20px rgba(168,85,247,0.6), 0 0 40px rgba(168,85,247,0.2), 0 0 60px rgba(6,182,212,0.1); }
+}
+
+@keyframes animate-blob {
+  0% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+@layer utilities {
+  .animate-blob { animation: animate-blob 7s infinite; }
+  .animation-delay-2000 { animation-delay: 2s; }
+  .animation-delay-4000 { animation-delay: 4s; }
+
+  .aurora-glow {
+    animation: neon-pulse 2s ease-in-out infinite;
+  }
+
+  .aurora-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  .aurora-shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    animation: aurora-shimmer 3s infinite;
+  }
+
+  .text-gradient-aurora {
+    background: linear-gradient(135deg, #ffffff 0%, #c4b5fd 40%, #67e8f9 80%, #f9a8d4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
 }
 
 @layer base {
