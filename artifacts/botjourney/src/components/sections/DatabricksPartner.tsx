@@ -129,7 +129,7 @@ export function DatabricksPartner() {
             {[
               { value: "10×", label: "Faster data processing", color: DB_RED },
               { value: "99.9%", label: "Platform uptime SLA", color: "#34d399" },
-              { value: "47+", label: "Native Databricks connectors", color: "#0F1B3D" },
+              { value: "47+", label: "Native Databricks connectors", color: "#60a5fa" },
               { value: "< 2s", label: "Avg. query response time", color: "#c084fc" },
             ].map((stat, i) => (
               <motion.div

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "wouter";
 import { Loader } from "@/components/Loader";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/sections/HeroSection";
@@ -21,7 +22,7 @@ function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
           <div className="md:col-span-2">
             <div className="flex items-center gap-2 mb-3">
-              <img src={`${import.meta.env.BASE_URL}logo.png`} alt="BotJourney" className="h-8 w-auto" />
+              <img src={`${import.meta.env.BASE_URL}logo.png`} alt="BotJourney — Certified Databricks Partner" className="h-8 w-auto" />
               <span className="font-bold text-xl">BotJourney<span className="text-primary">.</span></span>
             </div>
             <p className="text-muted-foreground text-sm leading-relaxed max-w-xs mb-4">
@@ -43,9 +44,19 @@ function Footer() {
           <div>
             <div className="font-semibold text-foreground mb-4 text-sm">Company</div>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              {["About", "Careers", "Blog", "Contact"].map((item) => (
-                <li key={item}><a href="#" className="hover:text-foreground transition-colors">{item}</a></li>
-              ))}
+              <li>
+                <Link href="/databricks" className="hover:text-foreground transition-colors">
+                  Databricks Partner
+                </Link>
+              </li>
+              <li><a href="#" className="hover:text-foreground transition-colors">About</a></li>
+              <li><a href="#" className="hover:text-foreground transition-colors">Careers</a></li>
+              <li>
+                <Link href="/blog" className="hover:text-foreground transition-colors">
+                  Blog
+                </Link>
+              </li>
+              <li><a href="#" className="hover:text-foreground transition-colors">Contact</a></li>
             </ul>
           </div>
         </div>

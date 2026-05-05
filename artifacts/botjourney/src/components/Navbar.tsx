@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "wouter";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import { useStyle } from "@/context/StyleContext";
@@ -50,22 +51,22 @@ export function Navbar() {
         data-testid="navbar"
       >
         <div className="container mx-auto px-4 md:px-8 flex items-center justify-between">
-          <a href="#" className="flex items-center gap-2.5">
+          <Link href="/" className="flex items-center gap-2.5">
             <img
               src={logoSrc}
-              alt="BotJourney"
+              alt="BotJourney — Certified Databricks Partner"
               className="h-8 w-auto"
             />
             <span className="font-semibold text-lg tracking-tight hidden sm:block text-foreground" style={{ fontFamily: "'Spectral', serif" }}>
               BotJourney<span style={{ color: accentColor }}>.</span>
             </span>
-          </a>
+          </Link>
 
-          {/* Databricks Partner badge */}
-          <div className="hidden lg:flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-wide border" style={{ background: "rgba(255,54,33,0.08)", borderColor: "rgba(255,54,33,0.25)", color: "#FF3621" }}>
+          {/* Databricks Partner badge — links to dedicated page */}
+          <Link href="/databricks" className="hidden lg:flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-wide border transition-opacity hover:opacity-80" style={{ background: "rgba(255,54,33,0.08)", borderColor: "rgba(255,54,33,0.25)", color: "#FF3621" }}>
             <svg className="w-3 h-3 fill-current flex-shrink-0" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"/></svg>
-            Databricks Partner
-          </div>
+            {t("nav.databricks")}
+          </Link>
 
           <div className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium">
             {navLinks.map((link) => (
@@ -81,6 +82,16 @@ export function Navbar() {
                 />
               </a>
             ))}
+            <Link
+              href="/blog"
+              className="text-muted-foreground hover:text-foreground transition-colors relative group"
+            >
+              {t("nav.blog")}
+              <span
+                className="absolute -bottom-0.5 start-0 w-0 h-0.5 group-hover:w-full transition-all duration-300"
+                style={{ background: accentColor }}
+              />
+            </Link>
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3">
@@ -114,20 +125,22 @@ export function Navbar() {
               </AnimatePresence>
             </button>
 
-            {/* Book Demo CTA */}
-            <motion.button
-              whileHover={{ scale: 1.03, boxShadow: `0 0 20px ${accentGlow}` }}
-              whileTap={{ scale: 0.97 }}
-              className="hidden sm:flex items-center px-5 py-2.5 text-white font-semibold rounded-xl text-sm shadow-md transition-shadow"
-              style={
-                isAurora
-                  ? { background: "linear-gradient(135deg, #a855f7, #06b6d4)" }
-                  : { background: "#E26B3D", boxShadow: "0 4px 15px rgba(226,107,61,0.25)" }
-              }
-              data-testid="btn-book-demo-nav"
-            >
-              {t("nav.bookDemo")}
-            </motion.button>
+            {/* Primary CTA */}
+            <Link href="/databricks">
+              <motion.button
+                whileHover={{ scale: 1.03, boxShadow: `0 0 20px ${accentGlow}` }}
+                whileTap={{ scale: 0.97 }}
+                className="hidden sm:flex items-center px-5 py-2.5 text-white font-semibold rounded-xl text-sm shadow-md transition-shadow"
+                style={
+                  isAurora
+                    ? { background: "linear-gradient(135deg, #a855f7, #06b6d4)" }
+                    : { background: "#E26B3D", boxShadow: "0 4px 15px rgba(226,107,61,0.25)" }
+                }
+                data-testid="btn-book-demo-nav"
+              >
+                {t("nav.bookDemo")}
+              </motion.button>
+            </Link>
 
             <button
               className="md:hidden w-9 h-9 rounded-lg border border-border flex items-center justify-center text-foreground"
@@ -160,17 +173,36 @@ export function Navbar() {
                   {link.label}
                 </a>
               ))}
-              <button
-                className="mt-2 w-full py-3 text-white font-semibold rounded-xl text-sm"
-                style={
-                  isAurora
-                    ? { background: "linear-gradient(135deg, #a855f7, #06b6d4)" }
-                    : { background: "#E26B3D" }
-                }
-                data-testid="btn-book-demo-mobile"
+              <Link
+                href="/databricks"
+                onClick={() => setMobileOpen(false)}
+                className="py-2 text-foreground font-medium transition-colors hover:text-primary flex items-center gap-2"
               >
-                {t("nav.bookDemo")}
-              </button>
+                <svg className="w-3.5 h-3.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="#FF3621" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+                {t("nav.databricks")}
+              </Link>
+              <Link
+                href="/blog"
+                onClick={() => setMobileOpen(false)}
+                className="py-2 text-foreground font-medium transition-colors hover:text-primary"
+              >
+                {t("nav.blog")}
+              </Link>
+              <Link href="/databricks">
+                <button
+                  className="mt-2 w-full py-3 text-white font-semibold rounded-xl text-sm"
+                  style={
+                    isAurora
+                      ? { background: "linear-gradient(135deg, #a855f7, #06b6d4)" }
+                      : { background: "#E26B3D" }
+                  }
+                  data-testid="btn-book-demo-mobile"
+                >
+                  {t("nav.bookDemo")}
+                </button>
+              </Link>
             </div>
           </motion.div>
         )}
