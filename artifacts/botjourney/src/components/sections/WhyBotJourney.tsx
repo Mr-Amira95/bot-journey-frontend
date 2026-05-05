@@ -20,7 +20,7 @@ const features = [
   {
     key: "custom",
     icon: Palette,
-    corporateColor: "#0F1B3D",
+    corporateColor: "#4472CA",
     auroraColor: "#06b6d4",
     statValue: 100,
     statSuffix: "%",

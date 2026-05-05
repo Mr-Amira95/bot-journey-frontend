@@ -126,7 +126,7 @@ export function HowItWorks() {
 
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
-  const colors = ["#0F1B3D", "#E26B3D", "#2d9a6b", "#7c5cbf"];
+  const colors = ["#4472CA", "#E26B3D", "#2d9a6b", "#7c5cbf"];
 
   return (
     <section id="how-it-works" ref={ref} className="py-24 bg-muted/30 overflow-hidden" data-testid="how-it-works-section">
