@@ -428,20 +428,6 @@ export function HeroSection() {
 
             </motion.div>
 
-            {/* Integration logos row */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1.2 }}
-              className="mt-8 flex flex-wrap items-center gap-3"
-            >
-              <span className="text-xs text-muted-foreground">Integrated with</span>
-              {["Databricks", "Salesforce", "SAP", "Power BI", "Oracle"].map((name) => (
-                <span key={name} className="px-2.5 py-1 rounded-lg border border-border bg-muted/40 text-[11px] font-medium text-muted-foreground">
-                  {name}
-                </span>
-              ))}
-            </motion.div>
           </div>
 
           {/* RIGHT: Dashboard preview */}
