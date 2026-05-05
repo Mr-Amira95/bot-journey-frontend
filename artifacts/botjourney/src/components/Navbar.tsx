@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import { useStyle } from "@/context/StyleContext";
@@ -8,6 +8,13 @@ import { motion, AnimatePresence } from "framer-motion";
 import logoDark from "@assets/logo_dark_(2)_1777984016224.png";
 import logoLight from "@assets/logo_light_(2)_1777984016225.png";
 
+const navLinks = [
+  { href: "/", label: "Home" },
+  { href: "/projects", label: "Projects" },
+  { href: "/blog", label: "Blog" },
+  { href: "/contact", label: "Contact Us" },
+];
+
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -15,6 +22,7 @@ export function Navbar() {
   const { theme, setTheme } = useTheme();
   const { style } = useStyle();
   const isAurora = style === "aurora";
+  const [location] = useLocation();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -22,12 +30,9 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navLinks = [
-    { href: "#platform", label: t("nav.platform") },
-    { href: "#use-cases", label: t("nav.useCases") },
-    { href: "#how-it-works", label: t("nav.howItWorks") },
-    { href: "#mobile", label: t("nav.mobile") },
-  ];
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [location]);
 
   const resolvedTheme =
     theme === "system"
@@ -39,6 +44,9 @@ export function Navbar() {
 
   const accentColor = isAurora ? "#a855f7" : "#E26B3D";
   const accentGlow = isAurora ? "rgba(168,85,247,0.4)" : "rgba(226,107,61,0.4)";
+
+  const isActive = (href: string) =>
+    href === "/" ? location === "/" : location.startsWith(href);
 
   return (
     <>
@@ -63,41 +71,47 @@ export function Navbar() {
               </span>
             </Link>
 
-            {/* Databricks Partner badge — immediately right of logo */}
-            <Link href="/databricks" className="hidden lg:flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-wide border transition-opacity hover:opacity-80" style={{ background: "rgba(255,54,33,0.08)", borderColor: "rgba(255,54,33,0.25)", color: "#FF3621" }}>
-              <svg className="w-3 h-3 fill-current flex-shrink-0" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            <Link
+              href="/databricks"
+              className="hidden lg:flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-wide border transition-opacity hover:opacity-80"
+              style={{ background: "rgba(255,54,33,0.08)", borderColor: "rgba(255,54,33,0.25)", color: "#FF3621" }}
+            >
+              <svg className="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+              </svg>
               {t("nav.databricks")}
             </Link>
           </div>
 
-          <div className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium">
+          <div className="hidden lg:flex items-center gap-6 lg:gap-8 text-sm font-medium">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
-                className="text-muted-foreground hover:text-foreground transition-colors relative group"
+                className="transition-colors relative group"
+                style={{ color: isActive(link.href) ? accentColor : undefined }}
               >
-                {link.label}
+                <span className={isActive(link.href) ? "" : "text-muted-foreground group-hover:text-foreground transition-colors"}>
+                  {link.label}
+                </span>
                 <span
-                  className="absolute -bottom-0.5 start-0 w-0 h-0.5 group-hover:w-full transition-all duration-300"
-                  style={{ background: accentColor }}
+                  className="absolute -bottom-0.5 start-0 h-0.5 transition-all duration-300"
+                  style={{
+                    background: accentColor,
+                    width: isActive(link.href) ? "100%" : "0%",
+                  }}
                 />
-              </a>
+                {!isActive(link.href) && (
+                  <span
+                    className="absolute -bottom-0.5 start-0 w-0 h-0.5 group-hover:w-full transition-all duration-300"
+                    style={{ background: accentColor }}
+                  />
+                )}
+              </Link>
             ))}
-            <Link
-              href="/blog"
-              className="text-muted-foreground hover:text-foreground transition-colors relative group"
-            >
-              {t("nav.blog")}
-              <span
-                className="absolute -bottom-0.5 start-0 w-0 h-0.5 group-hover:w-full transition-all duration-300"
-                style={{ background: accentColor }}
-              />
-            </Link>
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3">
-            {/* Language toggle */}
             <button
               onClick={() => setLanguage(language === "en" ? "ar" : "en")}
               data-testid="btn-toggle-lang"
@@ -108,7 +122,6 @@ export function Navbar() {
               {language === "en" ? "AR" : "EN"}
             </button>
 
-            {/* Dark/Light toggle */}
             <button
               onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
               data-testid="btn-toggle-theme"
@@ -127,7 +140,6 @@ export function Navbar() {
               </AnimatePresence>
             </button>
 
-            {/* Primary CTA */}
             <Link href="/databricks">
               <motion.button
                 whileHover={{ scale: 1.03, boxShadow: `0 0 20px ${accentGlow}` }}
@@ -145,7 +157,7 @@ export function Navbar() {
             </Link>
 
             <button
-              className="md:hidden w-9 h-9 rounded-lg border border-border flex items-center justify-center text-foreground"
+              className="lg:hidden w-9 h-9 rounded-lg border border-border flex items-center justify-center text-foreground"
               onClick={() => setMobileOpen(!mobileOpen)}
               data-testid="btn-mobile-menu"
             >
@@ -162,35 +174,29 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
-            className="fixed top-[60px] inset-x-0 z-30 bg-background/95 backdrop-blur-xl border-b border-border shadow-lg md:hidden"
+            className="fixed top-[60px] inset-x-0 z-30 bg-background/95 backdrop-blur-xl border-b border-border shadow-lg lg:hidden"
           >
-            <div className="container mx-auto px-4 py-4 flex flex-col gap-3">
+            <div className="container mx-auto px-4 py-4 flex flex-col gap-1">
               {navLinks.map((link) => (
-                <a
+                <Link
                   key={link.href}
                   href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="py-2 text-foreground font-medium transition-colors hover:text-primary"
+                  className="py-3 px-2 font-medium transition-colors rounded-lg hover:bg-muted/50"
+                  style={{ color: isActive(link.href) ? accentColor : undefined }}
                 >
                   {link.label}
-                </a>
+                </Link>
               ))}
+              <div className="border-t border-border my-2" />
               <Link
                 href="/databricks"
-                onClick={() => setMobileOpen(false)}
-                className="py-2 text-foreground font-medium transition-colors hover:text-primary flex items-center gap-2"
+                className="py-3 px-2 font-medium flex items-center gap-2 rounded-lg hover:bg-muted/50"
+                style={{ color: "#FF3621" }}
               >
-                <svg className="w-3.5 h-3.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="#FF3621" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg className="w-3.5 h-3.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
                 </svg>
                 {t("nav.databricks")}
-              </Link>
-              <Link
-                href="/blog"
-                onClick={() => setMobileOpen(false)}
-                className="py-2 text-foreground font-medium transition-colors hover:text-primary"
-              >
-                {t("nav.blog")}
               </Link>
               <Link href="/databricks">
                 <button
