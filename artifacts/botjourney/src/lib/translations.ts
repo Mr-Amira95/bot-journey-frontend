@@ -8,7 +8,12 @@ export const translations: Record<string, any> = {
       contact: "Contact",
       databricks: "Databricks Partner",
       blog: "Blog",
-      bookDemo: "Talk to a Databricks Expert"
+      bookDemo: "Talk to a Databricks Expert",
+      home: "Home",
+      projects: "Projects",
+      contactUs: "Contact Us",
+      backToHome: "Back to Home",
+      backToBlog: "Back to Blog",
     },
     hero: {
       headline: "Turn Your Data Into Instant Decisions",
@@ -90,7 +95,20 @@ export const translations: Record<string, any> = {
     },
     footer: {
       tagline: "Intelligence that moves you forward.",
-      copyright: "© 2025 BotJourney. All rights reserved."
+      copyright: "© 2025 BotJourney. All rights reserved.",
+      officialPartner: "Official Databricks Partner",
+      navigate: "Navigate",
+      company: "Company",
+      home: "Home",
+      projects: "Projects",
+      blog: "Blog",
+      contactUs: "Contact Us",
+      databricksPartner: "Databricks Partner",
+      about: "About",
+      careers: "Careers",
+      privacy: "Privacy",
+      terms: "Terms",
+      security: "Security",
     },
     databricks: {
       badge: "Certified Databricks Partner",
@@ -207,6 +225,102 @@ export const translations: Record<string, any> = {
           readTime: "10 min read"
         }
       ]
+    },
+    projects: {
+      badge: "Client Projects",
+      heading: "Real Results for",
+      headingHighlight: "Enterprise Clients",
+      subheading: "A selection of Databricks-powered data intelligence platforms we've built for enterprise clients across Saudi Arabia and the MENA region. All client identities are protected.",
+      ctaTitle: "Ready to Start Your Project?",
+      ctaDesc: "Let's talk about how BotJourney can build a custom Databricks-powered data platform for your organization.",
+      ctaButton: "Contact Us",
+      items: [
+        {
+          industry: "Government & Public Sector",
+          location: "Riyadh, Saudi Arabia",
+          title: "National Digital Transformation Platform",
+          desc: "Unified data intelligence hub connecting 12+ ministries and government entities, enabling real-time KPI monitoring and cross-department performance reporting.",
+          outcome: "Faster reporting cycles",
+          features: ["Cross-department data unification", "Executive decision dashboards", "Real-time KPI monitoring"]
+        },
+        {
+          industry: "Banking & Financial Services",
+          location: "Riyadh, Saudi Arabia",
+          title: "Enterprise Banking Intelligence Suite",
+          desc: "Real-time financial analytics platform for a leading Saudi bank, powering regulatory reporting, risk management, and branch performance benchmarking.",
+          outcome: "Faster financial close",
+          features: ["Regulatory compliance reporting", "Real-time P&L tracking", "Risk & liquidity dashboards"]
+        },
+        {
+          industry: "Healthcare",
+          location: "Riyadh, Saudi Arabia",
+          title: "Hospital Operations Intelligence",
+          desc: "End-to-end hospital performance analytics covering patient flow, staff allocation, bed occupancy, and procurement — built for a major healthcare network.",
+          outcome: "Reduction in wait times",
+          features: ["Patient flow optimization", "Staff & resource allocation", "Procurement analytics"]
+        },
+        {
+          industry: "Real Estate & Development",
+          location: "Riyadh, Saudi Arabia",
+          title: "Portfolio & Market Intelligence Platform",
+          desc: "Comprehensive real estate analytics for a Vision 2030 mega-project developer, tracking sales velocity, market pricing, and project delivery milestones.",
+          outcome: "Faster sales decisions",
+          features: ["Portfolio performance tracking", "Market pricing intelligence", "Project milestone dashboards"]
+        },
+        {
+          industry: "Retail & FMCG",
+          location: "Riyadh, Saudi Arabia",
+          title: "Retail Performance & Supply Chain Hub",
+          desc: "Multi-brand retail analytics covering 200+ store locations across the Kingdom, with real-time inventory, sales, and customer behavior intelligence.",
+          outcome: "Revenue uplift per store",
+          features: ["Store performance benchmarking", "Inventory demand forecasting", "Customer behavior analytics"]
+        },
+        {
+          industry: "Energy & Utilities",
+          location: "Riyadh, Saudi Arabia",
+          title: "Operations & Asset Intelligence Platform",
+          desc: "Industrial IoT and operational analytics platform for a major energy company, unifying plant performance, maintenance scheduling, and energy output KPIs.",
+          outcome: "Reduction in downtime",
+          features: ["Plant performance monitoring", "Predictive maintenance", "Energy output optimization"]
+        }
+      ]
+    },
+    contact: {
+      badge: "Get in Touch",
+      heading: "Let's Build Something",
+      headingHighlight: "Together",
+      subheading: "Talk to one of our certified Databricks experts about your data intelligence goals.",
+      form: {
+        name: "Full Name",
+        email: "Work Email",
+        company: "Company",
+        message: "How can we help?",
+        namePlaceholder: "Ahmad Al-Rashid",
+        emailPlaceholder: "ahmad@company.com",
+        companyPlaceholder: "Your organization",
+        messagePlaceholder: "Tell us about your data intelligence goals, current challenges, or the project you have in mind...",
+        submit: "Send Message →",
+        sending: "Sending...",
+        responseNote: "We typically respond within 24 hours on business days."
+      },
+      success: {
+        title: "Message Sent!",
+        desc: "Thank you for reaching out. Our team will get back to you within 24 hours.",
+        again: "Send another message →"
+      },
+      info: {
+        email: "Email",
+        phone: "Phone",
+        office: "Office",
+        responseTime: "Response time",
+        responseValue: "Within 24 hours",
+        officeValue: "Riyadh, Saudi Arabia",
+        phoneValue: "+966 11 000 0000"
+      },
+      partner: {
+        badge: "Official Databricks Partner",
+        desc: "Certified Databricks Select Partner with engineers specializing in Unity Catalog, Delta Lake, and SQL Warehouses for MENA enterprises."
+      }
     }
   },
   ar: {
@@ -218,7 +332,12 @@ export const translations: Record<string, any> = {
       contact: "اتصل بنا",
       databricks: "شريك Databricks",
       blog: "المدونة",
-      bookDemo: "تحدث مع خبير Databricks"
+      bookDemo: "تحدث مع خبير Databricks",
+      home: "الرئيسية",
+      projects: "المشاريع",
+      contactUs: "اتصل بنا",
+      backToHome: "العودة للرئيسية",
+      backToBlog: "العودة للمدونة",
     },
     hero: {
       headline: "حوّل بياناتك إلى قرارات فورية",
@@ -300,7 +419,20 @@ export const translations: Record<string, any> = {
     },
     footer: {
       tagline: "الذكاء الذي يدفعك إلى الأمام.",
-      copyright: "© 2025 BotJourney. جميع الحقوق محفوظة."
+      copyright: "© 2025 BotJourney. جميع الحقوق محفوظة.",
+      officialPartner: "شريك Databricks الرسمي",
+      navigate: "تصفح",
+      company: "الشركة",
+      home: "الرئيسية",
+      projects: "المشاريع",
+      blog: "المدونة",
+      contactUs: "اتصل بنا",
+      databricksPartner: "شريك Databricks",
+      about: "من نحن",
+      careers: "الوظائف",
+      privacy: "الخصوصية",
+      terms: "الشروط",
+      security: "الأمان",
     },
     databricks: {
       badge: "شريك Databricks المعتمد",
@@ -417,6 +549,102 @@ export const translations: Record<string, any> = {
           readTime: "10 دقائق قراءة"
         }
       ]
+    },
+    projects: {
+      badge: "مشاريع العملاء",
+      heading: "نتائج حقيقية لـ",
+      headingHighlight: "العملاء المؤسسيين",
+      subheading: "مجموعة من منصات ذكاء البيانات المدعومة بـ Databricks التي بنيناها لعملاء مؤسسيين عبر المملكة العربية السعودية ومنطقة الشرق الأوسط وشمال أفريقيا. جميع هويات العملاء محمية.",
+      ctaTitle: "هل أنت مستعد لبدء مشروعك؟",
+      ctaDesc: "دعنا نتحدث عن كيفية بناء BotJourney لمنصة بيانات مخصصة مدعومة بـ Databricks لمؤسستك.",
+      ctaButton: "اتصل بنا",
+      items: [
+        {
+          industry: "الحكومة والقطاع العام",
+          location: "الرياض، المملكة العربية السعودية",
+          title: "منصة التحول الرقمي الوطني",
+          desc: "مركز موحد لذكاء البيانات يربط أكثر من 12 وزارة وجهة حكومية، مما يتيح مراقبة مؤشرات الأداء في الوقت الفعلي وتقارير الأداء عبر الأقسام.",
+          outcome: "دورات تقارير أسرع",
+          features: ["توحيد البيانات عبر الأقسام", "لوحات قرارات تنفيذية", "مراقبة مؤشرات الأداء في الوقت الفعلي"]
+        },
+        {
+          industry: "البنوك والخدمات المالية",
+          location: "الرياض، المملكة العربية السعودية",
+          title: "منصة الذكاء المصرفي المؤسسي",
+          desc: "منصة تحليلات مالية في الوقت الفعلي لأحد البنوك السعودية الرائدة، تشمل التقارير التنظيمية وإدارة المخاطر ومقارنة أداء الفروع.",
+          outcome: "إغلاق مالي أسرع",
+          features: ["تقارير الامتثال التنظيمي", "تتبع الأرباح والخسائر في الوقت الفعلي", "لوحات المخاطر والسيولة"]
+        },
+        {
+          industry: "الرعاية الصحية",
+          location: "الرياض، المملكة العربية السعودية",
+          title: "ذكاء عمليات المستشفى",
+          desc: "تحليلات أداء المستشفى الشاملة تغطي تدفق المرضى وتخصيص الموظفين وإشغال الأسرة والمشتريات — مبنية لشبكة رعاية صحية كبرى.",
+          outcome: "انخفاض في أوقات الانتظار",
+          features: ["تحسين تدفق المرضى", "تخصيص الموظفين والموارد", "تحليلات المشتريات"]
+        },
+        {
+          industry: "العقارات والتطوير",
+          location: "الرياض، المملكة العربية السعودية",
+          title: "منصة ذكاء المحفظة العقارية والسوق",
+          desc: "تحليلات عقارية شاملة لمطور مشاريع رؤية 2030 الكبرى، تتتبع سرعة المبيعات وأسعار السوق وإنجازات تسليم المشاريع.",
+          outcome: "قرارات مبيعات أسرع",
+          features: ["تتبع أداء المحفظة", "ذكاء تسعير السوق", "لوحات إنجاز المشاريع"]
+        },
+        {
+          industry: "التجزئة والسلع الاستهلاكية",
+          location: "الرياض، المملكة العربية السعودية",
+          title: "مركز أداء التجزئة وسلسلة التوريد",
+          desc: "تحليلات متعددة العلامات التجارية تغطي أكثر من 200 موقع متجر في المملكة، مع ذكاء المخزون والمبيعات وسلوك العملاء في الوقت الفعلي.",
+          outcome: "ارتفاع الإيرادات لكل متجر",
+          features: ["مقارنة أداء المتاجر", "التنبؤ بطلب المخزون", "تحليلات سلوك العملاء"]
+        },
+        {
+          industry: "الطاقة والمرافق",
+          location: "الرياض، المملكة العربية السعودية",
+          title: "منصة ذكاء العمليات والأصول",
+          desc: "منصة تحليلات إنترنت الأشياء الصناعية والتشغيلية لشركة طاقة كبرى، توحد أداء المصانع وجدولة الصيانة ومؤشرات إنتاج الطاقة.",
+          outcome: "انخفاض في فترات التوقف",
+          features: ["مراقبة أداء المصانع", "الصيانة التنبؤية", "تحسين إنتاج الطاقة"]
+        }
+      ]
+    },
+    contact: {
+      badge: "تواصل معنا",
+      heading: "لنبني شيئًا",
+      headingHighlight: "معًا",
+      subheading: "تحدث مع أحد خبراء Databricks المعتمدين لدينا حول أهداف ذكاء البيانات الخاصة بك.",
+      form: {
+        name: "الاسم الكامل",
+        email: "البريد الإلكتروني للعمل",
+        company: "الشركة",
+        message: "كيف يمكننا المساعدة؟",
+        namePlaceholder: "أحمد الراشد",
+        emailPlaceholder: "ahmad@company.com",
+        companyPlaceholder: "مؤسستك",
+        messagePlaceholder: "أخبرنا عن أهداف ذكاء البيانات الخاصة بك، والتحديات الحالية، أو المشروع الذي تفكر فيه...",
+        submit: "إرسال الرسالة ←",
+        sending: "جاري الإرسال...",
+        responseNote: "نرد عادةً خلال 24 ساعة في أيام العمل."
+      },
+      success: {
+        title: "تم إرسال الرسالة!",
+        desc: "شكرًا لتواصلك معنا. سيتواصل فريقنا معك خلال 24 ساعة.",
+        again: "إرسال رسالة أخرى ←"
+      },
+      info: {
+        email: "البريد الإلكتروني",
+        phone: "الهاتف",
+        office: "المكتب",
+        responseTime: "وقت الاستجابة",
+        responseValue: "خلال 24 ساعة",
+        officeValue: "الرياض، المملكة العربية السعودية",
+        phoneValue: "+966 11 000 0000"
+      },
+      partner: {
+        badge: "شريك Databricks الرسمي",
+        desc: "شريك Databricks Select المعتمد مع مهندسين متخصصين في Unity Catalog وDelta Lake وSQL Warehouses للمؤسسات في منطقة الشرق الأوسط وشمال أفريقيا."
+      }
     }
   }
 };

@@ -36,30 +36,30 @@ export function Footer() {
               <svg className="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
               </svg>
-              Official Databricks Partner
+              {t("footer.officialPartner")}
             </div>
           </div>
 
           <div>
-            <div className="font-semibold text-foreground mb-4 text-sm">Navigate</div>
+            <div className="font-semibold text-foreground mb-4 text-sm">{t("footer.navigate")}</div>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><Link href="/" className="hover:text-foreground transition-colors">Home</Link></li>
-              <li><Link href="/projects" className="hover:text-foreground transition-colors">Projects</Link></li>
-              <li><Link href="/blog" className="hover:text-foreground transition-colors">Blog</Link></li>
-              <li><Link href="/contact" className="hover:text-foreground transition-colors">Contact Us</Link></li>
+              <li><Link href="/" className="hover:text-foreground transition-colors">{t("footer.home")}</Link></li>
+              <li><Link href="/projects" className="hover:text-foreground transition-colors">{t("footer.projects")}</Link></li>
+              <li><Link href="/blog" className="hover:text-foreground transition-colors">{t("footer.blog")}</Link></li>
+              <li><Link href="/contact" className="hover:text-foreground transition-colors">{t("footer.contactUs")}</Link></li>
             </ul>
           </div>
 
           <div>
-            <div className="font-semibold text-foreground mb-4 text-sm">Company</div>
+            <div className="font-semibold text-foreground mb-4 text-sm">{t("footer.company")}</div>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
                 <Link href="/databricks" className="hover:text-foreground transition-colors">
-                  Databricks Partner
+                  {t("footer.databricksPartner")}
                 </Link>
               </li>
-              <li><a href="#" className="hover:text-foreground transition-colors">About</a></li>
-              <li><a href="#" className="hover:text-foreground transition-colors">Careers</a></li>
+              <li><a href="#" className="hover:text-foreground transition-colors">{t("footer.about")}</a></li>
+              <li><a href="#" className="hover:text-foreground transition-colors">{t("footer.careers")}</a></li>
             </ul>
           </div>
         </div>
@@ -67,9 +67,9 @@ export function Footer() {
         <div className="border-t border-border pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-muted-foreground">{t("footer.copyright")}</p>
           <div className="flex items-center gap-4 text-xs text-muted-foreground">
-            <a href="#" className="hover:text-foreground transition-colors">Privacy</a>
-            <a href="#" className="hover:text-foreground transition-colors">Terms</a>
-            <a href="#" className="hover:text-foreground transition-colors">Security</a>
+            <a href="#" className="hover:text-foreground transition-colors">{t("footer.privacy")}</a>
+            <a href="#" className="hover:text-foreground transition-colors">{t("footer.terms")}</a>
+            <a href="#" className="hover:text-foreground transition-colors">{t("footer.security")}</a>
           </div>
         </div>
       </div>

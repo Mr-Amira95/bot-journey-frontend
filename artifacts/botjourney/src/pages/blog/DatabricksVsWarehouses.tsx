@@ -1,11 +1,13 @@
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { useStyle } from "@/context/StyleContext";
+import { useLanguage } from "@/context/LanguageContext";
 import { ChevronLeft, Clock, Tag, ArrowRight } from "lucide-react";
 import { PageSEO } from "@/components/PageSEO";
 
 export default function DatabricksVsWarehousesPost() {
   const { style } = useStyle();
+  const { t } = useLanguage();
   const isAurora = style === "aurora";
   const accentColor = isAurora ? "#a855f7" : "#E26B3D";
   const bgGradient = isAurora
@@ -32,7 +34,7 @@ export default function DatabricksVsWarehousesPost() {
         <article className="py-10 md:py-16" data-testid="blog-post-databricks-vs-warehouses">
           <div className="container mx-auto px-4 md:px-8 max-w-3xl mb-4">
             <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm" style={{ color: "rgba(255,255,255,0.4)" }}>
-              <ChevronLeft className="w-4 h-4" /> Back to Blog
+              <ChevronLeft className="w-4 h-4" /> {t("nav.backToBlog")}
             </Link>
           </div>
           <div className="container mx-auto px-4 md:px-8 max-w-3xl">

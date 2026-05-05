@@ -9,76 +9,28 @@ import {
   ArrowRight, ChevronLeft, TrendingUp,
 } from "lucide-react";
 
-const projects = [
-  {
-    id: "gov",
-    industry: "Government & Public Sector",
-    location: "Riyadh, Saudi Arabia",
-    title: "National Digital Transformation Platform",
-    desc: "Unified data intelligence hub connecting 12+ ministries and government entities, enabling real-time KPI monitoring and cross-department performance reporting.",
-    outcome: { value: "63%", label: "Faster reporting cycles" },
-    features: ["Cross-department data unification", "Executive decision dashboards", "Real-time KPI monitoring"],
-    icon: Landmark,
-    color: "#E26B3D",
-  },
-  {
-    id: "bank",
-    industry: "Banking & Financial Services",
-    location: "Riyadh, Saudi Arabia",
-    title: "Enterprise Banking Intelligence Suite",
-    desc: "Real-time financial analytics platform for a leading Saudi bank, powering regulatory reporting, risk management, and branch performance benchmarking.",
-    outcome: { value: "3.2×", label: "Faster financial close" },
-    features: ["Regulatory compliance reporting", "Real-time P&L tracking", "Risk & liquidity dashboards"],
-    icon: Building2,
-    color: "#4472CA",
-  },
-  {
-    id: "health",
-    industry: "Healthcare",
-    location: "Riyadh, Saudi Arabia",
-    title: "Hospital Operations Intelligence",
-    desc: "End-to-end hospital performance analytics covering patient flow, staff allocation, bed occupancy, and procurement — built for a major healthcare network.",
-    outcome: { value: "28%", label: "Reduction in wait times" },
-    features: ["Patient flow optimization", "Staff & resource allocation", "Procurement analytics"],
-    icon: HeartPulse,
-    color: "#2d9a6b",
-  },
-  {
-    id: "realestate",
-    industry: "Real Estate & Development",
-    location: "Riyadh, Saudi Arabia",
-    title: "Portfolio & Market Intelligence Platform",
-    desc: "Comprehensive real estate analytics for a Vision 2030 mega-project developer, tracking sales velocity, market pricing, and project delivery milestones.",
-    outcome: { value: "41%", label: "Faster sales decisions" },
-    features: ["Portfolio performance tracking", "Market pricing intelligence", "Project milestone dashboards"],
-    icon: Home,
-    color: "#7c5cbf",
-  },
-  {
-    id: "retail",
-    industry: "Retail & FMCG",
-    location: "Riyadh, Saudi Arabia",
-    title: "Retail Performance & Supply Chain Hub",
-    desc: "Multi-brand retail analytics covering 200+ store locations across the Kingdom, with real-time inventory, sales, and customer behavior intelligence.",
-    outcome: { value: "19%", label: "Revenue uplift per store" },
-    features: ["Store performance benchmarking", "Inventory demand forecasting", "Customer behavior analytics"],
-    icon: ShoppingBag,
-    color: "#E26B3D",
-  },
-  {
-    id: "energy",
-    industry: "Energy & Utilities",
-    location: "Riyadh, Saudi Arabia",
-    title: "Operations & Asset Intelligence Platform",
-    desc: "Industrial IoT and operational analytics platform for a major energy company, unifying plant performance, maintenance scheduling, and energy output KPIs.",
-    outcome: { value: "34%", label: "Reduction in downtime" },
-    features: ["Plant performance monitoring", "Predictive maintenance", "Energy output optimization"],
-    icon: Zap,
-    color: "#E26B3D",
-  },
+const projectsMeta = [
+  { id: "gov", icon: Landmark, color: "#E26B3D", outcome: { value: "63%" } },
+  { id: "bank", icon: Building2, color: "#4472CA", outcome: { value: "3.2×" } },
+  { id: "health", icon: HeartPulse, color: "#2d9a6b", outcome: { value: "28%" } },
+  { id: "realestate", icon: Home, color: "#7c5cbf", outcome: { value: "41%" } },
+  { id: "retail", icon: ShoppingBag, color: "#E26B3D", outcome: { value: "19%" } },
+  { id: "energy", icon: Zap, color: "#E26B3D", outcome: { value: "34%" } },
 ];
 
-function ProjectCard({ project, index }: { project: typeof projects[0]; index: number }) {
+type ProjectItem = {
+  id: string;
+  icon: React.ElementType;
+  color: string;
+  outcome: { value: string; label: string };
+  industry: string;
+  location: string;
+  title: string;
+  desc: string;
+  features: string[];
+};
+
+function ProjectCard({ project, index }: { project: ProjectItem; index: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
   const Icon = project.icon;
@@ -145,13 +97,28 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
 
 export default function ProjectsPage() {
   const { style } = useStyle();
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
   const isAurora = style === "aurora";
   const isRTL = language === "ar";
   const accentColor = isAurora ? "#a855f7" : "#E26B3D";
 
   const heroRef = useRef<HTMLDivElement>(null);
   const heroInView = useInView(heroRef, { once: true });
+
+  const translatedItems = t("projects.items") as Array<{
+    industry: string; location: string; title: string; desc: string;
+    outcome: string; features: string[];
+  }>;
+
+  const projects: ProjectItem[] = projectsMeta.map((meta, i) => ({
+    ...meta,
+    industry: translatedItems[i]?.industry ?? "",
+    location: translatedItems[i]?.location ?? "",
+    title: translatedItems[i]?.title ?? "",
+    desc: translatedItems[i]?.desc ?? "",
+    outcome: { value: meta.outcome.value, label: translatedItems[i]?.outcome ?? "" },
+    features: translatedItems[i]?.features ?? [],
+  }));
 
   return (
     <div className="min-h-screen bg-background" dir={isRTL ? "rtl" : "ltr"}>
@@ -166,7 +133,7 @@ export default function ProjectsPage() {
           <div className="mb-4">
             <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors">
               <ChevronLeft className="w-4 h-4" />
-              Back to Home
+              {t("nav.backToHome")}
             </Link>
           </div>
 
@@ -180,14 +147,14 @@ export default function ProjectsPage() {
             <div className="inline-flex items-center gap-2 mb-4 px-4 py-1.5 rounded-full text-sm font-medium border"
               style={{ background: `${accentColor}10`, borderColor: `${accentColor}25`, color: accentColor }}>
               <TrendingUp className="w-3.5 h-3.5" />
-              Client Projects
+              {t("projects.badge")}
             </div>
             <h1 className="text-4xl sm:text-5xl font-black text-foreground mb-4" style={{ fontFamily: "'Spectral', serif" }}>
-              Real Results for<br />
-              <span style={{ color: accentColor }}>Enterprise Clients</span>
+              {t("projects.heading")}<br />
+              <span style={{ color: accentColor }}>{t("projects.headingHighlight")}</span>
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              A selection of Databricks-powered data intelligence platforms we've built for enterprise clients across Saudi Arabia and the MENA region. All client identities are protected.
+              {t("projects.subheading")}
             </p>
           </motion.div>
 
@@ -205,10 +172,10 @@ export default function ProjectsPage() {
             style={{ background: `${accentColor}06` }}
           >
             <h2 className="text-2xl font-black text-foreground mb-3" style={{ fontFamily: "'Spectral', serif" }}>
-              Ready to Start Your Project?
+              {t("projects.ctaTitle")}
             </h2>
             <p className="text-muted-foreground mb-6 max-w-md mx-auto text-sm leading-relaxed">
-              Let's talk about how BotJourney can build a custom Databricks-powered data platform for your organization.
+              {t("projects.ctaDesc")}
             </p>
             <Link href="/contact">
               <motion.button
@@ -217,7 +184,7 @@ export default function ProjectsPage() {
                 className="inline-flex items-center gap-2 px-8 py-3 rounded-xl text-white font-semibold text-sm"
                 style={{ background: accentColor }}
               >
-                Contact Us
+                {t("projects.ctaButton")}
                 <ArrowRight className="w-4 h-4" />
               </motion.button>
             </Link>

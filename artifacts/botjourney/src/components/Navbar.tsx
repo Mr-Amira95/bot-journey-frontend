@@ -8,13 +8,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import logoDark from "@assets/logo_dark_(2)_1777984016224.png";
 import logoLight from "@assets/logo_light_(2)_1777984016225.png";
 
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/projects", label: "Projects" },
-  { href: "/blog", label: "Blog" },
-  { href: "/contact", label: "Contact Us" },
-];
-
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -23,6 +16,13 @@ export function Navbar() {
   const { style } = useStyle();
   const isAurora = style === "aurora";
   const [location] = useLocation();
+
+  const navLinks = [
+    { href: "/", label: t("nav.home") },
+    { href: "/projects", label: t("nav.projects") },
+    { href: "/blog", label: t("nav.blog") },
+    { href: "/contact", label: t("nav.contactUs") },
+  ];
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);

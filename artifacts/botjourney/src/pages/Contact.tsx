@@ -7,24 +7,9 @@ import { useLanguage } from "@/context/LanguageContext";
 import { Mail, Building2, User, MessageSquare, ChevronLeft, CheckCircle2, Phone, MapPin, Clock } from "lucide-react";
 import { useSubmitContact } from "@workspace/api-client-react";
 
-function PageMeta({ title, description }: { title: string; description: string }) {
-  useEffect(() => {
-    const prev = document.title;
-    document.title = title;
-    const descTag = document.querySelector('meta[name="description"]');
-    const prevDesc = descTag?.getAttribute("content") || "";
-    if (descTag) descTag.setAttribute("content", description);
-    return () => {
-      document.title = prev;
-      if (descTag) descTag.setAttribute("content", prevDesc);
-    };
-  }, [title, description]);
-  return null;
-}
-
 export default function ContactPage() {
   const { style } = useStyle();
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
   const isAurora = style === "aurora";
   const isRTL = language === "ar";
   const accentColor = isAurora ? "#a855f7" : "#E26B3D";
@@ -48,7 +33,13 @@ export default function ContactPage() {
   };
 
   const inputClass = "w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 transition-all";
-  const inputStyle = { focusRingColor: accentColor };
+
+  const infoItems = [
+    { icon: Mail, label: t("contact.info.email"), value: "hello@botjourney.ai" },
+    { icon: Phone, label: t("contact.info.phone"), value: t("contact.info.phoneValue") },
+    { icon: MapPin, label: t("contact.info.office"), value: t("contact.info.officeValue") },
+    { icon: Clock, label: t("contact.info.responseTime"), value: t("contact.info.responseValue") },
+  ];
 
   return (
     <div className="min-h-screen bg-background" dir={isRTL ? "rtl" : "ltr"}>
@@ -63,7 +54,7 @@ export default function ContactPage() {
           <div className="mb-4">
             <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors">
               <ChevronLeft className="w-4 h-4" />
-              Back to Home
+              {t("nav.backToHome")}
             </Link>
           </div>
 
@@ -77,14 +68,14 @@ export default function ContactPage() {
             <div className="inline-flex items-center gap-2 mb-4 px-4 py-1.5 rounded-full text-sm font-medium border"
               style={{ background: `${accentColor}10`, borderColor: `${accentColor}25`, color: accentColor }}>
               <Mail className="w-3.5 h-3.5" />
-              Get in Touch
+              {t("contact.badge")}
             </div>
             <h1 className="text-4xl sm:text-5xl font-black text-foreground mb-4" style={{ fontFamily: "'Spectral', serif" }}>
-              Let's Build Something<br />
-              <span style={{ color: accentColor }}>Together</span>
+              {t("contact.heading")}<br />
+              <span style={{ color: accentColor }}>{t("contact.headingHighlight")}</span>
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Talk to one of our certified Databricks experts about your data intelligence goals.
+              {t("contact.subheading")}
             </p>
           </motion.div>
 
@@ -107,17 +98,17 @@ export default function ContactPage() {
                     <CheckCircle2 className="w-8 h-8" style={{ color: accentColor }} />
                   </div>
                   <h2 className="text-2xl font-black text-foreground mb-3" style={{ fontFamily: "'Spectral', serif" }}>
-                    Message Sent!
+                    {t("contact.success.title")}
                   </h2>
                   <p className="text-muted-foreground mb-6 text-sm leading-relaxed max-w-sm mx-auto">
-                    Thank you for reaching out. Our team will get back to you within 24 hours.
+                    {t("contact.success.desc")}
                   </p>
                   <button
                     onClick={() => { setSubmitted(false); setName(""); setEmail(""); setCompany(""); setMessage(""); }}
                     className="text-sm font-semibold transition-colors"
                     style={{ color: accentColor }}
                   >
-                    Send another message →
+                    {t("contact.success.again")}
                   </button>
                 </motion.div>
               ) : (
@@ -125,27 +116,27 @@ export default function ContactPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div className="space-y-2">
                       <label className="text-sm font-medium text-foreground flex items-center gap-1.5">
-                        <User className="w-3.5 h-3.5 text-muted-foreground" /> Full Name
+                        <User className="w-3.5 h-3.5 text-muted-foreground" /> {t("contact.form.name")}
                       </label>
                       <input
                         required
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        placeholder="Ahmad Al-Rashid"
+                        placeholder={t("contact.form.namePlaceholder") as string}
                         className={inputClass}
                         style={{ borderColor: name ? `${accentColor}40` : undefined }}
                       />
                     </div>
                     <div className="space-y-2">
                       <label className="text-sm font-medium text-foreground flex items-center gap-1.5">
-                        <Mail className="w-3.5 h-3.5 text-muted-foreground" /> Work Email
+                        <Mail className="w-3.5 h-3.5 text-muted-foreground" /> {t("contact.form.email")}
                       </label>
                       <input
                         required
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder="ahmad@company.com"
+                        placeholder={t("contact.form.emailPlaceholder") as string}
                         className={inputClass}
                         style={{ borderColor: email ? `${accentColor}40` : undefined }}
                       />
@@ -154,12 +145,12 @@ export default function ContactPage() {
 
                   <div className="space-y-2">
                     <label className="text-sm font-medium text-foreground flex items-center gap-1.5">
-                      <Building2 className="w-3.5 h-3.5 text-muted-foreground" /> Company
+                      <Building2 className="w-3.5 h-3.5 text-muted-foreground" /> {t("contact.form.company")}
                     </label>
                     <input
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
-                      placeholder="Your organization"
+                      placeholder={t("contact.form.companyPlaceholder") as string}
                       className={inputClass}
                       style={{ borderColor: company ? `${accentColor}40` : undefined }}
                     />
@@ -167,13 +158,13 @@ export default function ContactPage() {
 
                   <div className="space-y-2">
                     <label className="text-sm font-medium text-foreground flex items-center gap-1.5">
-                      <MessageSquare className="w-3.5 h-3.5 text-muted-foreground" /> How can we help?
+                      <MessageSquare className="w-3.5 h-3.5 text-muted-foreground" /> {t("contact.form.message")}
                     </label>
                     <textarea
                       required
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Tell us about your data intelligence goals, current challenges, or the project you have in mind..."
+                      placeholder={t("contact.form.messagePlaceholder") as string}
                       rows={5}
                       className={inputClass + " resize-none"}
                       style={{ borderColor: message ? `${accentColor}40` : undefined }}
@@ -188,11 +179,11 @@ export default function ContactPage() {
                     className="w-full py-3.5 rounded-xl text-white font-semibold text-sm transition-opacity disabled:opacity-70"
                     style={{ background: accentColor }}
                   >
-                    {isPending ? "Sending..." : "Send Message →"}
+                    {isPending ? t("contact.form.sending") : t("contact.form.submit")}
                   </motion.button>
 
                   <p className="text-xs text-muted-foreground text-center">
-                    We typically respond within 24 hours on business days.
+                    {t("contact.form.responseNote")}
                   </p>
                 </form>
               )}
@@ -204,12 +195,7 @@ export default function ContactPage() {
               transition={{ duration: 0.7, delay: 0.2 }}
               className="lg:col-span-2 space-y-6"
             >
-              {[
-                { icon: Mail, label: "Email", value: "hello@botjourney.ai" },
-                { icon: Phone, label: "Phone", value: "+966 11 000 0000" },
-                { icon: MapPin, label: "Office", value: "Riyadh, Saudi Arabia" },
-                { icon: Clock, label: "Response time", value: "Within 24 hours" },
-              ].map((item, i) => (
+              {infoItems.map((item, i) => (
                 <motion.div
                   key={item.label}
                   initial={{ opacity: 0, y: 20 }}
@@ -219,7 +205,7 @@ export default function ContactPage() {
                 >
                   <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
                     style={{ background: `${accentColor}12`, border: `1px solid ${accentColor}25` }}>
-                    <item.icon className="w-4.5 h-4.5 w-[18px] h-[18px]" style={{ color: accentColor }} />
+                    <item.icon className="w-[18px] h-[18px]" style={{ color: accentColor }} />
                   </div>
                   <div>
                     <div className="text-xs text-muted-foreground mb-0.5">{item.label}</div>
@@ -234,10 +220,10 @@ export default function ContactPage() {
                   <svg className="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="#FF3621" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
                   </svg>
-                  <span className="text-sm font-bold" style={{ color: "#FF3621" }}>Official Databricks Partner</span>
+                  <span className="text-sm font-bold" style={{ color: "#FF3621" }}>{t("contact.partner.badge")}</span>
                 </div>
                 <p className="text-xs text-muted-foreground leading-relaxed">
-                  Certified Databricks Select Partner with engineers specializing in Unity Catalog, Delta Lake, and SQL Warehouses for MENA enterprises.
+                  {t("contact.partner.desc")}
                 </p>
               </div>
             </motion.div>
