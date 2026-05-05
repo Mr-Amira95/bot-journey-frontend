@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { useStyle } from "@/context/StyleContext";
-import { AnimatedCounter } from "./ui/AnimatedCounter";
 import logoDark from "@assets/logo_dark_(2)_1777984016224.png";
 import logoLight from "@assets/logo_light_(2)_1777984016225.png";
 
@@ -118,50 +117,6 @@ export function Loader({ onComplete }: { onComplete: () => void }) {
               BotJourney<span style={{ color: spinnerColor }}>.</span>
             </motion.div>
 
-            <div className="flex gap-8 mb-12">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 }}
-                className="text-center"
-              >
-                <div className="text-sm mb-1" style={{ color: chartColors.brand1, fontFamily: "'DM Mono', monospace" }}>
-                  {t("hero.kpi.revenue")}
-                </div>
-                <div className="text-white text-2xl font-bold">
-                  +<AnimatedCounter to={24} duration={1.5} formatter={(v) => Math.round(v) + "%"} />
-                </div>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.0 }}
-                className="text-center"
-              >
-                <div className="text-sm mb-1" style={{ color: isAurora ? "#06b6d4" : "#F2EEE5", fontFamily: "'DM Mono', monospace", opacity: 0.7 }}>
-                  {t("hero.kpi.activeUsers")}
-                </div>
-                <div className="text-white text-2xl font-bold">
-                  <AnimatedCounter to={12847} duration={1.5} formatter={(v) => Math.round(v).toLocaleString()} />
-                </div>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.5 }}
-                className="text-center"
-              >
-                <div className="text-sm mb-1" style={{ color: "#2d9a6b", fontFamily: "'DM Mono', monospace" }}>
-                  {t("hero.kpi.opsEfficiency")}
-                </div>
-                <div className="text-white text-2xl font-bold">
-                  <AnimatedCounter to={94.2} duration={1.5} formatter={(v) => v.toFixed(1) + "%"} />
-                </div>
-              </motion.div>
-            </div>
-
             <div className="h-6 w-64 text-center">
               <AnimatePresence mode="wait">
                 <motion.p
@@ -177,35 +132,6 @@ export function Loader({ onComplete }: { onComplete: () => void }) {
               </AnimatePresence>
             </div>
 
-            <div className="mt-8 w-64 h-16 relative">
-              <svg viewBox="0 0 100 20" className="w-full h-full overflow-visible">
-                <motion.path
-                  d="M0,15 Q10,15 20,10 T40,12 T60,5 T80,8 T100,2"
-                  fill="none"
-                  stroke={spinnerColor}
-                  strokeWidth="0.5"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 2.5, ease: "easeInOut" }}
-                />
-                {isAurora && (
-                  <motion.path
-                    d="M0,18 Q15,18 25,14 T50,15 T75,8 T100,5"
-                    fill="none"
-                    stroke="#06b6d4"
-                    strokeWidth="0.4"
-                    opacity={0.5}
-                    initial={{ pathLength: 0 }}
-                    animate={{ pathLength: 1 }}
-                    transition={{ duration: 2.5, ease: "easeInOut", delay: 0.3 }}
-                  />
-                )}
-              </svg>
-              <div
-                className="absolute inset-0 bg-gradient-to-t to-transparent h-full w-full"
-                style={{ background: `linear-gradient(to top, ${bgColor}, transparent)` }}
-              />
-            </div>
           </motion.div>
         </motion.div>
       )}
