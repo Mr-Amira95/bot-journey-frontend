@@ -39,7 +39,9 @@ export function Navbar() {
       ? window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
       : theme;
 
-  const isDark = resolvedTheme === "dark" || isAurora;
+  // These pages always have a dark background regardless of user theme preference
+  const isAlwaysDarkPage = location.startsWith("/blog") || location.startsWith("/databricks");
+  const isDark = resolvedTheme === "dark" || isAurora || isAlwaysDarkPage;
   const logoSrc = isDark ? logoDark : logoLight;
 
   const accentColor = isAurora ? "#a855f7" : "#E26B3D";
