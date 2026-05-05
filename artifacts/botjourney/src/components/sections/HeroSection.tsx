@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, type ComponentProps } from "react";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { useStyle } from "@/context/StyleContext";
@@ -168,7 +168,7 @@ function DashboardPreview({ isAurora }: { isAurora: boolean }) {
   );
 }
 
-function AuroraHero() {
+function AuroraHero({ onContact }: { onContact: () => void }) {
   const { t } = useLanguage();
 
   return (
@@ -271,6 +271,7 @@ function AuroraHero() {
               <motion.button
                 whileHover={{ scale: 1.03, boxShadow: "0 0 40px rgba(168,85,247,0.6)" }}
                 whileTap={{ scale: 0.97 }}
+                onClick={onContact}
                 className="relative flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-white font-bold text-base overflow-hidden"
                 style={{ background: "linear-gradient(135deg, #a855f7, #06b6d4)" }}
                 data-testid="btn-book-demo-hero"
@@ -278,6 +279,19 @@ function AuroraHero() {
                 <motion.div className="absolute inset-0 bg-white/10" initial={{ x: "-100%" }} whileHover={{ x: "100%" }} transition={{ duration: 0.5 }} />
                 <span className="relative z-10">{t("hero.bookDemo")}</span>
                 <ArrowRight className="w-4 h-4 relative z-10" />
+              </motion.button>
+              <motion.button
+                whileHover={{ scale: 1.03, borderColor: "rgba(168,85,247,0.6)" }}
+                whileTap={{ scale: 0.97 }}
+                onClick={onContact}
+                className="flex items-center justify-center gap-3 px-8 py-4 rounded-2xl text-white/70 font-semibold text-base transition-all"
+                style={{ border: "1px solid rgba(255,255,255,0.12)", background: "rgba(255,255,255,0.03)" }}
+                data-testid="btn-see-how-hero"
+              >
+                <div className="w-7 h-7 rounded-full flex items-center justify-center" style={{ border: "1px solid rgba(255,255,255,0.2)" }}>
+                  <Play className="w-3 h-3 fill-current ms-0.5" />
+                </div>
+                {t("hero.seeHowItWorks")}
               </motion.button>
             </motion.div>
           </div>
@@ -292,12 +306,12 @@ function AuroraHero() {
   );
 }
 
-export function HeroSection() {
+export function HeroSection({ onContact }: { onContact: () => void }) {
   const { style } = useStyle();
   const { t } = useLanguage();
   const isAurora = style === "aurora";
 
-  if (isAurora) return <AuroraHero />;
+  if (isAurora) return <AuroraHero onContact={onContact} />;
 
   return (
     <section
@@ -417,6 +431,7 @@ export function HeroSection() {
               <motion.button
                 whileHover={{ scale: 1.03, boxShadow: "0 0 30px rgba(226,107,61,0.45)" }}
                 whileTap={{ scale: 0.97 }}
+                onClick={onContact}
                 className="relative flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-white font-bold text-base overflow-hidden"
                 style={{ background: "#E26B3D", boxShadow: "0 4px 20px rgba(226,107,61,0.25)" }}
                 data-testid="btn-book-demo-hero"
@@ -426,6 +441,18 @@ export function HeroSection() {
                 <ArrowRight className="w-4 h-4 relative z-10 group-hover:translate-x-1 transition-transform" />
               </motion.button>
 
+              <motion.button
+                whileHover={{ scale: 1.03, backgroundColor: "hsl(var(--muted))" }}
+                whileTap={{ scale: 0.97 }}
+                onClick={onContact}
+                className="flex items-center justify-center gap-3 px-8 py-4 rounded-2xl text-foreground font-semibold text-base border border-border transition-colors"
+                data-testid="btn-see-how-hero"
+              >
+                <div className="w-7 h-7 rounded-full border border-border flex items-center justify-center">
+                  <Play className="w-3 h-3 fill-current ms-0.5" />
+                </div>
+                {t("hero.seeHowItWorks")}
+              </motion.button>
             </motion.div>
 
           </div>

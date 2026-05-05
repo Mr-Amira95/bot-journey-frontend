@@ -11,6 +11,7 @@ import { DatabricksPartner } from "@/components/sections/DatabricksPartner";
 import { MobileSection } from "@/components/sections/MobileSection";
 import { WhyBotJourney } from "@/components/sections/WhyBotJourney";
 import { CTASection } from "@/components/sections/CTASection";
+import { ContactModal } from "@/components/ContactModal";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
@@ -86,6 +87,7 @@ function Footer() {
 
 export default function Home() {
   const [loading, setLoading] = useState(true);
+  const [contactOpen, setContactOpen] = useState(false);
 
   return (
     <>
@@ -102,7 +104,7 @@ export default function Home() {
       >
         <Navbar />
         <main className="flex-1 w-full">
-          <HeroSection />
+          <HeroSection onContact={() => setContactOpen(true)} />
           <DashboardSection />
           <AISection />
           <HowItWorks />
@@ -110,10 +112,12 @@ export default function Home() {
           <UseCases />
           <MobileSection />
           <WhyBotJourney />
-          <CTASection />
+          <CTASection onContact={() => setContactOpen(true)} />
         </main>
         <Footer />
       </motion.div>
+
+      <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
     </>
   );
 }

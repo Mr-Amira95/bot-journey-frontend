@@ -4,7 +4,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useStyle } from "@/context/StyleContext";
 import { ArrowRight, Mail, Sparkles, Zap, Globe, Shield } from "lucide-react";
 
-function AuroraCTA() {
+function AuroraCTA({ onContact }: { onContact: () => void }) {
   const { t } = useLanguage();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
@@ -66,6 +66,7 @@ function AuroraCTA() {
               whileTap={{ scale: 0.97 }}
               animate={{ boxShadow: ["0 0 20px rgba(168,85,247,0.3)", "0 0 50px rgba(168,85,247,0.7)", "0 0 20px rgba(168,85,247,0.3)"] }}
               transition={{ duration: 2.5, repeat: Infinity }}
+              onClick={onContact}
               className="relative px-10 py-5 text-white font-bold rounded-2xl text-lg overflow-hidden group"
               style={{ background: "linear-gradient(135deg, #a855f7 0%, #06b6d4 100%)" }}
               data-testid="btn-book-demo-cta">
@@ -77,6 +78,7 @@ function AuroraCTA() {
             </motion.button>
 
             <motion.button whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
+              onClick={onContact}
               className="flex items-center gap-2 px-8 py-5 border text-white font-semibold rounded-2xl text-lg transition-colors"
               style={{ borderColor: "rgba(255,255,255,0.15)", background: "rgba(255,255,255,0.03)" }}
               data-testid="btn-contact-us">
@@ -116,14 +118,14 @@ const corporateParticles = Array.from({ length: 20 }, (_, i) => ({
   color: i % 2 === 0 ? "#E26B3D" : "#0F1B3D",
 }));
 
-export function CTASection() {
+export function CTASection({ onContact }: { onContact: () => void }) {
   const { t } = useLanguage();
   const { style } = useStyle();
   const isAurora = style === "aurora";
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
 
-  if (isAurora) return <AuroraCTA />;
+  if (isAurora) return <AuroraCTA onContact={onContact} />;
 
   return (
     <section ref={ref} className="relative py-32 overflow-hidden" data-testid="cta-section">
@@ -148,12 +150,14 @@ export function CTASection() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <motion.button whileHover={{ scale: 1.05, boxShadow: "0 0 50px rgba(226,107,61,0.7)" }} whileTap={{ scale: 0.97 }}
               animate={{ boxShadow: ["0 0 20px rgba(226,107,61,0.3)", "0 0 40px rgba(226,107,61,0.6)", "0 0 20px rgba(226,107,61,0.3)"] }} transition={{ duration: 2, repeat: Infinity }}
+              onClick={onContact}
               className="relative px-10 py-5 bg-[#E26B3D] text-white font-bold rounded-2xl text-lg overflow-hidden group" data-testid="btn-book-demo-cta">
               <span className="relative z-10 flex items-center gap-2">{t("cta.button")}<ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" /></span>
               <motion.div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
                 animate={{ x: ["-100%", "200%"] }} transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut", repeatDelay: 1 }} />
             </motion.button>
             <motion.button whileHover={{ scale: 1.03, backgroundColor: "rgba(255,255,255,0.1)" }} whileTap={{ scale: 0.97 }}
+              onClick={onContact}
               className="flex items-center gap-2 px-8 py-5 border border-white/20 text-white font-semibold rounded-2xl text-lg transition-colors" data-testid="btn-contact-us">
               <Mail className="w-5 h-5" />Contact Sales
             </motion.button>

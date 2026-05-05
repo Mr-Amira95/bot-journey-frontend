@@ -1,9 +1,10 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import { motion, useInView } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { useStyle } from "@/context/StyleContext";
 import { ArrowRight, CheckCircle2, Shield, Zap, Database, BarChart3, BrainCircuit, Globe, ChevronLeft } from "lucide-react";
+import { ContactModal } from "@/components/ContactModal";
 
 const DB_RED = "#FF3621";
 
@@ -28,6 +29,7 @@ export default function DatabricksPage() {
   const { t, language } = useLanguage();
   const { style } = useStyle();
   const isAurora = style === "aurora";
+  const [contactOpen, setContactOpen] = useState(false);
   const heroRef = useRef<HTMLDivElement>(null);
   const servicesRef = useRef<HTMLDivElement>(null);
   const whyRef = useRef<HTMLDivElement>(null);
@@ -132,6 +134,7 @@ export default function DatabricksPage() {
               <motion.button
                 whileHover={{ scale: 1.04, boxShadow: `0 0 40px ${accentColor}88` }}
                 whileTap={{ scale: 0.97 }}
+                onClick={() => setContactOpen(true)}
                 className="flex items-center gap-2 px-10 py-4 rounded-2xl text-white font-bold text-base"
                 style={{ background: accentColor, boxShadow: `0 4px 20px ${accentColor}44` }}
                 data-testid="btn-databricks-cta-primary"
@@ -142,6 +145,7 @@ export default function DatabricksPage() {
               <motion.button
                 whileHover={{ scale: 1.03, borderColor: `${accentColor}60` }}
                 whileTap={{ scale: 0.97 }}
+                onClick={() => setContactOpen(true)}
                 className="flex items-center gap-2 px-10 py-4 rounded-2xl font-semibold text-base transition-all"
                 style={{ border: "1px solid rgba(255,255,255,0.15)", color: "rgba(255,255,255,0.7)", background: "rgba(255,255,255,0.03)" }}
                 data-testid="btn-databricks-cta-secondary"
@@ -369,6 +373,7 @@ export default function DatabricksPage() {
                 whileTap={{ scale: 0.97 }}
                 animate={{ boxShadow: [`0 0 20px ${accentColor}44`, `0 0 40px ${accentColor}88`, `0 0 20px ${accentColor}44`] }}
                 transition={{ duration: 2.5, repeat: Infinity }}
+                onClick={() => setContactOpen(true)}
                 className="inline-flex items-center gap-2 px-12 py-5 rounded-2xl text-white font-bold text-lg"
                 style={{ background: accentColor }}
                 data-testid="btn-databricks-bottom-cta"
@@ -381,6 +386,8 @@ export default function DatabricksPage() {
         </section>
 
       </div>
+
+      <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
     </>
   );
 }
