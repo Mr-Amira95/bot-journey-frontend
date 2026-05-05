@@ -16,7 +16,7 @@ const miniData = [
 
 function DashboardPreview({ isAurora }: { isAurora: boolean }) {
   const accentColor = isAurora ? "#a855f7" : "#E26B3D";
-  const accentColor2 = isAurora ? "#06b6d4" : "#0F1B3D";
+  const accentColor2 = isAurora ? "#06b6d4" : "hsl(var(--foreground))";
 
   return (
     <motion.div
@@ -408,7 +408,7 @@ export function HeroSection({ onContact }: { onContact: () => void }) {
               {[
                 { label: "Revenue Growth", value: 23, prefix: "+", suffix: "%", color: "#E26B3D" },
                 { label: "Avg. Efficiency", value: 94.2, suffix: "%", color: "#2d9a6b", fmt: (v: number) => v.toFixed(1) },
-                { label: "Data Integrations", value: 47, color: "#0F1B3D" },
+                { label: "Data Integrations", value: 47, color: "hsl(var(--foreground))" },
               ].map((s, i) => (
                 <div key={s.label}>
                   <div className="text-2xl sm:text-3xl font-black" style={{ color: s.color, fontFamily: "'Spectral', serif" }}>
