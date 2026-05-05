@@ -1,23 +1,8 @@
-import { useEffect } from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { useStyle } from "@/context/StyleContext";
 import { ChevronLeft, Clock, Tag, ArrowRight } from "lucide-react";
-
-function PageMeta() {
-  useEffect(() => {
-    const prev = document.title;
-    document.title = "Why Choose a Certified Databricks Partner? | BotJourney Blog";
-    const descTag = document.querySelector('meta[name="description"]');
-    const prevDesc = descTag?.getAttribute("content") || "";
-    if (descTag) descTag.setAttribute("content", "Discover why choosing a certified Databricks partner — over a generic SI or DIY approach — dramatically accelerates enterprise data engineering outcomes. BotJourney explains what to look for.");
-    return () => {
-      document.title = prev;
-      if (descTag) descTag.setAttribute("content", prevDesc);
-    };
-  }, []);
-  return null;
-}
+import { PageSEO } from "@/components/PageSEO";
 
 export default function WhyDatabricksPartnerPost() {
   const { style } = useStyle();
@@ -29,7 +14,11 @@ export default function WhyDatabricksPartnerPost() {
 
   return (
     <>
-      <PageMeta />
+      <PageSEO
+        title="Why Choose a Certified Databricks Partner? | BotJourney Blog"
+        description="Discover why choosing a certified Databricks partner — over a generic SI or DIY approach — dramatically accelerates enterprise data engineering outcomes. What to look for."
+        canonical="/blog/why-databricks-partner"
+      />
       <div className="min-h-screen pt-20" style={{ background: bgGradient }}>
         <article className="py-10 md:py-16" data-testid="blog-post-why-databricks-partner">
           <div className="container mx-auto px-4 md:px-8 max-w-3xl mb-4">

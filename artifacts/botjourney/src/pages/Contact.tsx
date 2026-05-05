@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { PageSEO } from "@/components/PageSEO";
 import { Link } from "wouter";
 import { motion, useInView } from "framer-motion";
 import { useStyle } from "@/context/StyleContext";
@@ -51,9 +52,10 @@ export default function ContactPage() {
 
   return (
     <div className="min-h-screen bg-background" dir={isRTL ? "rtl" : "ltr"}>
-      <PageMeta
+      <PageSEO
         title="Contact Us — BotJourney | Talk to a Databricks Expert"
         description="Get in touch with BotJourney's team of certified Databricks experts. Request a consultation for enterprise data intelligence solutions in Saudi Arabia and MENA."
+        canonical="/contact"
       />
 
       <main className="pt-28 pb-24">

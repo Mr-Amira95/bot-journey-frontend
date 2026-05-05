@@ -1,11 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
 
   <url>
     <loc>https://www.botjourney.ai/</loc>
     <lastmod>2026-05-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.botjourney.ai/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.botjourney.ai/"/>
+  </url>
+
+  <url>
+    <loc>https://www.botjourney.ai/projects</loc>
+    <lastmod>2026-05-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.botjourney.ai/projects"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.botjourney.ai/projects"/>
   </url>
 
   <url>
@@ -13,6 +25,17 @@
     <lastmod>2026-05-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.botjourney.ai/databricks"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.botjourney.ai/databricks"/>
+  </url>
+
+  <url>
+    <loc>https://www.botjourney.ai/contact</loc>
+    <lastmod>2026-05-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.botjourney.ai/contact"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.botjourney.ai/contact"/>
   </url>
 
   <url>
@@ -20,6 +43,8 @@
     <lastmod>2026-05-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.botjourney.ai/blog"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.botjourney.ai/blog"/>
   </url>
 
   <url>
@@ -27,6 +52,8 @@
     <lastmod>2026-05-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.botjourney.ai/blog/why-databricks-partner"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.botjourney.ai/blog/why-databricks-partner"/>
   </url>
 
   <url>
@@ -34,6 +61,8 @@
     <lastmod>2026-05-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.botjourney.ai/blog/databricks-vs-data-warehouses"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.botjourney.ai/blog/databricks-vs-data-warehouses"/>
   </url>
 
   <url>
@@ -41,6 +70,8 @@
     <lastmod>2026-05-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.botjourney.ai/blog/scalable-data-pipelines-databricks"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.botjourney.ai/blog/scalable-data-pipelines-databricks"/>
   </url>
 
 </urlset>

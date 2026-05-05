@@ -1,4 +1,5 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
+import { PageSEO } from "@/components/PageSEO";
 import { Link } from "wouter";
 import { motion, useInView } from "framer-motion";
 import { useStyle } from "@/context/StyleContext";
@@ -77,21 +78,6 @@ const projects = [
   },
 ];
 
-function PageMeta({ title, description }: { title: string; description: string }) {
-  useEffect(() => {
-    const prev = document.title;
-    document.title = title;
-    const descTag = document.querySelector('meta[name="description"]');
-    const prevDesc = descTag?.getAttribute("content") || "";
-    if (descTag) descTag.setAttribute("content", description);
-    return () => {
-      document.title = prev;
-      if (descTag) descTag.setAttribute("content", prevDesc);
-    };
-  }, [title, description]);
-  return null;
-}
-
 function ProjectCard({ project, index }: { project: typeof projects[0]; index: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
@@ -169,9 +155,10 @@ export default function ProjectsPage() {
 
   return (
     <div className="min-h-screen bg-background" dir={isRTL ? "rtl" : "ltr"}>
-      <PageMeta
+      <PageSEO
         title="Projects — BotJourney | Enterprise Data Intelligence Case Studies"
         description="Explore BotJourney's portfolio of enterprise data intelligence projects across Government, Banking, Healthcare, Real Estate, Retail, and Energy sectors in Saudi Arabia."
+        canonical="/projects"
       />
 
       <main className="pt-28 pb-24">

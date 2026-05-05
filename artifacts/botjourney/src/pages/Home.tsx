@@ -10,6 +10,7 @@ import { MobileSection } from "@/components/sections/MobileSection";
 import { WhyBotJourney } from "@/components/sections/WhyBotJourney";
 import { CTASection } from "@/components/sections/CTASection";
 import { ContactModal } from "@/components/ContactModal";
+import { PageSEO } from "@/components/PageSEO";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function Home() {
@@ -18,6 +19,11 @@ export default function Home() {
 
   return (
     <>
+      <PageSEO
+        title="BotJourney | Certified Databricks Partner — Data Engineering & AI Analytics | Middle East"
+        description="BotJourney is a certified Databricks partner delivering enterprise data engineering, AI analytics, and custom dashboard solutions across the Middle East and globally. Implement in under 2 weeks."
+        canonical="/"
+      />
       <AnimatePresence>
         {loading && <Loader onComplete={() => setLoading(false)} />}
       </AnimatePresence>

@@ -1,23 +1,8 @@
-import { useEffect } from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { useStyle } from "@/context/StyleContext";
 import { ChevronLeft, Clock, Tag, ArrowRight } from "lucide-react";
-
-function PageMeta() {
-  useEffect(() => {
-    const prev = document.title;
-    document.title = "Building Scalable Data Pipelines with Databricks | BotJourney Blog";
-    const descTag = document.querySelector('meta[name="description"]');
-    const prevDesc = descTag?.getAttribute("content") || "";
-    if (descTag) descTag.setAttribute("content", "A practical guide to building production-grade, scalable data pipelines with Databricks — covering Delta Lake ingestion, Databricks Workflows, and the architecture decisions our certified engineers make on every engagement.");
-    return () => {
-      document.title = prev;
-      if (descTag) descTag.setAttribute("content", prevDesc);
-    };
-  }, []);
-  return null;
-}
+import { PageSEO } from "@/components/PageSEO";
 
 export default function ScalableDataPipelinesPost() {
   const { style } = useStyle();
@@ -52,7 +37,11 @@ export default function ScalableDataPipelinesPost() {
 
   return (
     <>
-      <PageMeta />
+      <PageSEO
+        title="Building Scalable Data Pipelines with Databricks | BotJourney Blog"
+        description="A practical guide to building production-grade, scalable data pipelines with Databricks — covering Delta Lake ingestion, Databricks Workflows, and the Medallion Architecture."
+        canonical="/blog/scalable-data-pipelines-databricks"
+      />
       <div className="min-h-screen pt-20" style={{ background: bgGradient }}>
         <article className="py-10 md:py-16" data-testid="blog-post-scalable-pipelines">
           <div className="container mx-auto px-4 md:px-8 max-w-3xl mb-4">

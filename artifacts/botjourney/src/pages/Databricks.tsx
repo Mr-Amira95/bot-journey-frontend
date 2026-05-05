@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { PageSEO } from "@/components/PageSEO";
 import { Link } from "wouter";
 import { motion, useInView } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
@@ -55,9 +56,10 @@ export default function DatabricksPage() {
 
   return (
     <>
-      <PageMeta
+      <PageSEO
         title="Databricks Partner — Consulting & Implementation Services | BotJourney"
         description="BotJourney is a certified Databricks partner offering data engineering, Databricks consulting, and implementation services for enterprises in the Middle East and globally."
+        canonical="/databricks"
       />
 
       <div className="min-h-screen pt-20" style={{ background: bgGradient }}>

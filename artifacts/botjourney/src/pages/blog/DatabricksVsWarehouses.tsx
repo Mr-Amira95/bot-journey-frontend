@@ -1,23 +1,8 @@
-import { useEffect } from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { useStyle } from "@/context/StyleContext";
 import { ChevronLeft, Clock, Tag, ArrowRight } from "lucide-react";
-
-function PageMeta() {
-  useEffect(() => {
-    const prev = document.title;
-    document.title = "Databricks vs Traditional Data Warehouses: What Enterprises Need to Know | BotJourney Blog";
-    const descTag = document.querySelector('meta[name="description"]');
-    const prevDesc = descTag?.getAttribute("content") || "";
-    if (descTag) descTag.setAttribute("content", "An honest, enterprise-focused comparison of Databricks Lakehouse against Snowflake, Redshift, BigQuery, and legacy on-prem data warehouses. Make the right strategic decision.");
-    return () => {
-      document.title = prev;
-      if (descTag) descTag.setAttribute("content", prevDesc);
-    };
-  }, []);
-  return null;
-}
+import { PageSEO } from "@/components/PageSEO";
 
 export default function DatabricksVsWarehousesPost() {
   const { style } = useStyle();
@@ -38,7 +23,11 @@ export default function DatabricksVsWarehousesPost() {
 
   return (
     <>
-      <PageMeta />
+      <PageSEO
+        title="Databricks vs Traditional Data Warehouses: What Enterprises Need to Know | BotJourney Blog"
+        description="An honest, enterprise-focused comparison of Databricks Lakehouse against Snowflake, Redshift, BigQuery, and legacy on-prem data warehouses. Make the right strategic decision."
+        canonical="/blog/databricks-vs-data-warehouses"
+      />
       <div className="min-h-screen pt-20" style={{ background: bgGradient }}>
         <article className="py-10 md:py-16" data-testid="blog-post-databricks-vs-warehouses">
           <div className="container mx-auto px-4 md:px-8 max-w-3xl mb-4">

@@ -1,24 +1,9 @@
-import { useEffect } from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { useStyle } from "@/context/StyleContext";
 import { ArrowRight, Clock, Tag } from "lucide-react";
-
-function PageMeta({ title, description }: { title: string; description: string }) {
-  useEffect(() => {
-    const prev = document.title;
-    document.title = title;
-    const descTag = document.querySelector('meta[name="description"]');
-    const prevDesc = descTag?.getAttribute("content") || "";
-    if (descTag) descTag.setAttribute("content", description);
-    return () => {
-      document.title = prev;
-      if (descTag) descTag.setAttribute("content", prevDesc);
-    };
-  }, [title, description]);
-  return null;
-}
+import { PageSEO } from "@/components/PageSEO";
 
 export default function BlogPage() {
   const { t } = useLanguage();
@@ -34,9 +19,10 @@ export default function BlogPage() {
 
   return (
     <>
-      <PageMeta
+      <PageSEO
         title="Blog — Databricks & Data Engineering Insights | BotJourney"
         description="Expert perspectives on Databricks consulting, data engineering, enterprise AI analytics, and the Databricks Lakehouse from BotJourney's certified partner team."
+        canonical="/blog"
       />
       <div style={{ background: bgGradient }}>
         <section className="pt-28 pb-16 md:pb-20 text-center relative overflow-hidden" data-testid="blog-hero">

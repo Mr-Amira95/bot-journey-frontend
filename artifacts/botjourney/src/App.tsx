@@ -14,7 +14,6 @@ import ScalableDataPipelinesPost from "@/pages/blog/ScalableDataPipelines";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { StyleProvider } from "@/context/StyleContext";
-import { SchemaMarkup } from "@/components/SchemaMarkup";
 import { ChatWidget } from "@/components/ChatWidget";
 import { Layout } from "@/components/Layout";
 
@@ -43,7 +42,6 @@ function App() {
         <LanguageProvider>
           <QueryClientProvider client={queryClient}>
             <TooltipProvider>
-              <SchemaMarkup />
               <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
                 <Layout>
                   <Router />
