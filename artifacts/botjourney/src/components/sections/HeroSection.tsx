@@ -374,7 +374,7 @@ export function HeroSection() {
                   className="inline-block me-3"
                   style={{
                     color: (i === 1 || word === "Data" || word === "بياناتك") ? "#E26B3D"
-                      : (i === arr.length - 1 || word === "Intelligence" || word === "الذكاء") ? "#0F1B3D"
+                      : (word === "Intelligence" || word === "الذكاء") ? "#0F1B3D"
                       : undefined,
                   }}
                   initial={{ opacity: 0, y: 20 }}
