@@ -249,15 +249,15 @@ export function HeroSection() {
       data-testid="hero-section">
       <div className="absolute inset-0 overflow-hidden">
         <motion.div className="absolute top-[-20%] left-[-10%] w-[70%] h-[70%] rounded-full opacity-[0.12] dark:opacity-[0.18]"
-          style={{ background: "radial-gradient(circle, #fd7112 0%, transparent 70%)" }}
+          style={{ background: "radial-gradient(circle, #E26B3D 0%, transparent 70%)" }}
           animate={{ x: [0, 30, 0], y: [0, -20, 0], scale: [1, 1.1, 1] }}
           transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }} />
         <motion.div className="absolute bottom-[-20%] right-[-10%] w-[60%] h-[60%] rounded-full opacity-[0.12] dark:opacity-[0.18]"
-          style={{ background: "radial-gradient(circle, #1474aa 0%, transparent 70%)" }}
+          style={{ background: "radial-gradient(circle, #0F1B3D 0%, transparent 70%)" }}
           animate={{ x: [0, -20, 0], y: [0, 20, 0], scale: [1, 1.15, 1] }}
           transition={{ duration: 15, repeat: Infinity, ease: "easeInOut", delay: 2 }} />
         <div className="absolute inset-0 opacity-[0.03] dark:opacity-[0.06]"
-          style={{ backgroundImage: "linear-gradient(#fd7112 1px, transparent 1px), linear-gradient(90deg, #fd7112 1px, transparent 1px)", backgroundSize: "50px 50px" }} />
+          style={{ backgroundImage: "linear-gradient(#E26B3D 1px, transparent 1px), linear-gradient(90deg, #E26B3D 1px, transparent 1px)", backgroundSize: "50px 50px" }} />
       </div>
 
       <motion.div style={{ y: y1 }} className="absolute inset-0 pointer-events-none">
@@ -271,13 +271,13 @@ export function HeroSection() {
         </FloatingWidget>
         <FloatingWidget className="bottom-[28%] left-[6%] lg:left-[10%] w-44" delay={1.0}>
           <div className="text-xs text-muted-foreground mb-1">{t("hero.kpi.activeUsers")}</div>
-          <div className="text-xl font-bold" style={{ color: "#1474aa" }}><AnimatedCounter to={12847} duration={2.5} /></div>
-          <div className="flex gap-0.5 mt-2">{miniBarData.map((d, i) => (<motion.div key={i} className="flex-1 rounded-sm" style={{ height: `${d.v * 0.3}px`, background: "#1474aa99" }} initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ delay: 1.2 + i * 0.1, duration: 0.5 }} />))}</div>
+          <div className="text-xl font-bold" style={{ color: "#0F1B3D" }}><AnimatedCounter to={12847} duration={2.5} /></div>
+          <div className="flex gap-0.5 mt-2">{miniBarData.map((d, i) => (<motion.div key={i} className="flex-1 rounded-sm" style={{ height: `${d.v * 0.3}px`, background: "#0F1B3D99" }} initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ delay: 1.2 + i * 0.1, duration: 0.5 }} />))}</div>
         </FloatingWidget>
         <FloatingWidget className="top-[18%] right-[5%] lg:right-[8%] w-44" delay={1.2}>
           <div className="text-xs text-muted-foreground mb-1">{t("hero.kpi.opsEfficiency")}</div>
-          <div className="text-xl font-bold" style={{ color: "#fd7112" }}><AnimatedCounter to={94.2} duration={2} formatter={(v) => v.toFixed(1) + "%"} /></div>
-          <div className="mt-2 h-1.5 bg-muted rounded-full overflow-hidden"><motion.div className="h-full rounded-full" style={{ background: "#fd7112" }} initial={{ width: "0%" }} animate={{ width: "94.2%" }} transition={{ delay: 1.5, duration: 1.5, ease: "easeOut" }} /></div>
+          <div className="text-xl font-bold" style={{ color: "#E26B3D" }}><AnimatedCounter to={94.2} duration={2} formatter={(v) => v.toFixed(1) + "%"} /></div>
+          <div className="mt-2 h-1.5 bg-muted rounded-full overflow-hidden"><motion.div className="h-full rounded-full" style={{ background: "#E26B3D" }} initial={{ width: "0%" }} animate={{ width: "94.2%" }} transition={{ delay: 1.5, duration: 1.5, ease: "easeOut" }} /></div>
         </FloatingWidget>
         <FloatingWidget className="bottom-[25%] right-[5%] lg:right-[9%] w-48" delay={1.4}>
           <div className="text-xs text-muted-foreground mb-1">{t("hero.kpi.dataSources")}</div>
@@ -292,12 +292,12 @@ export function HeroSection() {
         </motion.div>
         <motion.h1 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.35 }} className="text-5xl sm:text-6xl lg:text-7xl font-black leading-[1.05] tracking-tight text-foreground mb-6">
           {t("hero.headline").split(" ").map((word, i) => (
-            <motion.span key={i} className="inline-block me-3" style={{ color: word === "Data" || word === "بياناتك" ? "#fd7112" : word === "Instant" || word === "فورية" ? "#1474aa" : undefined }} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 + i * 0.07, duration: 0.6 }}>{word}</motion.span>
+            <motion.span key={i} className="inline-block me-3" style={{ color: word === "Data" || word === "بياناتك" ? "#E26B3D" : word === "Instant" || word === "فورية" ? "#0F1B3D" : undefined }} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 + i * 0.07, duration: 0.6 }}>{word}</motion.span>
           ))}
         </motion.h1>
         <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.7 }} className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed">{t("hero.subheadline")}</motion.p>
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.9 }} className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <motion.button whileHover={{ scale: 1.03, boxShadow: "0 0 30px rgba(253,113,18,0.5)" }} whileTap={{ scale: 0.97 }} className="relative px-8 py-4 bg-[#fd7112] text-white font-semibold rounded-xl text-base shadow-lg shadow-[#fd7112]/30 overflow-hidden group" data-testid="btn-book-demo-hero">
+          <motion.button whileHover={{ scale: 1.03, boxShadow: "0 0 30px rgba(226,107,61,0.5)" }} whileTap={{ scale: 0.97 }} className="relative px-8 py-4 bg-[#E26B3D] text-white font-semibold rounded-xl text-base shadow-lg shadow-[#E26B3D]/30 overflow-hidden group" data-testid="btn-book-demo-hero">
             <span className="relative z-10 flex items-center gap-2">{t("hero.bookDemo")}<ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" /></span>
             <motion.div className="absolute inset-0 bg-white/20" initial={{ x: "-100%" }} whileHover={{ x: "100%" }} transition={{ duration: 0.5 }} />
           </motion.button>

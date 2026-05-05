@@ -5,8 +5,8 @@ import { useStyle } from "@/context/StyleContext";
 import { Database, Zap, BarChart2, MessageSquare } from "lucide-react";
 
 const steps = [
-  { key: "connect", icon: Database, num: "01", corporate: "#1474aa", aurora: "#a855f7" },
-  { key: "transform", icon: Zap, num: "02", corporate: "#fd7112", aurora: "#06b6d4" },
+  { key: "connect", icon: Database, num: "01", corporate: "#0F1B3D", aurora: "#a855f7" },
+  { key: "transform", icon: Zap, num: "02", corporate: "#E26B3D", aurora: "#06b6d4" },
   { key: "visualize", icon: BarChart2, num: "03", corporate: "#22c55e", aurora: "#34d399" },
   { key: "ask", icon: MessageSquare, num: "04", corporate: "#a855f7", aurora: "#ec4899" },
 ];
@@ -126,7 +126,7 @@ export function HowItWorks() {
 
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
-  const colors = ["#1474aa", "#fd7112", "#22c55e", "#a855f7"];
+  const colors = ["#0F1B3D", "#E26B3D", "#2d9a6b", "#7c5cbf"];
 
   return (
     <section id="how-it-works" ref={ref} className="py-24 bg-muted/30 overflow-hidden" data-testid="how-it-works-section">
@@ -138,7 +138,7 @@ export function HowItWorks() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 relative">
           <div className="hidden lg:block absolute top-[52px] left-[12.5%] right-[12.5%] h-px bg-border z-0">
             <div className="relative h-full overflow-visible">
-              <motion.div className="absolute inset-0" style={{ background: `linear-gradient(90deg, #1474aa, #fd7112, #22c55e, #a855f7)` }}
+              <motion.div className="absolute inset-0" style={{ background: `linear-gradient(90deg, #0F1B3D, #E26B3D, #2d9a6b, #7c5cbf)` }}
                 initial={{ scaleX: 0, transformOrigin: "left" }} animate={inView ? { scaleX: 1 } : {}} transition={{ duration: 1.5, delay: 0.5 }} />
             </div>
           </div>
@@ -158,7 +158,7 @@ export function HowItWorks() {
           <div className="inline-flex flex-col sm:flex-row items-center gap-6 rounded-2xl px-8 py-6 bg-background shadow-lg border border-border">
             <div className="text-center sm:text-start"><div className="text-2xl font-black text-foreground">Implementation in 2 weeks</div><div className="text-muted-foreground text-sm mt-1">From data connection to live dashboard</div></div>
             <div className="w-px h-12 bg-border hidden sm:block" />
-            <motion.button whileHover={{ scale: 1.03, boxShadow: "0 0 20px rgba(253,113,18,0.4)" }} whileTap={{ scale: 0.97 }} className="px-6 py-3 text-white font-semibold rounded-xl text-sm bg-[#fd7112] shadow-lg shadow-[#fd7112]/20" data-testid="btn-get-started">Get Started</motion.button>
+            <motion.button whileHover={{ scale: 1.03, boxShadow: "0 0 20px rgba(226,107,61,0.4)" }} whileTap={{ scale: 0.97 }} className="px-6 py-3 text-white font-semibold rounded-xl text-sm bg-[#E26B3D] shadow-lg shadow-[#E26B3D]/20" data-testid="btn-get-started">Get Started</motion.button>
           </div>
         </motion.div>
       </div>

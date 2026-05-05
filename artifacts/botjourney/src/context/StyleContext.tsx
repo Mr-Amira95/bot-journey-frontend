@@ -16,11 +16,11 @@ interface StyleContextValue {
 
 const palette = {
   corporate: {
-    brand1: "#fd7112",
-    brand2: "#1474aa",
-    green: "#22c55e",
-    purple: "#a855f7",
-    pink: "#ec4899",
+    brand1: "#E26B3D",
+    brand2: "#0F1B3D",
+    green: "#2d9a6b",
+    purple: "#7c5cbf",
+    pink: "#c45c8a",
   },
   aurora: {
     brand1: "#a855f7",

@@ -113,7 +113,7 @@ function CorporateParticle({ x, y, size, delay, color }: { x: number; y: number;
 
 const corporateParticles = Array.from({ length: 20 }, (_, i) => ({
   x: Math.random() * 100, y: Math.random() * 100, size: 3 + Math.random() * 8, delay: Math.random() * 4,
-  color: i % 2 === 0 ? "#fd7112" : "#1474aa",
+  color: i % 2 === 0 ? "#E26B3D" : "#0F1B3D",
 }));
 
 export function CTASection() {
@@ -131,9 +131,9 @@ export function CTASection() {
         animate={{ background: ["linear-gradient(135deg, #0d1525 0%, #1a0a00 50%, #0a1520 100%)", "linear-gradient(135deg, #0a1520 0%, #0d1525 50%, #1a0a00 100%)", "linear-gradient(135deg, #1a0a00 0%, #0a1520 50%, #0d1525 100%)"] }}
         transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }} />
       <motion.div className="absolute top-0 left-1/4 w-96 h-96 rounded-full blur-[100px] opacity-25"
-        style={{ background: "#fd7112" }} animate={{ scale: [1, 1.2, 1], x: [0, 30, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }} />
+        style={{ background: "#E26B3D" }} animate={{ scale: [1, 1.2, 1], x: [0, 30, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }} />
       <motion.div className="absolute bottom-0 right-1/4 w-80 h-80 rounded-full blur-[100px] opacity-20"
-        style={{ background: "#1474aa" }} animate={{ scale: [1, 1.3, 1], x: [0, -30, 0] }} transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 2 }} />
+        style={{ background: "#0F1B3D" }} animate={{ scale: [1, 1.3, 1], x: [0, -30, 0] }} transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 2 }} />
       <div className="absolute inset-0 overflow-hidden">{corporateParticles.map((p, i) => <CorporateParticle key={i} {...p} />)}</div>
       <div className="absolute inset-0 opacity-5" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.3) 1px, transparent 1px)", backgroundSize: "60px 60px" }} />
 
@@ -141,14 +141,14 @@ export function CTASection() {
         <motion.div initial={{ opacity: 0, y: 40 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>
           <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={inView ? { opacity: 1, scale: 1 } : {}} transition={{ delay: 0.1 }}
             className="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white/80 rounded-full px-4 py-1.5 text-sm font-medium mb-8">
-            <span className="w-2 h-2 rounded-full animate-pulse bg-[#fd7112]" />Ready when you are
+            <span className="w-2 h-2 rounded-full animate-pulse bg-[#E26B3D]" />Ready when you are
           </motion.div>
           <h2 className="text-4xl sm:text-5xl lg:text-7xl font-black mb-6 leading-tight text-white">{t("cta.title")}</h2>
           <p className="text-white/60 text-lg sm:text-xl max-w-2xl mx-auto mb-12">Join forward-thinking companies already transforming their data intelligence with BotJourney.</p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <motion.button whileHover={{ scale: 1.05, boxShadow: "0 0 50px rgba(253,113,18,0.7)" }} whileTap={{ scale: 0.97 }}
-              animate={{ boxShadow: ["0 0 20px rgba(253,113,18,0.3)", "0 0 40px rgba(253,113,18,0.6)", "0 0 20px rgba(253,113,18,0.3)"] }} transition={{ duration: 2, repeat: Infinity }}
-              className="relative px-10 py-5 bg-[#fd7112] text-white font-bold rounded-2xl text-lg overflow-hidden group" data-testid="btn-book-demo-cta">
+            <motion.button whileHover={{ scale: 1.05, boxShadow: "0 0 50px rgba(226,107,61,0.7)" }} whileTap={{ scale: 0.97 }}
+              animate={{ boxShadow: ["0 0 20px rgba(226,107,61,0.3)", "0 0 40px rgba(226,107,61,0.6)", "0 0 20px rgba(226,107,61,0.3)"] }} transition={{ duration: 2, repeat: Infinity }}
+              className="relative px-10 py-5 bg-[#E26B3D] text-white font-bold rounded-2xl text-lg overflow-hidden group" data-testid="btn-book-demo-cta">
               <span className="relative z-10 flex items-center gap-2">{t("cta.button")}<ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" /></span>
               <motion.div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
                 animate={{ x: ["-100%", "200%"] }} transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut", repeatDelay: 1 }} />

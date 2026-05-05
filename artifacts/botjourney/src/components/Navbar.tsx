@@ -4,6 +4,8 @@ import { useTheme } from "@/context/ThemeContext";
 import { useStyle } from "@/context/StyleContext";
 import { Moon, Sun, Menu, X, Sparkles, Building2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import logoDark from "@assets/logo_dark_(2)_1777984016224.png";
+import logoLight from "@assets/logo_light_(2)_1777984016225.png";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -31,10 +33,11 @@ export function Navbar() {
       ? window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
       : theme;
 
-  const accentColor = isAurora ? "#a855f7" : "#fd7112";
-  const accentGlow = isAurora
-    ? "rgba(168,85,247,0.4)"
-    : "rgba(253,113,18,0.4)";
+  const isDark = resolvedTheme === "dark" || isAurora;
+  const logoSrc = isDark ? logoDark : logoLight;
+
+  const accentColor = isAurora ? "#a855f7" : "#E26B3D";
+  const accentGlow = isAurora ? "rgba(168,85,247,0.4)" : "rgba(226,107,61,0.4)";
 
   return (
     <>
@@ -49,11 +52,11 @@ export function Navbar() {
         <div className="container mx-auto px-4 md:px-8 flex items-center justify-between">
           <a href="#" className="flex items-center gap-2.5">
             <img
-              src={`${import.meta.env.BASE_URL}logo.png`}
+              src={logoSrc}
               alt="BotJourney"
               className="h-8 w-auto"
             />
-            <span className="font-bold text-lg tracking-tight hidden sm:block text-foreground">
+            <span className="font-semibold text-lg tracking-tight hidden sm:block text-foreground" style={{ fontFamily: "'Spectral', serif" }}>
               BotJourney<span style={{ color: accentColor }}>.</span>
             </span>
           </a>
@@ -80,6 +83,7 @@ export function Navbar() {
               onClick={() => setLanguage(language === "en" ? "ar" : "en")}
               data-testid="btn-toggle-lang"
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border text-xs font-bold uppercase hover:bg-muted/50 transition-colors text-foreground"
+              style={{ fontFamily: "'DM Mono', monospace" }}
             >
               <span className="w-1.5 h-1.5 rounded-full" style={{ background: accentColor }} />
               {language === "en" ? "AR" : "EN"}
@@ -158,7 +162,7 @@ export function Navbar() {
               style={
                 isAurora
                   ? { background: "linear-gradient(135deg, #a855f7, #06b6d4)" }
-                  : { background: "#fd7112", boxShadow: "0 4px 15px rgba(253,113,18,0.2)" }
+                  : { background: "#E26B3D", boxShadow: "0 4px 15px rgba(226,107,61,0.25)" }
               }
               data-testid="btn-book-demo-nav"
             >
@@ -201,7 +205,7 @@ export function Navbar() {
                 style={
                   isAurora
                     ? { background: "linear-gradient(135deg, #a855f7, #06b6d4)" }
-                    : { background: "#fd7112" }
+                    : { background: "#E26B3D" }
                 }
                 data-testid="btn-book-demo-mobile"
               >

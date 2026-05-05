@@ -261,7 +261,7 @@ export function MobileSection() {
             <div className="space-y-4">
               {[{ label: "Full dashboard access", desc: "View all your KPIs and charts from any device" }, { label: "AI assistant on mobile", desc: "Ask questions and get insights in real-time" }, { label: "Push alerts", desc: "Get notified when anomalies or thresholds are triggered" }].map((f, i) => (
                 <motion.div key={f.label} initial={{ opacity: 0, x: -20 }} animate={inView ? { opacity: 1, x: 0 } : {}} transition={{ delay: 0.4 + i * 0.1 }} className="flex items-start gap-3">
-                  <div className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 bg-[#fd7112]/25"><div className="w-2 h-2 rounded-full bg-[#fd7112]" /></div>
+                  <div className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 bg-[#E26B3D]/25"><div className="w-2 h-2 rounded-full bg-[#E26B3D]" /></div>
                   <div><div className="font-semibold text-foreground text-sm">{f.label}</div><div className="text-muted-foreground text-sm">{f.desc}</div></div>
                 </motion.div>
               ))}

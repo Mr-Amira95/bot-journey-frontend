@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { useStyle } from "@/context/StyleContext";
 import { AnimatedCounter } from "./ui/AnimatedCounter";
+import logoDark from "@assets/logo_dark_(2)_1777984016224.png";
+import logoLight from "@assets/logo_light_(2)_1777984016225.png";
 
 export function Loader({ onComplete }: { onComplete: () => void }) {
   const [isVisible, setIsVisible] = useState(true);
@@ -37,8 +39,9 @@ export function Loader({ onComplete }: { onComplete: () => void }) {
     };
   }, [texts.length, onComplete]);
 
-  const bgColor = isAurora ? "#050415" : "#0a0f1e";
-  const spinnerColor = isAurora ? "#a855f7" : "hsl(var(--primary))";
+  const bgColor = isAurora ? "#050415" : "#0a0e1a";
+  const spinnerColor = isAurora ? "#a855f7" : "#E26B3D";
+  const logoSrc = logoDark;
 
   return (
     <AnimatePresence>
@@ -83,10 +86,10 @@ export function Loader({ onComplete }: { onComplete: () => void }) {
           >
             <div className="w-24 h-24 relative mb-8">
               <img
-                src={`${import.meta.env.BASE_URL}logo.png`}
+                src={logoSrc}
                 alt="BotJourney"
                 className="w-full h-full object-contain"
-                style={{ filter: `drop-shadow(0 0 15px ${chartColors.brand1}80)` }}
+                style={{ filter: `drop-shadow(0 0 20px ${spinnerColor}80)` }}
               />
               <motion.div
                 className="absolute inset-0 rounded-full border-t-2 border-r-2"
@@ -104,6 +107,17 @@ export function Loader({ onComplete }: { onComplete: () => void }) {
               )}
             </div>
 
+            {/* Brand name */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3 }}
+              className="text-2xl font-semibold text-white mb-8"
+              style={{ fontFamily: "'Spectral', serif", letterSpacing: "0.02em" }}
+            >
+              BotJourney<span style={{ color: spinnerColor }}>.</span>
+            </motion.div>
+
             <div className="flex gap-8 mb-12">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -111,7 +125,7 @@ export function Loader({ onComplete }: { onComplete: () => void }) {
                 transition={{ delay: 0.5 }}
                 className="text-center"
               >
-                <div className="font-mono text-sm mb-1" style={{ color: chartColors.brand1 }}>
+                <div className="text-sm mb-1" style={{ color: chartColors.brand1, fontFamily: "'DM Mono', monospace" }}>
                   {t("hero.kpi.revenue")}
                 </div>
                 <div className="text-white text-2xl font-bold">
@@ -125,7 +139,7 @@ export function Loader({ onComplete }: { onComplete: () => void }) {
                 transition={{ delay: 1.0 }}
                 className="text-center"
               >
-                <div className="font-mono text-sm mb-1" style={{ color: chartColors.brand2 }}>
+                <div className="text-sm mb-1" style={{ color: isAurora ? "#06b6d4" : "#F2EEE5", fontFamily: "'DM Mono', monospace", opacity: 0.7 }}>
                   {t("hero.kpi.activeUsers")}
                 </div>
                 <div className="text-white text-2xl font-bold">
@@ -139,7 +153,9 @@ export function Loader({ onComplete }: { onComplete: () => void }) {
                 transition={{ delay: 1.5 }}
                 className="text-center"
               >
-                <div className="text-green-400 font-mono text-sm mb-1">{t("hero.kpi.opsEfficiency")}</div>
+                <div className="text-sm mb-1" style={{ color: "#2d9a6b", fontFamily: "'DM Mono', monospace" }}>
+                  {t("hero.kpi.opsEfficiency")}
+                </div>
                 <div className="text-white text-2xl font-bold">
                   <AnimatedCounter to={94.2} duration={1.5} formatter={(v) => v.toFixed(1) + "%"} />
                 </div>
@@ -153,7 +169,8 @@ export function Loader({ onComplete }: { onComplete: () => void }) {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
-                  className="text-muted-foreground font-mono text-sm"
+                  className="text-white/40 text-sm"
+                  style={{ fontFamily: "'DM Mono', monospace" }}
                 >
                   {texts[textIndex]}
                 </motion.p>

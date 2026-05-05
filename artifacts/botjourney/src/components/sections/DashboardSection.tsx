@@ -235,7 +235,7 @@ export function DashboardSection() {
 
   if (isAurora) return <AuroraDashboard />;
 
-  const COLORS = ["#fd7112", "#1474aa", "#22c55e", "#a855f7"];
+  const COLORS = ["#E26B3D", "#0F1B3D", "#2d9a6b", "#7c5cbf"];
   const [activeTab, setActiveTab] = useState<Tab>("overview");
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
@@ -251,8 +251,8 @@ export function DashboardSection() {
     <section id="platform" ref={ref} className="py-24 bg-muted/30 overflow-hidden" data-testid="dashboard-section">
       <div className="container mx-auto px-4 md:px-8">
         <motion.div initial={{ opacity: 0, y: 30 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.7 }} className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 bg-[#1474aa]/10 border border-[#1474aa]/20 text-[#1474aa] rounded-full px-4 py-1.5 text-sm font-medium mb-4">
-            <span className="w-2 h-2 bg-[#1474aa] rounded-full animate-pulse" />Live Dashboard
+          <div className="inline-flex items-center gap-2 bg-[#0F1B3D]/10 border border-[#0F1B3D]/20 text-[#0F1B3D] dark:bg-[#E26B3D]/10 dark:border-[#E26B3D]/20 dark:text-[#E26B3D] rounded-full px-4 py-1.5 text-sm font-medium mb-4">
+            <span className="w-2 h-2 bg-[#0F1B3D] dark:bg-[#E26B3D] rounded-full animate-pulse" />Live Dashboard
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-foreground mb-4">{t("dashboard.title")}</h2>
         </motion.div>
@@ -288,9 +288,9 @@ export function DashboardSection() {
                 <div className="bg-muted/30 rounded-xl p-4">
                   <div className="text-sm font-semibold mb-4 text-foreground">{activeTab === "overview" || activeTab === "finance" ? "Revenue vs Target" : activeTab === "operations" ? "Department Performance" : "Hiring & Attrition"}</div>
                   <ResponsiveContainer width="100%" height={180}>
-                    {activeTab === "operations" ? (<BarChart data={deptData}><CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" /><XAxis dataKey="name" tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }} /><YAxis tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }} /><Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: "8px" }} /><Bar dataKey="score" fill="#fd7112" radius={[4, 4, 0, 0]} /></BarChart>)
-                      : activeTab === "hr" ? (<BarChart data={hrData}><CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" /><XAxis dataKey="month" tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }} /><YAxis tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }} /><Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: "8px" }} /><Bar dataKey="hires" fill="#1474aa" radius={[4, 4, 0, 0]} /><Bar dataKey="attrition" fill="#ef4444" radius={[4, 4, 0, 0]} /></BarChart>)
-                      : (<LineChart data={revenueData}><CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" /><XAxis dataKey="month" tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }} /><YAxis tickFormatter={(v) => "$" + (v / 1000000).toFixed(1) + "M"} tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }} /><Tooltip formatter={(value: number) => ["$" + (value / 1000000).toFixed(2) + "M"]} contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: "8px" }} /><Line type="monotone" dataKey="revenue" stroke="#fd7112" strokeWidth={2.5} dot={{ fill: "#fd7112", r: 4 }} /><Line type="monotone" dataKey="target" stroke="#1474aa" strokeWidth={2} strokeDasharray="5 5" dot={false} /></LineChart>)}
+                    {activeTab === "operations" ? (<BarChart data={deptData}><CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" /><XAxis dataKey="name" tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }} /><YAxis tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }} /><Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: "8px" }} /><Bar dataKey="score" fill="#E26B3D" radius={[4, 4, 0, 0]} /></BarChart>)
+                      : activeTab === "hr" ? (<BarChart data={hrData}><CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" /><XAxis dataKey="month" tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }} /><YAxis tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }} /><Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: "8px" }} /><Bar dataKey="hires" fill="#0F1B3D" radius={[4, 4, 0, 0]} /><Bar dataKey="attrition" fill="#ef4444" radius={[4, 4, 0, 0]} /></BarChart>)
+                      : (<LineChart data={revenueData}><CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" /><XAxis dataKey="month" tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }} /><YAxis tickFormatter={(v) => "$" + (v / 1000000).toFixed(1) + "M"} tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }} /><Tooltip formatter={(value: number) => ["$" + (value / 1000000).toFixed(2) + "M"]} contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: "8px" }} /><Line type="monotone" dataKey="revenue" stroke="#E26B3D" strokeWidth={2.5} dot={{ fill: "#E26B3D", r: 4 }} /><Line type="monotone" dataKey="target" stroke="#0F1B3D" strokeWidth={2} strokeDasharray="5 5" dot={false} /></LineChart>)}
                   </ResponsiveContainer>
                 </div>
                 <div className="bg-muted/30 rounded-xl p-4">

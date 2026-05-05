@@ -9,7 +9,7 @@ const features = [
   {
     key: "fast",
     icon: Rocket,
-    corporateColor: "#fd7112",
+    corporateColor: "#E26B3D",
     auroraColor: "#a855f7",
     statValue: 2,
     statSuffix: " wks",
@@ -20,7 +20,7 @@ const features = [
   {
     key: "custom",
     icon: Palette,
-    corporateColor: "#1474aa",
+    corporateColor: "#0F1B3D",
     auroraColor: "#06b6d4",
     statValue: 100,
     statSuffix: "%",
