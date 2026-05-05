@@ -108,10 +108,10 @@ function AuroraDashboard() {
         {/* Bento Dashboard Grid */}
         <motion.div initial={{ opacity: 0, y: 40 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.9, delay: 0.2 }}>
           {/* Tab pills */}
-          <div className="flex items-center gap-2 mb-6 overflow-x-auto pb-2">
+          <div className="flex items-center gap-2 mb-6 overflow-x-auto pb-2 scrollbar-hide">
             {tabs.map((tab) => (
               <button key={tab} onClick={() => setActiveTab(tab)} data-testid={`tab-${tab}`}
-                className="px-5 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap"
+                className="px-5 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap flex-shrink-0"
                 style={activeTab === tab
                   ? { background: "linear-gradient(135deg, #a855f7, #06b6d4)", color: "white", boxShadow: "0 0 20px rgba(168,85,247,0.4)" }
                   : { background: "rgba(255,255,255,0.05)", color: "rgba(255,255,255,0.5)", border: "1px solid rgba(255,255,255,0.08)" }
@@ -261,10 +261,10 @@ export function DashboardSection() {
             <div className="flex gap-1.5"><div className="w-3 h-3 rounded-full bg-red-400" /><div className="w-3 h-3 rounded-full bg-yellow-400" /><div className="w-3 h-3 rounded-full bg-green-400" /></div>
             <div className="flex-1 flex items-center justify-center gap-1 text-xs text-muted-foreground"><span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />BotJourney Analytics — Live</div>
           </div>
-          <div className="flex items-center gap-1 px-4 pt-4 pb-2 border-b border-border overflow-x-auto">
+          <div className="flex items-center gap-1 px-4 pt-4 pb-2 border-b border-border overflow-x-auto scrollbar-hide">
             {tabs.map((tab) => (
               <button key={tab} onClick={() => setActiveTab(tab)} data-testid={`tab-${tab}`}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap ${activeTab === tab ? "bg-primary text-white shadow-sm shadow-primary/30" : "text-muted-foreground hover:text-foreground hover:bg-muted/50"}`}>
+                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap flex-shrink-0 ${activeTab === tab ? "bg-primary text-white shadow-sm shadow-primary/30" : "text-muted-foreground hover:text-foreground hover:bg-muted/50"}`}>
                 {t(`dashboard.tabs.${tab}`)}
               </button>
             ))}
