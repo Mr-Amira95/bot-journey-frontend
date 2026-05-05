@@ -260,6 +260,10 @@ export function DashboardSection() {
           <div className="bg-muted/50 border-b border-border px-4 py-3 flex items-center gap-3">
             <div className="flex gap-1.5"><div className="w-3 h-3 rounded-full bg-red-400" /><div className="w-3 h-3 rounded-full bg-yellow-400" /><div className="w-3 h-3 rounded-full bg-green-400" /></div>
             <div className="flex-1 flex items-center justify-center gap-1 text-xs text-muted-foreground"><span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />BotJourney Analytics — Live</div>
+            <div className="hidden sm:flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold border" style={{ background: "rgba(255,54,33,0.08)", borderColor: "rgba(255,54,33,0.25)", color: "#FF3621" }}>
+              <svg className="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              Powered by Databricks
+            </div>
           </div>
           <div className="flex items-center gap-1 px-4 pt-4 pb-2 border-b border-border overflow-x-auto scrollbar-hide">
             {tabs.map((tab) => (

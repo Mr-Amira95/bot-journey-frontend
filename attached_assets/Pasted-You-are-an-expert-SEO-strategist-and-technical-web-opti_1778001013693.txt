@@ -1,0 +1,60 @@
+You are an expert SEO strategist and technical web optimizer with experience in B2B SaaS and data platforms.
+
+Your task is to fully optimize my website for search engines, with a primary focus on positioning us as a trusted Databricks partner and attracting high-intent enterprise clients.
+
+Objectives:
+Improve search rankings for keywords related to Databricks services and partnerships
+Increase organic traffic from businesses يبحثون عن data engineering, analytics, and AI solutions
+Strengthen our authority as a Databricks-focused solutions provider
+Scope of Work:
+1. Keyword Research
+Identify high-value keywords such as:
+"Databricks partner"
+"Databricks consulting"
+"Databricks implementation services"
+"data engineering services Databricks"
+"big data analytics solutions"
+Include long-tail and geo-targeted keywords (especially Middle East / Saudi / Jordan if relevant)
+2. On-Page SEO Optimization
+Optimize all pages (Home, Services, About, etc.) with:
+SEO-friendly titles and meta descriptions
+Proper heading structure (H1, H2, H3)
+Keyword placement (natural, non-spammy)
+Ensure one dedicated landing page for:
+"Databricks Partner Services"
+3. Content Strategy
+Rewrite or enhance content to:
+Highlight Databricks expertise, use cases, and value propositions
+Include industry use cases (finance, logistics, government, etc.)
+Add trust signals (case studies, certifications, partnerships)
+Suggest blog topics like:
+"Why choose a Databricks partner?"
+"Databricks vs traditional data warehouses"
+"Building scalable data pipelines with Databricks"
+4. Technical SEO
+Ensure:
+Fast loading speed
+Mobile responsiveness
+Clean URL structure
+Proper sitemap.xml and robots.txt
+Schema markup (Organization, Service, FAQ)
+5. Internal Linking
+Build strong internal linking between:
+Services
+Blog posts
+Databricks landing page
+6. Conversion Optimization
+Optimize CTAs to target enterprise leads:
+“Talk to a Databricks Expert”
+“Request Consultation”
+Improve page structure to increase conversions
+7. Deliverables
+Optimized page content (ready to use)
+Meta titles & descriptions
+Keyword list
+Suggested blog calendar
+Technical SEO checklist
+Tone & Style:
+Professional, enterprise-focused
+Clear, confident, and value-driven
+Avoid generic marketing language

@@ -61,6 +61,12 @@ export function Navbar() {
             </span>
           </a>
 
+          {/* Databricks Partner badge */}
+          <div className="hidden lg:flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-wide border" style={{ background: "rgba(255,54,33,0.08)", borderColor: "rgba(255,54,33,0.25)", color: "#FF3621" }}>
+            <svg className="w-3 h-3 fill-current flex-shrink-0" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            Databricks Partner
+          </div>
+
           <div className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium">
             {navLinks.map((link) => (
               <a

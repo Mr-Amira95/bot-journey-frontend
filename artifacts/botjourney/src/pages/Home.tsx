@@ -6,6 +6,7 @@ import { DashboardSection } from "@/components/sections/DashboardSection";
 import { AISection } from "@/components/sections/AISection";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { UseCases } from "@/components/sections/UseCases";
+import { DatabricksPartner } from "@/components/sections/DatabricksPartner";
 import { MobileSection } from "@/components/sections/MobileSection";
 import { WhyBotJourney } from "@/components/sections/WhyBotJourney";
 import { CTASection } from "@/components/sections/CTASection";
@@ -23,9 +24,13 @@ function Footer() {
               <img src={`${import.meta.env.BASE_URL}logo.png`} alt="BotJourney" className="h-8 w-auto" />
               <span className="font-bold text-xl">BotJourney<span className="text-primary">.</span></span>
             </div>
-            <p className="text-muted-foreground text-sm leading-relaxed max-w-xs">
+            <p className="text-muted-foreground text-sm leading-relaxed max-w-xs mb-4">
               {t("footer.tagline")}
             </p>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold border" style={{ background: "rgba(255,54,33,0.08)", borderColor: "rgba(255,54,33,0.3)", color: "#FF3621" }}>
+              <svg className="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              Official Databricks Partner
+            </div>
           </div>
           <div>
             <div className="font-semibold text-foreground mb-4 text-sm">Product</div>
@@ -79,6 +84,7 @@ export default function Home() {
           <DashboardSection />
           <AISection />
           <HowItWorks />
+          <DatabricksPartner />
           <UseCases />
           <MobileSection />
           <WhyBotJourney />

@@ -341,16 +341,23 @@ export function HeroSection() {
 
           {/* LEFT: Copy */}
           <div>
-            {/* Trust badge */}
+            {/* Trust badges row */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
-              className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full text-sm font-medium border"
-              style={{ background: "hsl(var(--primary) / 0.08)", borderColor: "hsl(var(--primary) / 0.2)", color: "hsl(var(--primary))" }}
+              className="flex flex-wrap gap-2 mb-6"
             >
-              <span className="text-base">🇸🇦</span>
-              Trusted by leading organizations in Saudi Arabia
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-bold border"
+                style={{ background: "rgba(255,54,33,0.08)", borderColor: "rgba(255,54,33,0.3)", color: "#FF3621" }}>
+                <svg className="w-3.5 h-3.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                Official Databricks Partner
+              </div>
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium border"
+                style={{ background: "hsl(var(--primary) / 0.08)", borderColor: "hsl(var(--primary) / 0.2)", color: "hsl(var(--primary))" }}>
+                <span>🇸🇦</span>
+                Trusted in Saudi Arabia
+              </div>
             </motion.div>
 
             {/* Headline */}

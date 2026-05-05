@@ -13,7 +13,7 @@ const steps = [
 
 const stepDescs = [
   "Connect your databases, CRMs, and ERPs in minutes using pre-built connectors for every major platform.",
-  "Raw data processed at scale via Databricks — accurate, fresh, and enterprise-grade every single time.",
+  "Raw data processed at massive scale via Databricks — our certified partner platform for Unity Catalog, Delta Lake, and SQL Warehouses.",
   "Generate beautiful, custom dashboards instantly tailored to your team's exact workflow and needs.",
   "Ask questions in plain language and get instant, accurate answers with charts and actionable insight.",
 ];
