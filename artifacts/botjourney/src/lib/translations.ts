@@ -72,7 +72,7 @@ export const translations: Record<string, any> = {
     },
     why: {
       title: "Why BotJourney",
-      fast: { title: "Fast Implementation", desc: "Deploy in under 2 weeks with our pre-built Databricks connectors." },
+      fast: { title: "Fast Implementation", desc: "Deploy rapidly with our pre-built Databricks connectors and dedicated onboarding team." },
       custom: { title: "Fully Custom UI", desc: "Get a bespoke frontend that matches your exact brand and workflow." },
       insights: { title: "AI-Powered Insights", desc: "Make decisions 10x faster with conversational data analysis." }
     },

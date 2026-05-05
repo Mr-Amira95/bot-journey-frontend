@@ -103,8 +103,8 @@ function AuroraHowItWorks() {
           className="mt-16 max-w-4xl mx-auto rounded-2xl p-8 flex flex-col sm:flex-row items-center justify-between gap-6"
           style={{ background: "linear-gradient(135deg, rgba(168,85,247,0.1), rgba(6,182,212,0.08))", border: "1px solid rgba(168,85,247,0.2)" }}>
           <div>
-            <div className="text-2xl font-black text-white">Implementation in 2 weeks</div>
-            <div className="text-white/50 text-sm mt-1">From data connection to live dashboard</div>
+            <div className="text-2xl font-black text-white">Rapid implementation</div>
+            <div className="text-white/50 text-sm mt-1">From data connection to live dashboard, fast</div>
           </div>
           <motion.button whileHover={{ scale: 1.03, boxShadow: "0 0 30px rgba(168,85,247,0.5)" }} whileTap={{ scale: 0.97 }}
             className="px-8 py-3 rounded-xl text-white font-semibold text-sm flex-shrink-0"
@@ -156,7 +156,7 @@ export function HowItWorks() {
         </div>
         <motion.div initial={{ opacity: 0, y: 20 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.7, delay: 0.9 }} className="mt-16 text-center">
           <div className="inline-flex flex-col sm:flex-row items-center gap-6 rounded-2xl px-8 py-6 bg-background shadow-lg border border-border">
-            <div className="text-center sm:text-start"><div className="text-2xl font-black text-foreground">Implementation in 2 weeks</div><div className="text-muted-foreground text-sm mt-1">From data connection to live dashboard</div></div>
+            <div className="text-center sm:text-start"><div className="text-2xl font-black text-foreground">Rapid implementation</div><div className="text-muted-foreground text-sm mt-1">From data connection to live dashboard, fast</div></div>
             <div className="w-px h-12 bg-border hidden sm:block" />
             <motion.button whileHover={{ scale: 1.03, boxShadow: "0 0 20px rgba(226,107,61,0.4)" }} whileTap={{ scale: 0.97 }} className="px-6 py-3 text-white font-semibold rounded-xl text-sm bg-[#E26B3D] shadow-lg shadow-[#E26B3D]/20" data-testid="btn-get-started">Get Started</motion.button>
           </div>

@@ -10,7 +10,7 @@ function AuroraCTA() {
   const inView = useInView(ref, { once: true, margin: "-100px" });
 
   const trustItems = [
-    { icon: Zap, label: "Live in 2 weeks" },
+    { icon: Zap, label: "Fast deployment" },
     { icon: Globe, label: "Multi-region" },
     { icon: Shield, label: "SOC 2 Certified" },
     { icon: Sparkles, label: "AI-native" },
@@ -162,7 +162,7 @@ export function CTASection() {
             className="mt-12 flex flex-wrap items-center justify-center gap-6 text-white/40 text-sm">
             <span>No credit card required</span><span className="w-1 h-1 rounded-full bg-white/30" />
             <span>Free setup consultation</span><span className="w-1 h-1 rounded-full bg-white/30" />
-            <span>Live in under 2 weeks</span>
+            <span>Fast deployment</span>
           </motion.div>
         </motion.div>
       </div>
