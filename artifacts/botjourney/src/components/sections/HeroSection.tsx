@@ -280,19 +280,6 @@ function AuroraHero({ onContact }: { onContact: () => void }) {
                 <span className="relative z-10">{t("hero.bookDemo")}</span>
                 <ArrowRight className="w-4 h-4 relative z-10" />
               </motion.button>
-              <motion.button
-                whileHover={{ scale: 1.03, borderColor: "rgba(168,85,247,0.6)" }}
-                whileTap={{ scale: 0.97 }}
-                onClick={onContact}
-                className="flex items-center justify-center gap-3 px-8 py-4 rounded-2xl text-white/70 font-semibold text-base transition-all"
-                style={{ border: "1px solid rgba(255,255,255,0.12)", background: "rgba(255,255,255,0.03)" }}
-                data-testid="btn-see-how-hero"
-              >
-                <div className="w-7 h-7 rounded-full flex items-center justify-center" style={{ border: "1px solid rgba(255,255,255,0.2)" }}>
-                  <Play className="w-3 h-3 fill-current ms-0.5" />
-                </div>
-                {t("hero.seeHowItWorks")}
-              </motion.button>
             </motion.div>
           </div>
 
@@ -441,18 +428,6 @@ export function HeroSection({ onContact }: { onContact: () => void }) {
                 <ArrowRight className="w-4 h-4 relative z-10 group-hover:translate-x-1 transition-transform" />
               </motion.button>
 
-              <motion.button
-                whileHover={{ scale: 1.03, backgroundColor: "hsl(var(--muted))" }}
-                whileTap={{ scale: 0.97 }}
-                onClick={onContact}
-                className="flex items-center justify-center gap-3 px-8 py-4 rounded-2xl text-foreground font-semibold text-base border border-border transition-colors"
-                data-testid="btn-see-how-hero"
-              >
-                <div className="w-7 h-7 rounded-full border border-border flex items-center justify-center">
-                  <Play className="w-3 h-3 fill-current ms-0.5" />
-                </div>
-                {t("hero.seeHowItWorks")}
-              </motion.button>
             </motion.div>
 
           </div>
