@@ -13,16 +13,27 @@ import { WhyBotJourney } from "@/components/sections/WhyBotJourney";
 import { CTASection } from "@/components/sections/CTASection";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
+import { useTheme } from "@/context/ThemeContext";
+import { useStyle } from "@/context/StyleContext";
 
 function Footer() {
   const { t } = useLanguage();
+  const { theme } = useTheme();
+  const { style } = useStyle();
+  const isAurora = style === "aurora";
+  const resolvedTheme = theme === "system"
+    ? window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
+    : theme;
+  const isDark = resolvedTheme === "dark" || isAurora;
+  const logoSrc = `${import.meta.env.BASE_URL}${isDark ? "logo-dark.png" : "logo-light.png"}`;
+
   return (
     <footer className="bg-background border-t border-border py-16">
       <div className="container mx-auto px-4 md:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
           <div className="md:col-span-2">
             <div className="flex items-center gap-2 mb-3">
-              <img src={`${import.meta.env.BASE_URL}logo.png`} alt="BotJourney — Certified Databricks Partner" className="h-8 w-auto" />
+              <img src={logoSrc} alt="BotJourney — Certified Databricks Partner" className="h-8 w-auto" />
               <span className="font-bold text-xl">BotJourney<span className="text-primary">.</span></span>
             </div>
             <p className="text-muted-foreground text-sm leading-relaxed max-w-xs mb-4">

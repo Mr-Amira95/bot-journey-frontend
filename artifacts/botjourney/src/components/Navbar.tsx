@@ -51,22 +51,24 @@ export function Navbar() {
         data-testid="navbar"
       >
         <div className="container mx-auto px-4 md:px-8 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5">
-            <img
-              src={logoSrc}
-              alt="BotJourney — Certified Databricks Partner"
-              className="h-8 w-auto"
-            />
-            <span className="font-semibold text-lg tracking-tight hidden sm:block text-foreground" style={{ fontFamily: "'Spectral', serif" }}>
-              BotJourney<span style={{ color: accentColor }}>.</span>
-            </span>
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link href="/" className="flex items-center gap-2.5">
+              <img
+                src={logoSrc}
+                alt="BotJourney — Certified Databricks Partner"
+                className="h-8 w-auto"
+              />
+              <span className="font-semibold text-lg tracking-tight hidden sm:block text-foreground" style={{ fontFamily: "'Spectral', serif" }}>
+                BotJourney<span style={{ color: accentColor }}>.</span>
+              </span>
+            </Link>
 
-          {/* Databricks Partner badge — links to dedicated page */}
-          <Link href="/databricks" className="hidden lg:flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-wide border transition-opacity hover:opacity-80" style={{ background: "rgba(255,54,33,0.08)", borderColor: "rgba(255,54,33,0.25)", color: "#FF3621" }}>
-            <svg className="w-3 h-3 fill-current flex-shrink-0" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"/></svg>
-            {t("nav.databricks")}
-          </Link>
+            {/* Databricks Partner badge — immediately right of logo */}
+            <Link href="/databricks" className="hidden lg:flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-wide border transition-opacity hover:opacity-80" style={{ background: "rgba(255,54,33,0.08)", borderColor: "rgba(255,54,33,0.25)", color: "#FF3621" }}>
+              <svg className="w-3 h-3 fill-current flex-shrink-0" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"/></svg>
+              {t("nav.databricks")}
+            </Link>
+          </div>
 
           <div className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium">
             {navLinks.map((link) => (
