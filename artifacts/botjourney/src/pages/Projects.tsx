@@ -3,7 +3,6 @@ import { Link } from "wouter";
 import { motion, useInView } from "framer-motion";
 import { useStyle } from "@/context/StyleContext";
 import { useLanguage } from "@/context/LanguageContext";
-import { Navbar } from "@/components/Navbar";
 import {
   Building2, Landmark, HeartPulse, Home, ShoppingBag, Zap,
   ArrowRight, ChevronLeft, TrendingUp,
@@ -174,7 +173,6 @@ export default function ProjectsPage() {
         title="Projects — BotJourney | Enterprise Data Intelligence Case Studies"
         description="Explore BotJourney's portfolio of enterprise data intelligence projects across Government, Banking, Healthcare, Real Estate, Retail, and Energy sectors in Saudi Arabia."
       />
-      <Navbar />
 
       <main className="pt-28 pb-24">
         <div className="container mx-auto px-4 md:px-8">

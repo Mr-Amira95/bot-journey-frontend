@@ -16,6 +16,7 @@ import { LanguageProvider } from "@/context/LanguageContext";
 import { StyleProvider } from "@/context/StyleContext";
 import { SchemaMarkup } from "@/components/SchemaMarkup";
 import { ChatWidget } from "@/components/ChatWidget";
+import { Layout } from "@/components/Layout";
 
 const queryClient = new QueryClient();
 
@@ -44,7 +45,9 @@ function App() {
             <TooltipProvider>
               <SchemaMarkup />
               <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-                <Router />
+                <Layout>
+                  <Router />
+                </Layout>
                 <ChatWidget />
               </WouterRouter>
               <Toaster />

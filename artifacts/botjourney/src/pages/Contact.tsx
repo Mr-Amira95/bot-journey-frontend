@@ -3,7 +3,6 @@ import { Link } from "wouter";
 import { motion, useInView } from "framer-motion";
 import { useStyle } from "@/context/StyleContext";
 import { useLanguage } from "@/context/LanguageContext";
-import { Navbar } from "@/components/Navbar";
 import { Mail, Building2, User, MessageSquare, ChevronLeft, CheckCircle2, Phone, MapPin, Clock } from "lucide-react";
 import { useSubmitContact } from "@workspace/api-client-react";
 
@@ -56,7 +55,6 @@ export default function ContactPage() {
         title="Contact Us — BotJourney | Talk to a Databricks Expert"
         description="Get in touch with BotJourney's team of certified Databricks experts. Request a consultation for enterprise data intelligence solutions in Saudi Arabia and MENA."
       />
-      <Navbar />
 
       <main className="pt-28 pb-24">
         <div className="container mx-auto px-4 md:px-8 max-w-6xl">

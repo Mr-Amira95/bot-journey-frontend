@@ -53,16 +53,13 @@ export default function ScalableDataPipelinesPost() {
   return (
     <>
       <PageMeta />
-      <div className="min-h-screen" style={{ background: bgGradient }}>
-        <div className="sticky top-0 z-40 border-b" style={{ background: "rgba(10,14,26,0.9)", borderColor: "rgba(255,255,255,0.07)", backdropFilter: "blur(20px)" }}>
-          <div className="container mx-auto px-4 md:px-8 py-4">
-            <Link href="/blog" className="flex items-center gap-2 text-sm font-medium" style={{ color: "rgba(255,255,255,0.5)" }}>
-              <ChevronLeft className="w-4 h-4" /> Blog
+      <div className="min-h-screen pt-20" style={{ background: bgGradient }}>
+        <article className="py-10 md:py-16" data-testid="blog-post-scalable-pipelines">
+          <div className="container mx-auto px-4 md:px-8 max-w-3xl mb-4">
+            <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm" style={{ color: "rgba(255,255,255,0.4)" }}>
+              <ChevronLeft className="w-4 h-4" /> Back to Blog
             </Link>
           </div>
-        </div>
-
-        <article className="py-16 md:py-24" data-testid="blog-post-scalable-pipelines">
           <div className="container mx-auto px-4 md:px-8 max-w-3xl">
             <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }}>
 

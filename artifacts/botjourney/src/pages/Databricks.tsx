@@ -60,23 +60,7 @@ export default function DatabricksPage() {
         description="BotJourney is a certified Databricks partner offering data engineering, Databricks consulting, and implementation services for enterprises in the Middle East and globally."
       />
 
-      <div className="min-h-screen" style={{ background: bgGradient }}>
-
-        {/* Back nav */}
-        <div className="sticky top-0 z-40 border-b" style={{ background: "rgba(10,14,26,0.9)", borderColor: "rgba(255,54,33,0.15)", backdropFilter: "blur(20px)" }}>
-          <div className="container mx-auto px-4 md:px-8 py-4 flex items-center justify-between">
-            <Link href="/" className="flex items-center gap-2 text-sm font-medium transition-colors" style={{ color: "rgba(255,255,255,0.5)" }}>
-              <ChevronLeft className="w-4 h-4" />
-              <span>BotJourney</span>
-            </Link>
-            <div className="flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold border" style={{ background: "rgba(255,54,33,0.1)", borderColor: "rgba(255,54,33,0.3)", color: DB_RED }}>
-              <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-              </svg>
-              {t("databricks.badge")}
-            </div>
-          </div>
-        </div>
+      <div className="min-h-screen pt-20" style={{ background: bgGradient }}>
 
         {/* Hero */}
         <section ref={heroRef} className="relative py-24 md:py-32 overflow-hidden" data-testid="databricks-hero">
