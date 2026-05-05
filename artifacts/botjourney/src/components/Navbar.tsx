@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import { useStyle } from "@/context/StyleContext";
-import { Moon, Sun, Menu, X, Sparkles, Building2 } from "lucide-react";
+import { Moon, Sun, Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import logoDark from "@assets/logo_dark_(2)_1777984016224.png";
 import logoLight from "@assets/logo_light_(2)_1777984016225.png";
@@ -12,7 +12,7 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { language, setLanguage, t } = useLanguage();
   const { theme, setTheme } = useTheme();
-  const { style, setStyle } = useStyle();
+  const { style } = useStyle();
   const isAurora = style === "aurora";
 
   useEffect(() => {
@@ -88,52 +88,6 @@ export function Navbar() {
               <span className="w-1.5 h-1.5 rounded-full" style={{ background: accentColor }} />
               {language === "en" ? "AR" : "EN"}
             </button>
-
-            {/* Visual Style Toggle */}
-            <motion.button
-              onClick={() => setStyle(isAurora ? "corporate" : "aurora")}
-              data-testid="btn-toggle-style"
-              className="relative flex items-center gap-2 px-3 py-1.5 rounded-lg border border-border text-xs font-semibold transition-all duration-300 overflow-hidden"
-              style={
-                isAurora
-                  ? {
-                      background: "linear-gradient(135deg, rgba(168,85,247,0.15), rgba(6,182,212,0.15))",
-                      borderColor: "rgba(168,85,247,0.4)",
-                      color: "#a855f7",
-                    }
-                  : {}
-              }
-              whileHover={{ scale: 1.03, boxShadow: `0 0 12px ${accentGlow}` }}
-              whileTap={{ scale: 0.97 }}
-            >
-              <AnimatePresence mode="wait">
-                {isAurora ? (
-                  <motion.div
-                    key="aurora-active"
-                    initial={{ opacity: 0, rotate: -20, scale: 0.5 }}
-                    animate={{ opacity: 1, rotate: 0, scale: 1 }}
-                    exit={{ opacity: 0, rotate: 20, scale: 0.5 }}
-                    transition={{ duration: 0.25 }}
-                    className="flex items-center gap-1.5"
-                  >
-                    <Sparkles className="w-3.5 h-3.5" />
-                    <span>Aurora</span>
-                  </motion.div>
-                ) : (
-                  <motion.div
-                    key="corporate-active"
-                    initial={{ opacity: 0, rotate: 20, scale: 0.5 }}
-                    animate={{ opacity: 1, rotate: 0, scale: 1 }}
-                    exit={{ opacity: 0, rotate: -20, scale: 0.5 }}
-                    transition={{ duration: 0.25 }}
-                    className="flex items-center gap-1.5"
-                  >
-                    <Building2 className="w-3.5 h-3.5" />
-                    <span>Corporate</span>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.button>
 
             {/* Dark/Light toggle */}
             <button
