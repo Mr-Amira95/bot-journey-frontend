@@ -78,44 +78,42 @@ export function Loader({ onComplete }: { onComplete: () => void }) {
             initial={{ scale: 0.85, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="relative z-10 flex flex-col items-center gap-8"
+            className="relative z-10 flex flex-col items-center gap-10"
           >
-            <div className="relative">
-              <img
-                src={logoUrl}
-                alt="BotJourney"
-                className="h-14 w-auto"
-                style={{ filter: `drop-shadow(0 0 24px ${spinnerColor}70)` }}
-              />
-              <motion.div
-                className="absolute inset-[-16px] rounded-full border-t-2 border-r-2 opacity-60"
-                style={{ borderColor: spinnerColor }}
-                animate={{ rotate: 360 }}
-                transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-              />
-              {isAurora && (
-                <motion.div
-                  className="absolute inset-[-24px] rounded-full border-b-2 border-l-2 opacity-30"
-                  style={{ borderColor: "#06b6d4" }}
-                  animate={{ rotate: -360 }}
-                  transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-                />
-              )}
-            </div>
+            {/* Logo */}
+            <motion.img
+              src={logoUrl}
+              alt="BotJourney"
+              className="h-16 w-auto"
+              style={{ filter: `drop-shadow(0 0 32px ${spinnerColor}60)` }}
+              animate={{ opacity: [0.85, 1, 0.85] }}
+              transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+            />
 
-            <div className="h-6 w-64 text-center">
-              <AnimatePresence mode="wait">
-                <motion.p
-                  key={textIndex}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  className="text-white/40 text-sm"
-                  style={{ fontFamily: "'DM Mono', monospace" }}
-                >
-                  {texts[textIndex]}
-                </motion.p>
-              </AnimatePresence>
+            {/* Progress bar + status text */}
+            <div className="flex flex-col items-center gap-3 w-56">
+              <div className="w-full h-px rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,0.1)" }}>
+                <motion.div
+                  className="h-full rounded-full"
+                  style={{ background: `linear-gradient(90deg, transparent, ${spinnerColor}, transparent)` }}
+                  animate={{ x: ["-100%", "200%"] }}
+                  transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
+                />
+              </div>
+              <div className="h-5 text-center">
+                <AnimatePresence mode="wait">
+                  <motion.p
+                    key={textIndex}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    className="text-white/35 text-xs tracking-widest uppercase"
+                    style={{ fontFamily: "'DM Mono', monospace" }}
+                  >
+                    {texts[textIndex]}
+                  </motion.p>
+                </AnimatePresence>
+              </div>
             </div>
           </motion.div>
         </motion.div>
