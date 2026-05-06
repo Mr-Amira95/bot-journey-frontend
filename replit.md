@@ -23,22 +23,25 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 Premium, highly interactive homepage for BotJourney — a B2B SaaS data intelligence platform.
 
 **Features:**
-- Immersive full-screen animated loader (data streaming simulation)
-- 8 fully animated sections: Hero, Dashboard Showcase, AI Assistant, How It Works, Use Cases, Mobile, Why BotJourney, CTA
+- Immersive full-screen animated loader
+- 10 fully animated sections: Hero, Dashboard, AI Assistant, How It Works, Agentic AI, Industry Consultancy, Databricks Partner, Use Cases, Mobile, Why BotJourney, CTA
 - Light/Dark mode (system detection + manual toggle)
 - Arabic (RTL) / English (LTR) language support with full layout mirroring
 - Framer Motion animations throughout (scroll-triggered, parallax, stagger)
 - Recharts data visualizations (LineChart, BarChart, PieChart)
-- Brand colors: Primary Orange #fd7112, Primary Blue #1474aa
+- Brand colors: Primary #0F1B3D, Accent #E26B3D, Canvas #F2EEE5
+- New logos (light/dark wordmark PNGs), local DM Mono font, 512px favicon
 
 **Key files:**
-- `src/pages/Home.tsx` — main page composition
+- `src/pages/Home.tsx` — main page composition (10 sections)
 - `src/components/Loader.tsx` — immersive loader
-- `src/components/Navbar.tsx` — sticky nav with controls
-- `src/components/sections/` — all 8 page sections
+- `src/components/Navbar.tsx` — sticky nav; forces dark styling on /blog + /databricks
+- `src/components/sections/` — all section components
+- `src/components/sections/AgenticAISection.tsx` — Agentic AI section (animated workflow + use cases)
+- `src/components/sections/IndustryConsultancy.tsx` — Industry consulting (6 industries)
 - `src/context/ThemeContext.tsx` — dark/light mode
 - `src/context/LanguageContext.tsx` — RTL/LTR language
-- `src/lib/translations.ts` — EN/AR translations
+- `src/lib/translations.ts` — EN/AR translations (source of truth)
 
 ### API Server (`artifacts/api-server`, preview: `/api`)
 

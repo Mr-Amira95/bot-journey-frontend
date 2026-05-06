@@ -285,6 +285,18 @@ export const translations: Record<string, any> = {
         }
       ]
     },
+    agenticAI: {
+      badge: "Agentic AI",
+      title: "AI Agents That Work For You",
+      subtitle: "Beyond chatbots and dashboards — our Agentic AI solutions autonomously monitor, decide, and act across your business operations. They don't just answer questions. They get things done.",
+    },
+    industryConsult: {
+      badge: "Industry Expertise",
+      title: "We Speak Your Industry's Language",
+      subtitle: "We don't bring generic technology and ask you to adapt. We come with deep domain knowledge across the industries that drive the Middle East economy — and we tailor every solution to your specific business context.",
+      cta: "Not sure where to start? Let's talk about your industry challenges.",
+      ctaBtn: "Start a Conversation",
+    },
     contact: {
       badge: "Get in Touch",
       heading: "Let's Build Something",
@@ -645,6 +657,18 @@ export const translations: Record<string, any> = {
         badge: "شريك Databricks الرسمي",
         desc: "شريك Databricks Select المعتمد مع مهندسين متخصصين في Unity Catalog وDelta Lake وSQL Warehouses للمؤسسات في منطقة الشرق الأوسط وشمال أفريقيا."
       }
-    }
+    },
+    agenticAI: {
+      badge: "الذكاء الاصطناعي الوكيل",
+      title: "وكلاء ذكاء اصطناعي يعملون نيابةً عنك",
+      subtitle: "ما وراء روبوتات المحادثة ولوحات البيانات — حلولنا في الذكاء الاصطناعي الوكيل تراقب وتقرر وتتصرف بشكل مستقل عبر عمليات أعمالك. لا تجيب فقط على الأسئلة. بل تُنجز المهام.",
+    },
+    industryConsult: {
+      badge: "خبرة قطاعية",
+      title: "نتحدث لغة قطاعك",
+      subtitle: "لا نجلب تقنيات عامة ونطلب منك التكيف. نأتي بمعرفة عميقة بالقطاعات التي تقود اقتصاد الشرق الأوسط — ونصمم كل حل وفق السياق المحدد لأعمالك.",
+      cta: "لست متأكدًا من أين تبدأ؟ لنتحدث عن تحديات قطاعك.",
+      ctaBtn: "ابدأ محادثة",
+    },
   }
 };

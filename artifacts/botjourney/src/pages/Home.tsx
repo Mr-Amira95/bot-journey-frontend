@@ -4,6 +4,8 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { DashboardSection } from "@/components/sections/DashboardSection";
 import { AISection } from "@/components/sections/AISection";
 import { HowItWorks } from "@/components/sections/HowItWorks";
+import { AgenticAISection } from "@/components/sections/AgenticAISection";
+import { IndustryConsultancy } from "@/components/sections/IndustryConsultancy";
 import { UseCases } from "@/components/sections/UseCases";
 import { DatabricksPartner } from "@/components/sections/DatabricksPartner";
 import { MobileSection } from "@/components/sections/MobileSection";
@@ -40,6 +42,8 @@ export default function Home() {
           <DashboardSection />
           <AISection />
           <HowItWorks />
+          <AgenticAISection />
+          <IndustryConsultancy />
           <DatabricksPartner />
           <UseCases />
           <MobileSection />
