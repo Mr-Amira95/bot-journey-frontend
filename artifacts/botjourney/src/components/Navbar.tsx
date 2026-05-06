@@ -5,8 +5,8 @@ import { useTheme } from "@/context/ThemeContext";
 import { useStyle } from "@/context/StyleContext";
 import { Moon, Sun, Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import logoDark from "@assets/logo_dark_(2)_1777984016224.png";
-import logoLight from "@assets/logo_light_(2)_1777984016225.png";
+import logoDark from "@assets/logo-dark_1778057788798.png";
+import logoLight from "@assets/logo-light_1778057431911.png";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -62,15 +62,12 @@ export function Navbar() {
       >
         <div className="container mx-auto px-4 md:px-8 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Link href="/" className="flex items-center gap-2.5">
+            <Link href="/" className="flex items-center">
               <img
                 src={logoSrc}
                 alt="BotJourney — Certified Databricks Partner"
-                className="h-8 w-auto"
+                className="h-9 w-auto"
               />
-              <span className="font-semibold text-lg tracking-tight hidden sm:block text-foreground" style={{ fontFamily: "'Spectral', serif" }}>
-                BotJourney<span style={{ color: accentColor }}>.</span>
-              </span>
             </Link>
 
             <Link
