@@ -1,0 +1,84 @@
+Design and implement a comprehensive FAQ (Frequently Asked Questions) experience across the website, including:
+
+A compact FAQ section on the homepage
+A fully structured, dedicated FAQ page with categorized questions
+
+The goal is to reduce friction, answer client concerns proactively, and reinforce trust in our expertise (especially in AI, software development, and consulting).
+
+1. Homepage FAQ Section
+
+Purpose:
+Quickly address the most common client questions and remove hesitation.
+
+Requirements:
+
+Display 5–7 high-impact questions only
+Use an accordion style (expand/collapse)
+Include a clear CTA at the bottom:
+“View All FAQs” → links to full FAQ page
+Add subtle animations for expand/collapse to match the site’s modern feel
+
+Suggested Questions (tailor content, not just copy):
+
+What services do you offer?
+What is your experience with AI and Agentic AI solutions?
+Which industries do you specialize in?
+How long does it take to deliver a project?
+Do you offer consulting or only development?
+Can you integrate with existing systems?
+How do you ensure quality and performance?
+
+Tone:
+
+Clear, confident, non-technical
+Business-oriented, not overly verbose
+2. Dedicated FAQ Page
+
+Purpose:
+Provide a structured, scalable knowledge base that supports different user intents.
+
+Page Structure:
+
+A. Header Section
+Title: “Frequently Asked Questions”
+Short intro explaining what users can find here
+Optional search bar to filter questions in real-time
+B. Categories (Tab or Filter-Based UI)
+
+Group FAQs into clear categories such as:
+
+General
+Services & Process
+Agentic AI & Technology
+Industry Consulting
+Pricing & Engagement
+Support & Maintenance
+C. FAQ Items
+Each category contains 5–10 questions
+Use accordion UI for each question
+Answers should:
+Be concise (3–6 lines max)
+Focus on value and clarity
+Avoid unnecessary jargon
+D. UX Enhancements
+Smooth animations for transitions
+Sticky category navigation (on scroll)
+Search/filter functionality (keyword-based)
+Deep linking support (each FAQ can be shared via URL)
+E. Bottom CTA Section
+Add a strong CTA like:
+“Still have questions?”
+“Talk to our experts”
+Include button: “Contact Us” or “Book a Consultation”
+3. Content Guidelines
+Emphasize:
+AI expertise (especially Agentic AI)
+Industry-specific consulting
+End-to-end delivery capability
+Answers should subtly reinforce credibility and experience
+Avoid generic answers—make them feel tailored and real
+4. Design Requirements
+Match the website’s light/dark modes
+Support RTL (Arabic) and LTR (English)
+Maintain consistency with existing typography, spacing, and animation system
+Keep it clean, modern, and easy to scan

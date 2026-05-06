@@ -8,6 +8,7 @@ export const translations: Record<string, any> = {
       contact: "Contact",
       databricks: "Databricks Partner",
       blog: "Blog",
+      faq: "FAQ",
       bookDemo: "Talk to a Databricks Expert",
       home: "Home",
       projects: "Projects",
@@ -284,6 +285,163 @@ export const translations: Record<string, any> = {
           features: ["Plant performance monitoring", "Predictive maintenance", "Energy output optimization"]
         }
       ]
+    },
+    faq: {
+      pageTitle: "Frequently Asked Questions",
+      pageSubtitle: "Everything you need to know about BotJourney — our services, technology, process, and what it's like to work with us.",
+      searchPlaceholder: "Search questions...",
+      viewAll: "View All FAQs",
+      stillHaveQuestions: "Still have questions?",
+      talkToExperts: "Our team is ready to answer anything you need.",
+      contactBtn: "Talk to Our Experts",
+      categories: {
+        general: "General",
+        services: "Services & Process",
+        agenticAI: "Agentic AI & Technology",
+        industry: "Industry Consulting",
+        pricing: "Pricing & Engagement",
+        support: "Support & Maintenance",
+      },
+      homepageTitle: "Common Questions",
+      homepageSubtitle: "Straightforward answers to the questions we hear most from enterprise clients before they engage with us.",
+      items: {
+        general: [
+          {
+            q: "What is BotJourney?",
+            a: "BotJourney is a data intelligence and AI consultancy based in Saudi Arabia. We help enterprises in the Middle East turn their raw data into competitive advantage — through Databricks-powered analytics platforms, Agentic AI solutions, and industry-specific consulting. We're not a generic tech vendor; we're a specialist partner who understands your business context."
+          },
+          {
+            q: "Who is BotJourney for?",
+            a: "We work with mid-to-large enterprises across government, banking, healthcare, retail, energy, and real estate sectors. Our clients are typically organizations that have data but struggle to extract meaningful, fast insights from it — or those looking to automate complex business processes using AI."
+          },
+          {
+            q: "Where is BotJourney based?",
+            a: "We are headquartered in Riyadh, Saudi Arabia, and serve clients across the GCC and broader MENA region. All our delivery, support, and consultation happens in-region, with teams who understand the local business environment."
+          },
+          {
+            q: "Is BotJourney a product or a services company?",
+            a: "We are a services and solutions company. We don't sell generic software licenses. Instead, we design, build, and deploy fully tailored data intelligence platforms and AI solutions — then hand them over to you as a fully operational system. We also offer ongoing managed support if you'd like us to continue running and evolving the platform."
+          },
+          {
+            q: "What makes BotJourney different from other tech consultancies?",
+            a: "Three things set us apart: First, we combine deep domain expertise in specific industries with technical excellence — we understand your sector's data challenges before we write a single line of code. Second, we are a certified Databricks partner, which means enterprise-grade data infrastructure is our core. Third, we move fast — most clients have a working MVP within two weeks of kickoff."
+          },
+          {
+            q: "Can you show me examples of past work?",
+            a: "Yes. Visit our Projects page to see case studies from clients in government, banking, healthcare, retail, and real estate — each with real outcomes and delivered capabilities. All client identities are protected, but the context and results are real."
+          }
+        ],
+        services: [
+          {
+            q: "What services do you offer?",
+            a: "We offer four core service lines: Databricks-powered data intelligence platforms (dashboards, pipelines, analytics), Agentic AI solutions (autonomous agents that monitor, decide, and act), Industry Consulting (sector-specific strategy and data architecture advisory), and Managed Support (ongoing platform operations and evolution post-delivery)."
+          },
+          {
+            q: "How does an engagement typically start?",
+            a: "It starts with a focused discovery call — usually 60–90 minutes — where we understand your current data landscape, business goals, and the outcomes that matter most. From there we produce a scoped proposal within 48 hours. No lengthy RFP processes unless required by your procurement rules."
+          },
+          {
+            q: "How long does a typical project take?",
+            a: "For a standard data intelligence platform with dashboards and AI assistant, we typically deliver a working MVP in 2 weeks and a full production system in 6–10 weeks. Agentic AI implementations vary by complexity, but we always agree on milestones and timelines upfront. We do not drag out engagements."
+          },
+          {
+            q: "Do you handle full-stack delivery or just consulting?",
+            a: "Full-stack delivery. We handle everything from data architecture and pipeline engineering to front-end dashboard design and AI integration. If you prefer to have your internal team own certain layers, we can scope accordingly — but we are fully capable of end-to-end delivery."
+          },
+          {
+            q: "Can you integrate with our existing systems?",
+            a: "Absolutely. We routinely integrate with ERP systems (SAP, Oracle), CRM platforms, government data registries, cloud data warehouses, and custom databases. Databricks is specifically designed for this kind of multi-source integration, which is one reason we chose it as our core platform."
+          },
+          {
+            q: "Can we start small and scale up?",
+            a: "Yes, and we actually recommend it. Many clients begin with a focused pilot — one department, one data domain, one use case. Once value is demonstrated, we expand. This approach reduces risk, builds internal confidence, and creates a proven foundation before wider rollout."
+          }
+        ],
+        agenticAI: [
+          {
+            q: "What is Agentic AI and how is it different from a chatbot?",
+            a: "A chatbot responds to questions. An AI agent takes action. Agentic AI systems can autonomously monitor live data, reason about anomalies, trigger workflows, send alerts, escalate issues, and complete multi-step tasks — all without human prompting. Think of it as an always-on analyst and operator working in parallel with your team."
+          },
+          {
+            q: "What AI technologies do you work with?",
+            a: "We work with large language models (including GPT-4, Claude, and open-source alternatives), Databricks AI and MLflow for model management, and custom orchestration frameworks for building reliable multi-agent workflows. We select the right tools for your requirements — we're not locked into a single vendor's AI stack."
+          },
+          {
+            q: "How do you ensure the AI is accurate and reliable?",
+            a: "We apply retrieval-augmented generation (RAG) to ground AI responses in your actual business data, implement confidence thresholds and fallback escalation paths, and monitor model performance continuously. Every Agentic AI deployment includes a human-in-the-loop override mechanism so your team stays in control."
+          },
+          {
+            q: "Can your AI agents work with our existing data?",
+            a: "Yes. Our agents are designed to connect to your data sources — whether that's a Databricks lakehouse, a SQL database, an ERP system, or a mix of all three. The agent's knowledge and decision-making is grounded in your real, live business data — not generic training data."
+          },
+          {
+            q: "Do you build custom AI models or use pre-built ones?",
+            a: "Both, depending on the use case. For most enterprise applications, fine-tuned or RAG-augmented versions of leading foundation models deliver the best cost-to-performance ratio. For highly specialized domains (e.g., Arabic regulatory document analysis), we evaluate whether custom fine-tuning provides a meaningful advantage and scope accordingly."
+          }
+        ],
+        industry: [
+          {
+            q: "Which industries do you specialize in?",
+            a: "We have deep delivery experience in six sectors: Government & Public Sector, Banking & Financial Services, Healthcare, Retail & FMCG, Energy & Utilities, and Real Estate & Development. Each of these sectors has distinct data structures, regulatory requirements, and business KPIs — and we've built solutions tailored to each."
+          },
+          {
+            q: "Do you have experience working with government entities?",
+            a: "Yes, and it's one of our strongest verticals. We've delivered national digital transformation platforms, cross-ministry data unification systems, and executive decision-support dashboards for public sector clients in Saudi Arabia. We understand government procurement, data sovereignty requirements, and the Vision 2030 reporting landscape."
+          },
+          {
+            q: "Can you work within regulated industries like banking and healthcare?",
+            a: "Yes. We design all our solutions with regulatory compliance in mind — SAMA guidelines for banking, MOH data standards for healthcare, and ZATCA requirements where applicable. Databricks' Unity Catalog provides the fine-grained access control and data governance that regulated sectors require."
+          },
+          {
+            q: "How do you tailor solutions to a specific industry?",
+            a: "We start every engagement with a domain assessment — reviewing your sector's KPIs, data sources, reporting obligations, and decision workflows. This shapes the entire design: the data models, the AI prompts, the dashboard structures, and the workflow automations. Nothing is generic."
+          },
+          {
+            q: "Do you offer pre-built industry templates?",
+            a: "We have accelerators and reference architectures for each of our six focus industries — which significantly reduces delivery time. But we always customize these to your specific business context, data infrastructure, and organizational requirements. Accelerators cut time; customization ensures fit."
+          }
+        ],
+        pricing: [
+          {
+            q: "How do you price your services?",
+            a: "We use a project-based pricing model for implementations — with a clearly defined scope, timeline, and fixed fee agreed upfront. For ongoing managed support and AI monitoring, we offer monthly retainer options. We provide detailed proposals with no hidden costs before any engagement begins."
+          },
+          {
+            q: "Do you offer fixed-price projects?",
+            a: "Yes. For clearly scoped engagements, we work on a fixed-price basis so you have full budget certainty. For more exploratory or complex multi-phase programs, we may recommend a time-and-materials structure for the discovery phase, transitioning to fixed-price for delivery."
+          },
+          {
+            q: "Can we get a proof of concept before committing to a full project?",
+            a: "Yes. We offer structured pilot engagements — typically scoped to 2–4 weeks — that deliver a working prototype against a real use case. This lets you validate the approach, demonstrate internal value, and build confidence before committing to full-scale delivery."
+          },
+          {
+            q: "Is there a minimum engagement size?",
+            a: "We typically work best with organizations ready to invest meaningfully in a data or AI initiative. We're not the right fit for very small one-off tasks. If you're unsure whether your requirement is a good fit, just reach out — we'll tell you honestly."
+          },
+          {
+            q: "Do you work with government procurement processes?",
+            a: "Yes. We are familiar with and have successfully navigated government procurement frameworks in Saudi Arabia, including Etimad, RFP-based tendering, and direct contracting for technology services. We can support your procurement team with the required documentation and technical specifications."
+          }
+        ],
+        support: [
+          {
+            q: "What does post-delivery support look like?",
+            a: "After delivery we offer a structured handover period where your team is fully onboarded to the platform. Beyond that, we offer managed support retainers — covering platform monitoring, model updates, feature enhancements, and SLA-backed issue resolution. You choose the level of ongoing engagement that fits your needs."
+          },
+          {
+            q: "Do you offer SLAs?",
+            a: "Yes. For clients on managed support retainers, we provide documented SLAs covering response times, resolution targets, and uptime commitments. SLA tiers are agreed as part of the support contract and tailored to your operational requirements."
+          },
+          {
+            q: "Can we transition to managing the platform internally?",
+            a: "Absolutely — and we design for it from day one. We document everything, build with standard tooling, and provide comprehensive training to your internal team. Many clients run the platform independently after the initial handover; others prefer to keep us on retainer. Both are valid and planned for."
+          },
+          {
+            q: "Do you provide training for our team?",
+            a: "Yes. Every delivery includes structured knowledge transfer sessions covering how to use the platform, how to interpret the AI outputs, and how to make basic configuration changes. For clients who want deeper capability building, we offer Databricks-specific training programs for both business users and technical teams."
+          }
+        ]
+      }
     },
     agenticAI: {
       badge: "Agentic AI",
@@ -656,6 +814,163 @@ export const translations: Record<string, any> = {
       partner: {
         badge: "شريك Databricks الرسمي",
         desc: "شريك Databricks Select المعتمد مع مهندسين متخصصين في Unity Catalog وDelta Lake وSQL Warehouses للمؤسسات في منطقة الشرق الأوسط وشمال أفريقيا."
+      }
+    },
+    faq: {
+      pageTitle: "الأسئلة الشائعة",
+      pageSubtitle: "كل ما تحتاج معرفته عن BotJourney — خدماتنا وتقنياتنا وأسلوب عملنا وكيف يبدو التعاون معنا.",
+      searchPlaceholder: "ابحث في الأسئلة...",
+      viewAll: "عرض جميع الأسئلة",
+      stillHaveQuestions: "لا تزال لديك أسئلة؟",
+      talkToExperts: "فريقنا مستعد للإجابة على أي استفسار.",
+      contactBtn: "تحدث مع خبرائنا",
+      categories: {
+        general: "عام",
+        services: "الخدمات والعملية",
+        agenticAI: "الذكاء الاصطناعي الوكيل والتقنية",
+        industry: "الاستشارات القطاعية",
+        pricing: "التسعير والتعاقد",
+        support: "الدعم والصيانة",
+      },
+      homepageTitle: "أسئلة شائعة",
+      homepageSubtitle: "إجابات واضحة على الأسئلة الأكثر تداولًا من عملائنا المؤسسيين قبل بدء التعاون.",
+      items: {
+        general: [
+          {
+            q: "ما هي BotJourney؟",
+            a: "BotJourney شركة استشارات في ذكاء البيانات والذكاء الاصطناعي مقرها المملكة العربية السعودية. نساعد المؤسسات في الشرق الأوسط على تحويل بياناتها الخام إلى ميزة تنافسية — من خلال منصات التحليلات المبنية على Databricks وحلول الذكاء الاصطناعي الوكيل والاستشارات القطاعية المتخصصة."
+          },
+          {
+            q: "من هم عملاء BotJourney؟",
+            a: "نعمل مع المؤسسات المتوسطة والكبيرة في قطاعات الحكومة والبنوك والرعاية الصحية والتجزئة والطاقة والعقارات. عملاؤنا عادةً منظمات تمتلك بيانات لكنها تعاني من استخراج رؤى ذات قيمة منها بسرعة — أو تسعى إلى أتمتة عملياتها باستخدام الذكاء الاصطناعي."
+          },
+          {
+            q: "أين يقع مقر BotJourney؟",
+            a: "مقرنا الرئيسي في الرياض، المملكة العربية السعودية، ونخدم عملاء عبر منطقة الخليج وشمال أفريقيا. جميع أعمال التسليم والدعم والاستشارة تتم داخل المنطقة مع فرق تفهم البيئة التجارية المحلية جيدًا."
+          },
+          {
+            q: "هل BotJourney شركة منتجات أم خدمات؟",
+            a: "نحن شركة خدمات وحلول. لا نبيع تراخيص برمجية جاهزة. بل نصمم وننشئ وننشر منصات ذكاء البيانات وحلول الذكاء الاصطناعي المخصصة بالكامل — ثم نسلّمها لك كنظام تشغيلي متكامل. كما نقدم خدمات الدعم المدار إذا رغبت في استمرار تطوير المنصة."
+          },
+          {
+            q: "ما الذي يميز BotJourney عن غيرها من شركات الاستشارات التقنية؟",
+            a: "ثلاثة أشياء تميزنا: أولًا، نجمع بين الخبرة العميقة في القطاعات المتخصصة والتميز التقني. ثانيًا، نحن شريك Databricks معتمد مما يجعل البنية التحتية للبيانات المؤسسية في صميم عملنا. ثالثًا، نتحرك بسرعة — معظم العملاء يحصلون على نماذج أولية تعمل خلال أسبوعين من الانطلاق."
+          },
+          {
+            q: "هل يمكنني الاطلاع على أمثلة من أعمالكم السابقة؟",
+            a: "نعم. تفضل بزيارة صفحة المشاريع لدينا للاطلاع على دراسات حالة من عملاء في الحكومة والبنوك والرعاية الصحية والتجزئة والعقارات — مع نتائج حقيقية وقدرات منجزة. هوية العملاء محمية لكن السياق والنتائج حقيقية."
+          }
+        ],
+        services: [
+          {
+            q: "ما الخدمات التي تقدمونها؟",
+            a: "نقدم أربعة محاور خدمية رئيسية: منصات ذكاء البيانات المبنية على Databricks، وحلول الذكاء الاصطناعي الوكيل، والاستشارات القطاعية، والدعم المدار المستمر بعد التسليم."
+          },
+          {
+            q: "كيف تبدأ مشاركة العمل عادةً؟",
+            a: "تبدأ باجتماع استكشافي مركّز — عادةً 60 إلى 90 دقيقة — نفهم فيه واقعكم الحالي وأهدافكم التجارية والنتائج الأهم لكم. بعدها نقدم مقترحًا مفصّلًا خلال 48 ساعة. لا عمليات طرح عروض مطوّلة إلا إذا اشترطتها إجراءات مشترياتكم."
+          },
+          {
+            q: "كم يستغرق المشروع النموذجي؟",
+            a: "لمنصة ذكاء البيانات القياسية مع لوحات تحكم ومساعد ذكاء اصطناعي، نسلّم نموذجًا أوليًا خلال أسبوعين ونظامًا إنتاجيًا كاملًا في 6–10 أسابيع. تختلف تطبيقات الذكاء الاصطناعي الوكيل بحسب التعقيد لكننا نتفق دائمًا على المعالم والجداول الزمنية مسبقًا."
+          },
+          {
+            q: "هل تتولون التسليم الكامل أم الاستشارة فقط؟",
+            a: "تسليم كامل. نتولى كل شيء من هندسة البيانات والبنية التحتية إلى تصميم لوحات التحكم الأمامية وتكامل الذكاء الاصطناعي. إذا كنت تفضل أن يتولى فريقك الداخلي طبقات معينة يمكننا التخطيط لذلك، لكننا قادرون على التسليم الكامل من البداية للنهاية."
+          },
+          {
+            q: "هل يمكنكم التكامل مع أنظمتنا الحالية؟",
+            a: "بالتأكيد. نتكامل بانتظام مع أنظمة ERP وCRM ومستودعات البيانات السحابية وقواعد البيانات المخصصة. Databricks مصمم خصيصًا لهذا النوع من التكامل متعدد المصادر، وهو أحد الأسباب التي جعلتنا نختاره منصةً أساسية."
+          },
+          {
+            q: "هل يمكننا البدء بنطاق صغير ثم التوسع؟",
+            a: "نعم، بل نوصي بذلك. كثير من العملاء يبدأون بمشروع تجريبي مركّز — قسم واحد أو مجال بيانات واحد أو حالة استخدام واحدة. بمجرد إثبات القيمة نتوسع. هذا النهج يقلل المخاطر ويبني الثقة الداخلية."
+          }
+        ],
+        agenticAI: [
+          {
+            q: "ما هو الذكاء الاصطناعي الوكيل وكيف يختلف عن روبوت المحادثة؟",
+            a: "روبوت المحادثة يجيب على الأسئلة. الوكيل الذكي يتخذ إجراءات. يمكن لأنظمة الذكاء الاصطناعي الوكيل مراقبة البيانات الحية والتفكير في الشذوذات وتشغيل سير العمل وإرسال التنبيهات وإتمام المهام متعددة الخطوات — كل ذلك دون تدخل بشري."
+          },
+          {
+            q: "ما التقنيات التي تعملون بها في الذكاء الاصطناعي؟",
+            a: "نعمل مع نماذج اللغة الكبيرة بما فيها GPT-4 وClaude والبدائل مفتوحة المصدر، إضافةً إلى Databricks AI وMLflow لإدارة النماذج، وأطر تنسيق مخصصة لبناء سير عمل وكيل موثوقة. نختار الأدوات المناسبة لمتطلباتكم دون التقيد بمكدس ذكاء اصطناعي واحد."
+          },
+          {
+            q: "كيف تضمنون دقة الذكاء الاصطناعي وموثوقيته؟",
+            a: "نطبق الجيل المعزز بالاسترجاع (RAG) لتأسيس استجابات الذكاء الاصطناعي في بياناتكم الفعلية، ونضع عتبات ثقة ومسارات تصعيد احتياطية، ونراقب أداء النماذج باستمرار. كل نشر لوكيل ذكاء اصطناعي يتضمن آلية تجاوز بشري حتى يبقى فريقكم في السيطرة."
+          },
+          {
+            q: "هل يمكن لوكلاء الذكاء الاصطناعي العمل مع بياناتنا الحالية؟",
+            a: "نعم. وكلاؤنا مصممون للاتصال بمصادر بياناتكم سواء كانت مستودع Databricks أو قاعدة بيانات SQL أو نظام ERP أو مزيجًا منها. معرفة الوكيل وقراراته مبنية على بياناتكم التجارية الحقيقية الحية وليس بيانات تدريب عامة."
+          },
+          {
+            q: "هل تبنون نماذج ذكاء اصطناعي مخصصة أم تستخدمون نماذج جاهزة؟",
+            a: "كلاهما حسب حالة الاستخدام. في معظم تطبيقات المؤسسات تقدم نماذج الأساس المحسّنة أو المعززة بـRAG أفضل نسبة تكلفة إلى أداء. للمجالات المتخصصة للغاية كتحليل الوثائق التنظيمية العربية نقيّم ما إذا كان الضبط الدقيق المخصص يوفر ميزةً جوهرية."
+          }
+        ],
+        industry: [
+          {
+            q: "في أي قطاعات تتخصصون؟",
+            a: "لدينا خبرة تسليم عميقة في ستة قطاعات: الحكومة والقطاع العام، والبنوك والخدمات المالية، والرعاية الصحية، والتجزئة والسلع الاستهلاكية، والطاقة والمرافق، والعقارات والتطوير. لكل قطاع هيكل بيانات خاص ومتطلبات تنظيمية ومؤشرات أداء مميزة — وقد بنّينا حلولًا مصممة لكل منها."
+          },
+          {
+            q: "هل لديكم خبرة في التعامل مع الجهات الحكومية؟",
+            a: "نعم، وهو من أقوى قطاعاتنا. قدّمنا منصات تحول رقمي وطنية وأنظمة توحيد البيانات بين الوزارات ولوحات قرارات تنفيذية لعملاء حكوميين في المملكة العربية السعودية. نفهم إجراءات المشتريات الحكومية ومتطلبات سيادة البيانات وإطار تقارير رؤية 2030."
+          },
+          {
+            q: "هل يمكنكم العمل ضمن القطاعات ذات التنظيم الصارم كالبنوك والرعاية الصحية؟",
+            a: "نعم. نصمم جميع حلولنا مع وضع الامتثال التنظيمي في الحسبان — إرشادات ساما للبنوك ومعايير وزارة الصحة للرعاية الصحية ومتطلبات هيئة الزكاة حيثما انطبق. يوفر Unity Catalog في Databricks التحكم الدقيق في الوصول وحوكمة البيانات اللازمة للقطاعات المنظمة."
+          },
+          {
+            q: "كيف تخصّصون الحلول لقطاع معين؟",
+            a: "نبدأ كل مشاركة بتقييم قطاعي — مراجعة مؤشرات الأداء الرئيسية ومصادر البيانات والالتزامات التقريرية وسير العمل القراري. هذا يشكّل التصميم بأكمله: نماذج البيانات وتوجيهات الذكاء الاصطناعي وهياكل لوحات التحكم وأتمتة سير العمل. لا شيء جاهز أو عام."
+          },
+          {
+            q: "هل تقدمون قوالب صناعية جاهزة؟",
+            a: "لدينا مسرّعات وبنى مرجعية لكل قطاع من قطاعاتنا الستة مما يقلص وقت التسليم بشكل ملحوظ. لكننا دائمًا نخصصها وفق سياق أعمالك المحدد والبنية التحتية لبياناتك ومتطلبات مؤسستك. المسرّعات توفر الوقت والتخصيص يضمن الملاءمة."
+          }
+        ],
+        pricing: [
+          {
+            q: "كيف تسعّرون خدماتكم؟",
+            a: "نستخدم نموذج تسعير قائم على المشروع للتطبيقات — بنطاق محدد وجدول زمني ورسوم ثابتة متفق عليها مسبقًا. للدعم المدار المستمر ومراقبة الذكاء الاصطناعي نقدم خيارات شهرية مستمرة. نقدم عروضًا مفصّلة بدون تكاليف مخفية قبل بدء أي مشاركة."
+          },
+          {
+            q: "هل تقدمون مشاريع بسعر ثابت؟",
+            a: "نعم. للمشاركات ذات النطاق المحدد بوضوح نعمل بأسعار ثابتة لتتمتع بيقين كامل في الميزانية. للبرامج الأكثر استكشافًا أو تعقيدًا متعددة المراحل قد نوصي بهيكل الوقت والمواد لمرحلة الاستكشاف مع الانتقال إلى السعر الثابت للتسليم."
+          },
+          {
+            q: "هل يمكننا الحصول على إثبات مفهوم قبل الالتزام بمشروع كامل؟",
+            a: "نعم. نقدم مشاركات تجريبية منظمة — عادةً 2 إلى 4 أسابيع — تقدم نموذجًا أوليًا عاملًا لحالة استخدام حقيقية. هذا يتيح لك التحقق من النهج وإثبات القيمة داخليًا وبناء الثقة قبل الالتزام بالتسليم الكامل."
+          },
+          {
+            q: "هل هناك حد أدنى لحجم المشاركة؟",
+            a: "نعمل عادةً مع المؤسسات المستعدة للاستثمار بشكل هادف في مبادرة البيانات أو الذكاء الاصطناعي. لسنا الخيار الأنسب للمهام الصغيرة الفردية. إذا لم تكن متأكدًا من مدى ملاءمة متطلباتك تواصل معنا وسنخبرك بصراحة."
+          },
+          {
+            q: "هل تعملون وفق إجراءات المشتريات الحكومية؟",
+            a: "نعم. نحن على دراية ناجحة بأطر المشتريات الحكومية في المملكة العربية السعودية بما فيها اعتماد منصة اعتماد ومناقصات طلبات العروض والتعاقد المباشر للخدمات التقنية. يمكننا دعم فريق مشترياتكم بالوثائق المطلوبة والمواصفات التقنية."
+          }
+        ],
+        support: [
+          {
+            q: "كيف يبدو الدعم بعد التسليم؟",
+            a: "بعد التسليم نقدم فترة تسليم منظمة يُهيَّأ فيها فريقكم بالكامل للمنصة. بعدها نقدم خدمات الدعم المدار — تشمل مراقبة المنصة وتحديثات النماذج وتحسينات الميزات وحل المشكلات المستند إلى اتفاقيات مستوى الخدمة. أنت تختار مستوى المشاركة المستمرة المناسب لاحتياجاتك."
+          },
+          {
+            q: "هل تقدمون اتفاقيات مستوى الخدمة؟",
+            a: "نعم. للعملاء الذين يشتركون في خدمات الدعم المدار نقدم اتفاقيات مستوى خدمة موثقة تشمل أوقات الاستجابة وأهداف الحل والتزامات التشغيل. يُتفق على مستويات الخدمة كجزء من عقد الدعم وتُكيَّف مع متطلباتكم التشغيلية."
+          },
+          {
+            q: "هل يمكننا الانتقال لإدارة المنصة داخليًا؟",
+            a: "بالتأكيد — ونصمم لذلك من اليوم الأول. نوثّق كل شيء ونبني بأدوات قياسية ونقدم تدريبًا شاملًا لفريقكم الداخلي. كثير من العملاء يديرون المنصة باستقلالية بعد التسليم الأولي، وآخرون يفضلون إبقاءنا كمستشارين مستمرين. كلا الخيارين مخطط له مسبقًا."
+          },
+          {
+            q: "هل تقدمون تدريبًا لفريقنا؟",
+            a: "نعم. كل عملية تسليم تتضمن جلسات منظمة لنقل المعرفة تشمل كيفية استخدام المنصة وتفسير مخرجات الذكاء الاصطناعي وإجراء التغييرات الأساسية في الإعدادات. للعملاء الراغبين في بناء قدرات أعمق نقدم برامج تدريب متخصصة في Databricks للمستخدمين التجاريين والفرق التقنية على حد سواء."
+          }
+        ]
       }
     },
     agenticAI: {

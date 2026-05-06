@@ -8,6 +8,7 @@ import DatabricksPage from "@/pages/Databricks";
 import BlogPage from "@/pages/Blog";
 import ProjectsPage from "@/pages/Projects";
 import ContactPage from "@/pages/Contact";
+import FAQPage from "@/pages/FAQ";
 import WhyDatabricksPartnerPost from "@/pages/blog/WhyDatabricksPartner";
 import DatabricksVsWarehousesPost from "@/pages/blog/DatabricksVsWarehouses";
 import ScalableDataPipelinesPost from "@/pages/blog/ScalableDataPipelines";
@@ -25,6 +26,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/projects" component={ProjectsPage} />
       <Route path="/contact" component={ContactPage} />
+      <Route path="/faq" component={FAQPage} />
       <Route path="/databricks" component={DatabricksPage} />
       <Route path="/blog" component={BlogPage} />
       <Route path="/blog/why-databricks-partner" component={WhyDatabricksPartnerPost} />

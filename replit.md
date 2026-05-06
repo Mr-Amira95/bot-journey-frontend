@@ -24,7 +24,7 @@ Premium, highly interactive homepage for BotJourney — a B2B SaaS data intellig
 
 **Features:**
 - Immersive full-screen animated loader
-- 10 fully animated sections: Hero, Dashboard, AI Assistant, How It Works, Agentic AI, Industry Consultancy, Databricks Partner, Use Cases, Mobile, Why BotJourney, CTA
+- 11 fully animated sections: Hero, Dashboard, AI Assistant, How It Works, Agentic AI, Industry Consultancy, Databricks Partner, Use Cases, Mobile, Why BotJourney, FAQ, CTA
 - Light/Dark mode (system detection + manual toggle)
 - Arabic (RTL) / English (LTR) language support with full layout mirroring
 - Framer Motion animations throughout (scroll-triggered, parallax, stagger)
@@ -39,6 +39,8 @@ Premium, highly interactive homepage for BotJourney — a B2B SaaS data intellig
 - `src/components/sections/` — all section components
 - `src/components/sections/AgenticAISection.tsx` — Agentic AI section (animated workflow + use cases)
 - `src/components/sections/IndustryConsultancy.tsx` — Industry consulting (6 industries)
+- `src/components/sections/FAQSection.tsx` — Homepage FAQ accordion (7 questions, CTA to /faq)
+- `src/pages/FAQ.tsx` — Dedicated FAQ page (6 categories, 34 Qs, search, deep links, sticky nav)
 - `src/context/ThemeContext.tsx` — dark/light mode
 - `src/context/LanguageContext.tsx` — RTL/LTR language
 - `src/lib/translations.ts` — EN/AR translations (source of truth)

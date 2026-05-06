@@ -13,7 +13,9 @@ export function Footer() {
       ? window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
       : theme;
   const isDark = resolvedTheme === "dark" || isAurora;
-  const logoSrc = `${import.meta.env.BASE_URL}${isDark ? "logo-dark.png" : "logo-light.png"}`;
+
+  const logoUrl = `${import.meta.env.BASE_URL}logo.png`;
+  const logoFilter = isDark ? "none" : "brightness(0)";
 
   return (
     <footer className="bg-background border-t border-border py-16">
@@ -21,10 +23,12 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
           <div className="md:col-span-2">
             <div className="flex items-center gap-2 mb-3">
-              <img src={logoSrc} alt="BotJourney — Certified Databricks Partner" className="h-8 w-auto" />
-              <span className="font-bold text-xl text-foreground">
-                BotJourney<span className="text-primary">.</span>
-              </span>
+              <img
+                src={logoUrl}
+                alt="BotJourney — Certified Databricks Partner"
+                className="h-8 w-auto"
+                style={{ filter: logoFilter }}
+              />
             </div>
             <p className="text-muted-foreground text-sm leading-relaxed max-w-xs mb-4">
               {t("footer.tagline")}
@@ -45,6 +49,7 @@ export function Footer() {
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li><Link href="/" className="hover:text-foreground transition-colors">{t("footer.home")}</Link></li>
               <li><Link href="/projects" className="hover:text-foreground transition-colors">{t("footer.projects")}</Link></li>
+              <li><Link href="/faq" className="hover:text-foreground transition-colors">{t("nav.faq")}</Link></li>
               <li><Link href="/blog" className="hover:text-foreground transition-colors">{t("footer.blog")}</Link></li>
               <li><Link href="/contact" className="hover:text-foreground transition-colors">{t("footer.contactUs")}</Link></li>
             </ul>

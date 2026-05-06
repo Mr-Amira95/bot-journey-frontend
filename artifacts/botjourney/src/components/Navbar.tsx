@@ -5,8 +5,6 @@ import { useTheme } from "@/context/ThemeContext";
 import { useStyle } from "@/context/StyleContext";
 import { Moon, Sun, Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import logoDark from "@assets/logo-dark_1778057788798.png";
-import logoLight from "@assets/logo-light_1778057431911.png";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -20,6 +18,7 @@ export function Navbar() {
   const navLinks = [
     { href: "/", label: t("nav.home") },
     { href: "/projects", label: t("nav.projects") },
+    { href: "/faq", label: t("nav.faq") },
     { href: "/blog", label: t("nav.blog") },
     { href: "/contact", label: t("nav.contactUs") },
   ];
@@ -39,10 +38,11 @@ export function Navbar() {
       ? window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
       : theme;
 
-  // These pages always have a dark background regardless of user theme preference
   const isAlwaysDarkPage = location.startsWith("/blog") || location.startsWith("/databricks");
   const isDark = resolvedTheme === "dark" || isAurora || isAlwaysDarkPage;
-  const logoSrc = isDark ? logoDark : logoLight;
+
+  const logoUrl = `${import.meta.env.BASE_URL}logo.png`;
+  const logoFilter = isDark ? "none" : "brightness(0)";
 
   const accentColor = isAurora ? "#a855f7" : "#E26B3D";
   const accentGlow = isAurora ? "rgba(168,85,247,0.4)" : "rgba(226,107,61,0.4)";
@@ -64,9 +64,10 @@ export function Navbar() {
           <div className="flex items-center gap-3">
             <Link href="/" className="flex items-center">
               <img
-                src={logoSrc}
+                src={logoUrl}
                 alt="BotJourney — Certified Databricks Partner"
-                className="h-9 w-auto"
+                className="h-9 w-auto transition-all duration-300"
+                style={{ filter: logoFilter }}
               />
             </Link>
 

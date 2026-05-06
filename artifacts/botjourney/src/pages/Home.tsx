@@ -11,6 +11,7 @@ import { DatabricksPartner } from "@/components/sections/DatabricksPartner";
 import { MobileSection } from "@/components/sections/MobileSection";
 import { WhyBotJourney } from "@/components/sections/WhyBotJourney";
 import { CTASection } from "@/components/sections/CTASection";
+import { FAQSection } from "@/components/sections/FAQSection";
 import { ContactModal } from "@/components/ContactModal";
 import { PageSEO } from "@/components/PageSEO";
 import { motion, AnimatePresence } from "framer-motion";
@@ -48,6 +49,7 @@ export default function Home() {
           <UseCases />
           <MobileSection />
           <WhyBotJourney />
+          <FAQSection />
           <CTASection onContact={() => setContactOpen(true)} />
         </main>
       </motion.div>
