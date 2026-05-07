@@ -10,6 +10,7 @@ import ProjectsPage from "@/pages/Projects";
 import ContactPage from "@/pages/Contact";
 import FAQPage from "@/pages/FAQ";
 import AdminLogin from "@/pages/admin/Login";
+import AdminDashboard from "@/pages/admin/Dashboard";
 import WhyDatabricksPartnerPost from "@/pages/blog/WhyDatabricksPartner";
 import DatabricksVsWarehousesPost from "@/pages/blog/DatabricksVsWarehouses";
 import ScalableDataPipelinesPost from "@/pages/blog/ScalableDataPipelines";
@@ -45,6 +46,7 @@ function AdminRoutes() {
     <Switch>
       <Route path="/admin" component={AdminLogin} />
       <Route path="/admin/login" component={AdminLogin} />
+      <Route path="/admin/dashboard" component={AdminDashboard} />
     </Switch>
   );
 }

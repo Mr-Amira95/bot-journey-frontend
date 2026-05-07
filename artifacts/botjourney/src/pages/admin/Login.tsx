@@ -1,6 +1,8 @@
 import { useState } from "react";
+import { useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { Eye, EyeOff, ArrowLeft, Mail, Lock, ShieldCheck, KeyRound, CheckCircle2, Loader2 } from "lucide-react";
+import { adminApi, adminSession, ApiError } from "@/lib/adminApi";
 
 type Step = "login" | "reset-email" | "reset-code" | "reset-password" | "reset-done";
 
@@ -19,6 +21,7 @@ const slideVariants = {
 };
 
 export default function AdminLogin() {
+  const [, navigate] = useLocation();
   const [step, setStep] = useState<Step>("login");
   const [dir, setDir] = useState(1);
 
@@ -42,7 +45,7 @@ export default function AdminLogin() {
     setPwError("");
   };
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email || !password) {
       setLoginError("Please enter your email and password.");
@@ -50,10 +53,23 @@ export default function AdminLogin() {
     }
     setLoading(true);
     setLoginError("");
-    setTimeout(() => {
+    try {
+      const data = await adminApi.login(email, password);
+      adminSession.save({ token: data.token, admin: data.admin });
+      navigate("/admin/dashboard");
+    } catch (err) {
+      if (err instanceof ApiError) {
+        if (err.status === 401 || err.status === 422) {
+          setLoginError("Invalid email or password. Please try again.");
+        } else {
+          setLoginError("Something went wrong. Please try again later.");
+        }
+      } else {
+        setLoginError("Unable to reach the server. Check your connection.");
+      }
+    } finally {
       setLoading(false);
-      setLoginError("Invalid email or password. Please try again.");
-    }, 1400);
+    }
   };
 
   const handleSendCode = (e: React.FormEvent) => {
