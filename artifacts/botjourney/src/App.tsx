@@ -1,4 +1,4 @@
-import { Switch, Route, Router as WouterRouter } from "wouter";
+import { Switch, Route, Router as WouterRouter, useLocation } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -9,6 +9,7 @@ import BlogPage from "@/pages/Blog";
 import ProjectsPage from "@/pages/Projects";
 import ContactPage from "@/pages/Contact";
 import FAQPage from "@/pages/FAQ";
+import AdminLogin from "@/pages/admin/Login";
 import WhyDatabricksPartnerPost from "@/pages/blog/WhyDatabricksPartner";
 import DatabricksVsWarehousesPost from "@/pages/blog/DatabricksVsWarehouses";
 import ScalableDataPipelinesPost from "@/pages/blog/ScalableDataPipelines";
@@ -20,21 +21,38 @@ import { Layout } from "@/components/Layout";
 
 const queryClient = new QueryClient();
 
-function Router() {
+function PublicRoutes() {
+  return (
+    <Layout>
+      <Switch>
+        <Route path="/" component={Home} />
+        <Route path="/projects" component={ProjectsPage} />
+        <Route path="/contact" component={ContactPage} />
+        <Route path="/faq" component={FAQPage} />
+        <Route path="/databricks" component={DatabricksPage} />
+        <Route path="/blog" component={BlogPage} />
+        <Route path="/blog/why-databricks-partner" component={WhyDatabricksPartnerPost} />
+        <Route path="/blog/databricks-vs-data-warehouses" component={DatabricksVsWarehousesPost} />
+        <Route path="/blog/scalable-data-pipelines-databricks" component={ScalableDataPipelinesPost} />
+        <Route component={NotFound} />
+      </Switch>
+    </Layout>
+  );
+}
+
+function AdminRoutes() {
   return (
     <Switch>
-      <Route path="/" component={Home} />
-      <Route path="/projects" component={ProjectsPage} />
-      <Route path="/contact" component={ContactPage} />
-      <Route path="/faq" component={FAQPage} />
-      <Route path="/databricks" component={DatabricksPage} />
-      <Route path="/blog" component={BlogPage} />
-      <Route path="/blog/why-databricks-partner" component={WhyDatabricksPartnerPost} />
-      <Route path="/blog/databricks-vs-data-warehouses" component={DatabricksVsWarehousesPost} />
-      <Route path="/blog/scalable-data-pipelines-databricks" component={ScalableDataPipelinesPost} />
-      <Route component={NotFound} />
+      <Route path="/admin" component={AdminLogin} />
+      <Route path="/admin/login" component={AdminLogin} />
     </Switch>
   );
+}
+
+function Router() {
+  const [location] = useLocation();
+  const isAdmin = location.startsWith("/admin");
+  return isAdmin ? <AdminRoutes /> : <PublicRoutes />;
 }
 
 function App() {
@@ -45,9 +63,7 @@ function App() {
           <QueryClientProvider client={queryClient}>
             <TooltipProvider>
               <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-                <Layout>
-                  <Router />
-                </Layout>
+                <Router />
                 <ChatWidget />
               </WouterRouter>
               <Toaster />
