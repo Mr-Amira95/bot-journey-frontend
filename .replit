@@ -35,3 +35,4 @@ externalPort = 80
 
 [userenv.shared]
 VITE_ADMIN_API_BASE_URL = "https://development.botjourney.ai/public"
+ADMIN_API_BASE_URL = "https://development.botjourney.ai/public"

@@ -1,4 +1,4 @@
-const BASE = (import.meta.env.VITE_ADMIN_API_BASE_URL as string | undefined)?.replace(/\/$/, "") ?? "";
+const BASE = "";
 
 export interface AdminUser {
   id: number;
