@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { AdminLayout } from "../Layout";
 import { chatStore, type ChatSession } from "@/lib/chatStore";
-import { Bot, User, Trash2, MessageSquare, Globe, Clock, Search, RefreshCw } from "lucide-react";
+import { Bot, User, Trash2, MessageSquare, Globe, Clock, Search, RefreshCw, AlertTriangle } from "lucide-react";
 
 const ACCENT = "#E26B3D";
 
@@ -37,6 +37,117 @@ function firstUserMessage(session: ChatSession): string {
   return msg?.content ?? "No messages";
 }
 
+/* ─── Confirmation Dialog ─────────────────────────────────────── */
+function ConfirmDialog({
+  open,
+  title,
+  description,
+  onConfirm,
+  onCancel,
+}: {
+  open: boolean;
+  title: string;
+  description: string;
+  onConfirm: () => void;
+  onCancel: () => void;
+}) {
+  return (
+    <AnimatePresence>
+      {open && (
+        <>
+          {/* Backdrop */}
+          <motion.div
+            key="backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15 }}
+            onClick={onCancel}
+            style={{
+              position: "fixed", inset: 0, zIndex: 200,
+              background: "rgba(0,0,0,0.6)",
+              backdropFilter: "blur(4px)",
+            }}
+          />
+
+          {/* Dialog */}
+          <motion.div
+            key="dialog"
+            initial={{ opacity: 0, scale: 0.93, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.93, y: 12 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            style={{
+              position: "fixed", inset: 0, zIndex: 201,
+              display: "flex", alignItems: "center", justifyContent: "center",
+              pointerEvents: "none",
+            }}
+          >
+            <div
+              style={{
+                pointerEvents: "auto",
+                width: 380,
+                background: "#161b2e",
+                border: "1px solid rgba(255,255,255,0.1)",
+                borderRadius: 16,
+                padding: "28px 28px 24px",
+                boxShadow: "0 24px 60px rgba(0,0,0,0.6)",
+              }}
+            >
+              {/* Icon + Title */}
+              <div style={{ display: "flex", alignItems: "flex-start", gap: 14, marginBottom: 16 }}>
+                <div style={{
+                  width: 40, height: 40, borderRadius: "50%", flexShrink: 0,
+                  background: "rgba(255,60,60,0.12)", border: "1px solid rgba(255,60,60,0.25)",
+                  display: "flex", alignItems: "center", justifyContent: "center",
+                }}>
+                  <AlertTriangle className="w-5 h-5" style={{ color: "#ff6060" }} />
+                </div>
+                <div>
+                  <p style={{ color: "#fff", fontWeight: 600, fontSize: 15, marginBottom: 4 }}>{title}</p>
+                  <p style={{ color: "rgba(255,255,255,0.45)", fontSize: 13, lineHeight: 1.5 }}>{description}</p>
+                </div>
+              </div>
+
+              {/* Divider */}
+              <div style={{ height: 1, background: "rgba(255,255,255,0.07)", margin: "0 0 20px" }} />
+
+              {/* Buttons */}
+              <div style={{ display: "flex", gap: 10, justifyContent: "flex-end" }}>
+                <button
+                  onClick={onCancel}
+                  style={{
+                    padding: "8px 18px", borderRadius: 8, fontSize: 13, fontWeight: 500,
+                    background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)",
+                    color: "rgba(255,255,255,0.6)", cursor: "pointer", transition: "all 0.15s",
+                  }}
+                  onMouseEnter={e => (e.currentTarget.style.background = "rgba(255,255,255,0.1)")}
+                  onMouseLeave={e => (e.currentTarget.style.background = "rgba(255,255,255,0.06)")}
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={onConfirm}
+                  style={{
+                    padding: "8px 18px", borderRadius: 8, fontSize: 13, fontWeight: 600,
+                    background: "rgba(220,38,38,0.85)", border: "1px solid rgba(255,80,80,0.3)",
+                    color: "#fff", cursor: "pointer", transition: "all 0.15s",
+                  }}
+                  onMouseEnter={e => (e.currentTarget.style.background = "rgba(220,38,38,1)")}
+                  onMouseLeave={e => (e.currentTarget.style.background = "rgba(220,38,38,0.85)")}
+                >
+                  Delete
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        </>
+      )}
+    </AnimatePresence>
+  );
+}
+
+/* ─── Session list item ───────────────────────────────────────── */
 function SessionListItem({ session, active, onSelect, onDelete }: {
   session: ChatSession;
   active: boolean;
@@ -55,7 +166,8 @@ function SessionListItem({ session, active, onSelect, onDelete }: {
       }}
       onClick={onSelect}
     >
-      <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" style={{ background: active ? `${ACCENT}20` : "rgba(255,255,255,0.06)" }}>
+      <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"
+        style={{ background: active ? `${ACCENT}20` : "rgba(255,255,255,0.06)" }}>
         <MessageSquare className="w-3.5 h-3.5" style={{ color: active ? ACCENT : "rgba(255,255,255,0.35)" }} />
       </div>
       <div className="flex-1 min-w-0 pr-6">
@@ -87,15 +199,17 @@ function SessionListItem({ session, active, onSelect, onDelete }: {
   );
 }
 
+/* ─── Chat transcript ─────────────────────────────────────────── */
 function ChatTranscript({ session, onDelete }: { session: ChatSession; onDelete: () => void }) {
   const userMsgs = session.messages.filter(m => m.role === "user").length;
 
   return (
     <div className="flex flex-col h-full">
-      {/* Session header */}
-      <div className="flex items-center justify-between px-6 py-4 flex-shrink-0" style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
+      <div className="flex items-center justify-between px-6 py-4 flex-shrink-0"
+        style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-full flex items-center justify-center" style={{ background: `${ACCENT}20`, border: `1px solid ${ACCENT}30` }}>
+          <div className="w-9 h-9 rounded-full flex items-center justify-center"
+            style={{ background: `${ACCENT}20`, border: `1px solid ${ACCENT}30` }}>
             <MessageSquare className="w-4 h-4" style={{ color: ACCENT }} />
           </div>
           <div>
@@ -105,7 +219,9 @@ function ChatTranscript({ session, onDelete }: { session: ChatSession; onDelete:
                 <Clock className="w-3 h-3" />
                 {new Date(session.startedAt).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
               </span>
-              <span style={{ fontSize: 11, color: "rgba(255,255,255,0.35)" }}>{userMsgs} user message{userMsgs !== 1 ? "s" : ""}</span>
+              <span style={{ fontSize: 11, color: "rgba(255,255,255,0.35)" }}>
+                {userMsgs} user message{userMsgs !== 1 ? "s" : ""}
+              </span>
               {session.pageUrl && (
                 <span className="flex items-center gap-1" style={{ fontSize: 11, color: "rgba(255,255,255,0.35)", fontFamily: "'DM Mono', monospace" }}>
                   <Globe className="w-3 h-3" />
@@ -125,7 +241,6 @@ function ChatTranscript({ session, onDelete }: { session: ChatSession; onDelete:
         </button>
       </div>
 
-      {/* Messages */}
       <div className="flex-1 overflow-y-auto p-6 space-y-4">
         {session.messages.map((msg, i) => (
           <motion.div
@@ -135,7 +250,6 @@ function ChatTranscript({ session, onDelete }: { session: ChatSession; onDelete:
             transition={{ duration: 0.2, delay: i * 0.03 }}
             className={`flex gap-3 ${msg.role === "user" ? "flex-row-reverse" : "flex-row"}`}
           >
-            {/* Avatar */}
             <div
               className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"
               style={{ background: msg.role === "user" ? ACCENT : "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.1)" }}
@@ -145,8 +259,6 @@ function ChatTranscript({ session, onDelete }: { session: ChatSession; onDelete:
                 : <Bot className="w-3.5 h-3.5" style={{ color: "rgba(255,255,255,0.5)" }} />
               }
             </div>
-
-            {/* Bubble */}
             <div className="flex flex-col gap-1" style={{ maxWidth: "70%", alignItems: msg.role === "user" ? "flex-end" : "flex-start" }}>
               <div
                 className="px-4 py-2.5 rounded-2xl text-sm leading-relaxed"
@@ -170,20 +282,23 @@ function ChatTranscript({ session, onDelete }: { session: ChatSession; onDelete:
   );
 }
 
+/* ─── Empty state ─────────────────────────────────────────────── */
 function EmptyState() {
   return (
-    <div className="flex flex-col items-center justify-center h-full" style={{ color: "rgba(255,255,255,0.2)" }}>
-      <MessageSquare className="w-12 h-12 mb-4 opacity-30" />
+    <div className="flex flex-col items-center justify-center h-full">
+      <MessageSquare className="w-12 h-12 mb-4 opacity-20" style={{ color: "rgba(255,255,255,0.3)" }} />
       <p className="text-base font-medium" style={{ color: "rgba(255,255,255,0.3)" }}>Select a conversation</p>
       <p className="text-sm mt-1" style={{ color: "rgba(255,255,255,0.2)" }}>Click a session on the left to view the transcript</p>
     </div>
   );
 }
 
+/* ─── Main page ───────────────────────────────────────────────── */
 export default function ConversationsPage() {
   const [sessions, setSessions] = useState<ChatSession[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [search, setSearch] = useState("");
+  const [confirmId, setConfirmId] = useState<string | null>(null);
 
   const reload = useCallback(() => {
     chatStore.seedDemoSessions();
@@ -194,12 +309,18 @@ export default function ConversationsPage() {
 
   useEffect(() => { reload(); }, [reload]);
 
-  const deleteSession = (id: string) => {
-    chatStore.deleteSession(id);
-    const next = sessions.filter(s => s.id !== id);
+  const requestDelete = (id: string) => setConfirmId(id);
+
+  const confirmDelete = () => {
+    if (!confirmId) return;
+    chatStore.deleteSession(confirmId);
+    const next = sessions.filter(s => s.id !== confirmId);
     setSessions(next);
-    if (selectedId === id) setSelectedId(next[0]?.id ?? null);
+    if (selectedId === confirmId) setSelectedId(next[0]?.id ?? null);
+    setConfirmId(null);
   };
+
+  const cancelDelete = () => setConfirmId(null);
 
   const filtered = search.trim()
     ? sessions.filter(s =>
@@ -211,6 +332,8 @@ export default function ConversationsPage() {
   const grouped = groupByDate(filtered);
   const selected = sessions.find(s => s.id === selectedId) ?? null;
   const totalUserMsgs = sessions.reduce((sum, s) => sum + s.messages.filter(m => m.role === "user").length, 0);
+
+  const pendingSession = sessions.find(s => s.id === confirmId);
 
   return (
     <AdminLayout
@@ -229,13 +352,27 @@ export default function ConversationsPage() {
         </div>
       }
     >
+      {/* Confirmation dialog */}
+      <ConfirmDialog
+        open={!!confirmId}
+        title="Delete conversation?"
+        description={
+          pendingSession
+            ? `"${firstUserMessage(pendingSession).slice(0, 60)}${firstUserMessage(pendingSession).length > 60 ? "…" : ""}" — this cannot be undone.`
+            : "This conversation will be permanently deleted and cannot be recovered."
+        }
+        onConfirm={confirmDelete}
+        onCancel={cancelDelete}
+      />
+
       <div className="flex" style={{ height: "calc(100vh - 65px)" }}>
 
         {/* Session list */}
-        <div className="flex-shrink-0 flex flex-col" style={{ width: 300, background: "rgba(255,255,255,0.02)", borderRight: "1px solid rgba(255,255,255,0.07)" }}>
-          {/* Search */}
+        <div className="flex-shrink-0 flex flex-col"
+          style={{ width: 300, background: "rgba(255,255,255,0.02)", borderRight: "1px solid rgba(255,255,255,0.07)" }}>
           <div className="px-3 py-3 flex-shrink-0" style={{ borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
-            <div className="flex items-center gap-2 px-3 py-2 rounded-lg" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)" }}>
+            <div className="flex items-center gap-2 px-3 py-2 rounded-lg"
+              style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)" }}>
               <Search className="w-3.5 h-3.5 flex-shrink-0" style={{ color: "rgba(255,255,255,0.3)" }} />
               <input
                 type="text"
@@ -247,7 +384,6 @@ export default function ConversationsPage() {
             </div>
           </div>
 
-          {/* Session list */}
           <div className="flex-1 overflow-y-auto py-2 px-2">
             {filtered.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-16 px-4 text-center">
@@ -268,7 +404,7 @@ export default function ConversationsPage() {
                       session={session}
                       active={selectedId === session.id}
                       onSelect={() => setSelectedId(session.id)}
-                      onDelete={() => deleteSession(session.id)}
+                      onDelete={() => requestDelete(session.id)}
                     />
                   ))}
                 </div>
@@ -291,7 +427,7 @@ export default function ConversationsPage() {
               >
                 <ChatTranscript
                   session={selected}
-                  onDelete={() => deleteSession(selected.id)}
+                  onDelete={() => requestDelete(selected.id)}
                 />
               </motion.div>
             ) : (
