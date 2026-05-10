@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MessageCircle, X, Send, Bot, User } from "lucide-react";
 import { useStyle } from "@/context/StyleContext";
+import { chatStore, generateSessionId, type ChatSession } from "@/lib/chatStore";
 
 interface Message {
   role: "user" | "assistant";
@@ -15,22 +16,34 @@ const SUGGESTED = [
   "How do I get started?",
 ];
 
+const INITIAL_MSG: Message = {
+  role: "assistant",
+  content: "Hi! I'm BotJourney's AI assistant. I can answer questions about our Databricks-powered data intelligence platform. How can I help you?",
+};
+
 export function ChatWidget() {
   const { style } = useStyle();
   const isAurora = style === "aurora";
   const accentColor = isAurora ? "#a855f7" : "#E26B3D";
 
   const [open, setOpen] = useState(false);
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      role: "assistant",
-      content: "Hi! I'm BotJourney's AI assistant. I can answer questions about our Databricks-powered data intelligence platform. How can I help you?",
-    },
-  ]);
+  const [messages, setMessages] = useState<Message[]>([INITIAL_MSG]);
   const [input, setInput] = useState("");
   const [streaming, setStreaming] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  const sessionRef = useRef<ChatSession>({
+    id: generateSessionId(),
+    startedAt: new Date().toISOString(),
+    lastMessageAt: new Date().toISOString(),
+    pageUrl: window.location.pathname,
+    messages: [{ role: "assistant", content: INITIAL_MSG.content, timestamp: new Date().toISOString() }],
+  });
+
+  useEffect(() => {
+    chatStore.seedDemoSessions();
+  }, []);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -39,6 +52,17 @@ export function ChatWidget() {
   useEffect(() => {
     if (open) setTimeout(() => inputRef.current?.focus(), 300);
   }, [open]);
+
+  const persistSession = (msgs: Message[]) => {
+    const session = sessionRef.current;
+    session.messages = msgs.map(m => ({
+      role: m.role,
+      content: m.content,
+      timestamp: new Date().toISOString(),
+    }));
+    session.lastMessageAt = new Date().toISOString();
+    chatStore.saveSession(session);
+  };
 
   const sendMessage = async (text: string) => {
     if (!text.trim() || streaming) return;
@@ -71,8 +95,8 @@ export function ChatWidget() {
       while (reader) {
         const { done, value } = await reader.read();
         if (done) break;
-        const text = decoder.decode(value);
-        const lines = text.split("\n");
+        const chunk = decoder.decode(value);
+        const lines = chunk.split("\n");
         for (const line of lines) {
           if (line.startsWith("data: ")) {
             try {
@@ -89,15 +113,16 @@ export function ChatWidget() {
           }
         }
       }
+
+      const finalMsgs = [...newMessages, { role: "assistant" as const, content: full }];
+      persistSession(finalMsgs);
     } catch {
-      setMessages((prev) => {
-        const updated = [...prev];
-        updated[updated.length - 1] = {
-          role: "assistant",
-          content: "Sorry, I'm having trouble connecting right now. Please try again or contact us at hello@botjourney.ai.",
-        };
-        return updated;
-      });
+      const errMsgs: Message[] = [...newMessages, {
+        role: "assistant",
+        content: "Sorry, I'm having trouble connecting right now. Please try again or contact us at hello@botjourney.ai.",
+      }];
+      setMessages(errMsgs);
+      persistSession(errMsgs);
     } finally {
       setStreaming(false);
     }
@@ -122,8 +147,7 @@ export function ChatWidget() {
             className="w-[340px] sm:w-[380px] rounded-2xl overflow-hidden shadow-2xl border border-border bg-background flex flex-col"
             style={{ height: "500px" }}
           >
-            <div className="px-4 py-3.5 flex items-center gap-3 flex-shrink-0"
-              style={{ background: accentColor }}>
+            <div className="px-4 py-3.5 flex items-center gap-3 flex-shrink-0" style={{ background: accentColor }}>
               <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
                 <Bot className="w-4 h-4 text-white" />
               </div>
@@ -142,19 +166,16 @@ export function ChatWidget() {
             <div className="flex-1 overflow-y-auto p-4 space-y-3">
               {messages.map((msg, i) => (
                 <div key={i} className={`flex gap-2 ${msg.role === "user" ? "flex-row-reverse" : "flex-row"}`}>
-                  <div className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 ${
-                    msg.role === "user" ? "text-white" : "bg-muted"
-                  }`} style={msg.role === "user" ? { background: accentColor } : {}}>
-                    {msg.role === "user"
-                      ? <User className="w-3.5 h-3.5" />
-                      : <Bot className="w-3.5 h-3.5 text-muted-foreground" />
-                    }
+                  <div
+                    className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 ${msg.role === "user" ? "text-white" : "bg-muted"}`}
+                    style={msg.role === "user" ? { background: accentColor } : {}}
+                  >
+                    {msg.role === "user" ? <User className="w-3.5 h-3.5" /> : <Bot className="w-3.5 h-3.5 text-muted-foreground" />}
                   </div>
-                  <div className={`max-w-[78%] px-3.5 py-2.5 rounded-2xl text-sm leading-relaxed ${
-                    msg.role === "user"
-                      ? "text-white rounded-tr-sm"
-                      : "bg-muted text-foreground rounded-tl-sm"
-                  }`} style={msg.role === "user" ? { background: accentColor } : {}}>
+                  <div
+                    className={`max-w-[78%] px-3.5 py-2.5 rounded-2xl text-sm leading-relaxed ${msg.role === "user" ? "text-white rounded-tr-sm" : "bg-muted text-foreground rounded-tl-sm"}`}
+                    style={msg.role === "user" ? { background: accentColor } : {}}
+                  >
                     {msg.content || (
                       <span className="flex gap-1 items-center py-0.5">
                         <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground/50 animate-bounce" style={{ animationDelay: "0ms" }} />
@@ -180,7 +201,6 @@ export function ChatWidget() {
                   ))}
                 </div>
               )}
-
               <div ref={bottomRef} />
             </div>
 
@@ -228,9 +248,7 @@ export function ChatWidget() {
             </motion.div>
           )}
         </AnimatePresence>
-        {!open && (
-          <span className="absolute -top-1 -end-1 w-4 h-4 rounded-full bg-green-400 border-2 border-background" />
-        )}
+        {!open && <span className="absolute -top-1 -end-1 w-4 h-4 rounded-full bg-green-400 border-2 border-background" />}
       </motion.button>
     </div>
   );

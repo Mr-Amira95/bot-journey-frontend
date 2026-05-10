@@ -2,9 +2,9 @@ import { useState } from "react";
 import { useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  LayoutDashboard, Home, Zap, Building2, Briefcase, Star, HelpCircle,
+  LayoutDashboard, Home, Zap, Building2, Star, HelpCircle,
   Megaphone, BookOpen, FolderKanban, Settings, LogOut, ChevronDown,
-  ChevronRight, Menu, X,
+  ChevronRight, Menu, X, MessageSquare,
 } from "lucide-react";
 import { adminSession } from "@/lib/adminApi";
 
@@ -36,6 +36,7 @@ const NAV: NavItem[] = [
   { label: "Blog Posts", icon: BookOpen, path: "/admin/cms/blog" },
   { label: "FAQ", icon: HelpCircle, path: "/admin/cms/faq" },
   { label: "Projects", icon: FolderKanban, path: "/admin/cms/projects" },
+  { label: "Conversations", icon: MessageSquare, path: "/admin/conversations" },
   { label: "Settings", icon: Settings, path: "/admin/cms/settings" },
 ];
 

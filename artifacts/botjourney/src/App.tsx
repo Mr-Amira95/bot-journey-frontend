@@ -21,6 +21,7 @@ import CTAEditor from "@/pages/admin/cms/CTAEditor";
 import BlogEditor from "@/pages/admin/cms/BlogEditor";
 import ProjectsEditor from "@/pages/admin/cms/ProjectsEditor";
 import SettingsEditor from "@/pages/admin/cms/SettingsEditor";
+import ConversationsPage from "@/pages/admin/cms/ConversationsPage";
 import WhyDatabricksPartnerPost from "@/pages/blog/WhyDatabricksPartner";
 import DatabricksVsWarehousesPost from "@/pages/blog/DatabricksVsWarehouses";
 import ScalableDataPipelinesPost from "@/pages/blog/ScalableDataPipelines";
@@ -47,6 +48,7 @@ function PublicRoutes() {
         <Route path="/blog/scalable-data-pipelines-databricks" component={ScalableDataPipelinesPost} />
         <Route component={NotFound} />
       </Switch>
+      <ChatWidget />
     </Layout>
   );
 }
@@ -67,6 +69,7 @@ function AdminRoutes() {
       <Route path="/admin/cms/blog" component={BlogEditor} />
       <Route path="/admin/cms/projects" component={ProjectsEditor} />
       <Route path="/admin/cms/settings" component={SettingsEditor} />
+      <Route path="/admin/conversations" component={ConversationsPage} />
     </Switch>
   );
 }
@@ -86,7 +89,6 @@ function App() {
             <TooltipProvider>
               <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
                 <Router />
-                <ChatWidget />
               </WouterRouter>
               <Toaster />
             </TooltipProvider>
