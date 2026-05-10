@@ -11,6 +11,16 @@ import ContactPage from "@/pages/Contact";
 import FAQPage from "@/pages/FAQ";
 import AdminLogin from "@/pages/admin/Login";
 import AdminDashboard from "@/pages/admin/Dashboard";
+import HeroEditor from "@/pages/admin/cms/HeroEditor";
+import HowItWorksEditor from "@/pages/admin/cms/HowItWorksEditor";
+import AgenticAIEditor from "@/pages/admin/cms/AgenticAIEditor";
+import IndustriesEditor from "@/pages/admin/cms/IndustriesEditor";
+import WhyUsEditor from "@/pages/admin/cms/WhyUsEditor";
+import FAQEditor from "@/pages/admin/cms/FAQEditor";
+import CTAEditor from "@/pages/admin/cms/CTAEditor";
+import BlogEditor from "@/pages/admin/cms/BlogEditor";
+import ProjectsEditor from "@/pages/admin/cms/ProjectsEditor";
+import SettingsEditor from "@/pages/admin/cms/SettingsEditor";
 import WhyDatabricksPartnerPost from "@/pages/blog/WhyDatabricksPartner";
 import DatabricksVsWarehousesPost from "@/pages/blog/DatabricksVsWarehouses";
 import ScalableDataPipelinesPost from "@/pages/blog/ScalableDataPipelines";
@@ -47,6 +57,16 @@ function AdminRoutes() {
       <Route path="/admin" component={AdminLogin} />
       <Route path="/admin/login" component={AdminLogin} />
       <Route path="/admin/dashboard" component={AdminDashboard} />
+      <Route path="/admin/cms/hero" component={HeroEditor} />
+      <Route path="/admin/cms/how-it-works" component={HowItWorksEditor} />
+      <Route path="/admin/cms/agentic-ai" component={AgenticAIEditor} />
+      <Route path="/admin/cms/industries" component={IndustriesEditor} />
+      <Route path="/admin/cms/why-us" component={WhyUsEditor} />
+      <Route path="/admin/cms/faq" component={FAQEditor} />
+      <Route path="/admin/cms/cta" component={CTAEditor} />
+      <Route path="/admin/cms/blog" component={BlogEditor} />
+      <Route path="/admin/cms/projects" component={ProjectsEditor} />
+      <Route path="/admin/cms/settings" component={SettingsEditor} />
     </Switch>
   );
 }
