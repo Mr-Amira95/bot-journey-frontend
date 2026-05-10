@@ -30,11 +30,11 @@ const NAV: NavItem[] = [
       { label: "Agentic AI", icon: ChevronRight, path: "/admin/cms/agentic-ai" },
       { label: "Industries", icon: Building2, path: "/admin/cms/industries" },
       { label: "Why BotJourney", icon: Star, path: "/admin/cms/why-us" },
-      { label: "FAQ Section", icon: HelpCircle, path: "/admin/cms/faq" },
       { label: "CTA Section", icon: Megaphone, path: "/admin/cms/cta" },
     ],
   },
   { label: "Blog Posts", icon: BookOpen, path: "/admin/cms/blog" },
+  { label: "FAQ", icon: HelpCircle, path: "/admin/cms/faq" },
   { label: "Projects", icon: FolderKanban, path: "/admin/cms/projects" },
   { label: "Settings", icon: Settings, path: "/admin/cms/settings" },
 ];
