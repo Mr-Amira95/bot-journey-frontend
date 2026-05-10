@@ -44,7 +44,7 @@ router.post("/admin/login", async (req, res) => {
   try {
     const { status, data } = await proxyRequest(
       "POST",
-      `${EXTERNAL_BASE}/api/admin/login`,
+      `${EXTERNAL_BASE}/admin/login`,
       req.body,
     );
     res.status(status).json(data);
