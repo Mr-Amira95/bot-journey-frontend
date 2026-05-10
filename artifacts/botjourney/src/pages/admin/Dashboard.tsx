@@ -33,7 +33,8 @@ export default function AdminDashboard() {
 
   const blogCount = contentStore.get("blog").posts.length;
   const projectCount = contentStore.get("projects").items.length;
-  const faqCount = contentStore.get("faq").items.length;
+  const faqData = contentStore.get("faq");
+  const faqCount = faqData.categories.reduce((sum, c) => sum + c.items.length, 0);
 
   if (!admin) return null;
 
