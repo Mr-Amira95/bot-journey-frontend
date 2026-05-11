@@ -342,11 +342,6 @@ export function HeroSection({ onContact }: { onContact: () => void }) {
                 <svg className="w-3.5 h-3.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
                 Official Databricks Partner
               </div>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium border"
-                style={{ background: "hsl(var(--primary) / 0.08)", borderColor: "hsl(var(--primary) / 0.2)", color: "hsl(var(--primary))" }}>
-                <span>🇸🇦</span>
-                Trusted in Saudi Arabia
-              </div>
             </motion.div>
 
             {/* Headline */}

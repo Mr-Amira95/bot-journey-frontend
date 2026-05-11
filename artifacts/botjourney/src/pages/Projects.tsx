@@ -41,56 +41,64 @@ function ProjectCard({ project, index }: { project: ProjectItem; index: number }
       initial={{ opacity: 0, y: 40 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.7, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
-      className="group rounded-2xl border border-border bg-card p-8 hover:shadow-xl transition-all duration-300"
-      style={{ borderColor: `${project.color}20` }}
       data-testid={`project-card-${project.id}`}
     >
-      <div className="flex items-start justify-between gap-4 mb-6">
-        <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0"
-            style={{ background: `${project.color}18`, border: `1px solid ${project.color}30` }}>
-            <Icon className="w-6 h-6" style={{ color: project.color }} />
-          </div>
-          <div>
-            <div className="text-xs font-semibold uppercase tracking-wider mb-0.5" style={{ color: project.color }}>
-              {project.industry}
+      <Link href={`/projects/${project.id}`} style={{ textDecoration: "none", display: "block" }}>
+        <div
+          className="group rounded-2xl border border-border bg-card p-8 hover:shadow-xl transition-all duration-300 hover:scale-[1.01] cursor-pointer"
+          style={{ borderColor: `${project.color}20` }}
+        >
+          <div className="flex items-start justify-between gap-4 mb-6">
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0"
+                style={{ background: `${project.color}18`, border: `1px solid ${project.color}30` }}>
+                <Icon className="w-6 h-6" style={{ color: project.color }} />
+              </div>
+              <div>
+                <div className="text-xs font-semibold uppercase tracking-wider mb-0.5" style={{ color: project.color }}>
+                  {project.industry}
+                </div>
+                <div className="text-xs text-muted-foreground flex items-center gap-1">
+                  🇸🇦 {project.location}
+                </div>
+              </div>
             </div>
-            <div className="text-xs text-muted-foreground flex items-center gap-1">
-              🇸🇦 {project.location}
+            <div className="text-end flex-shrink-0">
+              <div className="text-2xl font-black" style={{ color: project.color, fontFamily: "'Spectral', serif" }}>
+                {project.outcome.value}
+              </div>
+              <div className="text-xs text-muted-foreground">{project.outcome.label}</div>
             </div>
           </div>
-        </div>
-        <div className="text-end flex-shrink-0">
-          <div className="text-2xl font-black" style={{ color: project.color, fontFamily: "'Spectral', serif" }}>
-            {project.outcome.value}
+
+          <h3 className="text-xl font-bold text-foreground mb-3" style={{ fontFamily: "'Spectral', serif" }}>
+            {project.title}
+          </h3>
+          <p className="text-muted-foreground text-sm leading-relaxed mb-6">{project.desc}</p>
+
+          <div className="space-y-2">
+            {project.features.map((f) => (
+              <div key={f} className="flex items-center gap-2 text-sm text-muted-foreground">
+                <div className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: project.color }} />
+                {f}
+              </div>
+            ))}
           </div>
-          <div className="text-xs text-muted-foreground">{project.outcome.label}</div>
-        </div>
-      </div>
 
-      <h3 className="text-xl font-bold text-foreground mb-3" style={{ fontFamily: "'Spectral', serif" }}>
-        {project.title}
-      </h3>
-      <p className="text-muted-foreground text-sm leading-relaxed mb-6">{project.desc}</p>
-
-      <div className="space-y-2">
-        {project.features.map((f) => (
-          <div key={f} className="flex items-center gap-2 text-sm text-muted-foreground">
-            <div className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: project.color }} />
-            {f}
+          <div className="mt-6 pt-6 border-t border-border flex items-center justify-between">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border"
+              style={{ background: "rgba(255,54,33,0.06)", borderColor: "rgba(255,54,33,0.2)", color: "#FF3621" }}>
+              <svg className="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+              </svg>
+              Powered by Databricks
+            </div>
+            <span className="text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-200" style={{ color: project.color }}>
+              View details →
+            </span>
           </div>
-        ))}
-      </div>
-
-      <div className="mt-6 pt-6 border-t border-border">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border"
-          style={{ background: "rgba(255,54,33,0.06)", borderColor: "rgba(255,54,33,0.2)", color: "#FF3621" }}>
-          <svg className="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-          </svg>
-          Powered by Databricks
         </div>
-      </div>
+      </Link>
     </motion.div>
   );
 }
@@ -105,7 +113,7 @@ export default function ProjectsPage() {
   const heroRef = useRef<HTMLDivElement>(null);
   const heroInView = useInView(heroRef, { once: true });
 
-  const translatedItems = t("projects.items") as Array<{
+  const translatedItems = t("projects.items") as unknown as Array<{
     industry: string; location: string; title: string; desc: string;
     outcome: string; features: string[];
   }>;

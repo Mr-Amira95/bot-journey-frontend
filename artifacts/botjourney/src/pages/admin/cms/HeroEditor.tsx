@@ -37,21 +37,14 @@ export default function HeroEditor() {
         <div className="flex-1 p-6 max-w-3xl mx-auto w-full space-y-2">
           <SectionBox title="Badge & Headline" description="The top badge and main headline displayed in the hero.">
             <TextField label="Badge Text" value={data.badge} onChange={v => update({ badge: v })} placeholder="Certified Databricks Partner — MENA" />
-            <FieldRow>
-              <TextField label="Headline (line 1)" value={data.headline} onChange={v => update({ headline: v })} placeholder="Turn Your Data into" />
-              <TextField label="Headline Accent (line 2)" value={data.headlineAccent} onChange={v => update({ headlineAccent: v })} placeholder="Decisions" hint="Displayed in the brand accent colour" />
-            </FieldRow>
+            <TextareaField label="Headline" value={data.headline} onChange={v => update({ headline: v })} rows={2} placeholder="Turn Your Data into Decisions" hint="The main heading displayed prominently in the hero section" />
             <TextareaField label="Subtitle" value={data.subtitle} onChange={v => update({ subtitle: v })} rows={3} placeholder="BotJourney builds enterprise-grade AI dashboards…" />
           </SectionBox>
 
-          <SectionBox title="Call-to-Action Buttons" description="Primary and secondary CTA buttons.">
+          <SectionBox title="Call-to-Action Button" description="Primary CTA button shown in the hero.">
             <FieldRow>
-              <TextField label="Primary Button Label" value={data.cta1Label} onChange={v => update({ cta1Label: v })} placeholder="Book a Free Demo" />
-              <TextField label="Primary Button URL" value={data.cta1Url} onChange={v => update({ cta1Url: v })} placeholder="#contact" />
-            </FieldRow>
-            <FieldRow>
-              <TextField label="Secondary Button Label" value={data.cta2Label} onChange={v => update({ cta2Label: v })} placeholder="View Our Work" />
-              <TextField label="Secondary Button URL" value={data.cta2Url} onChange={v => update({ cta2Url: v })} placeholder="/projects" />
+              <TextField label="Button Label" value={data.cta1Label} onChange={v => update({ cta1Label: v })} placeholder="Book a Free Demo" />
+              <TextField label="Button URL" value={data.cta1Url} onChange={v => update({ cta1Url: v })} placeholder="#contact" />
             </FieldRow>
           </SectionBox>
 

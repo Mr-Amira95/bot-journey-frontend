@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { ChevronDown, ChevronUp, Trash2, Plus, GripVertical } from "lucide-react";
 
 const INPUT_STYLE: React.CSSProperties = {
@@ -196,6 +196,7 @@ export function ArrayEditor<T extends { id: string }>({
   onAdd,
   onRemove,
   onUpdate,
+  onReorder,
   renderItem,
   addLabel = "Add Item",
 }: {
@@ -204,27 +205,97 @@ export function ArrayEditor<T extends { id: string }>({
   onAdd: () => void;
   onRemove: (id: string) => void;
   onUpdate: (id: string, updated: T) => void;
+  onReorder?: (newItems: T[]) => void;
   renderItem: (item: T, update: (updated: T) => void) => React.ReactNode;
   addLabel?: string;
 }) {
   const [expanded, setExpanded] = useState<string | null>(items[0]?.id ?? null);
+  const [draggingId, setDraggingId] = useState<string | null>(null);
+  const [dragOverId, setDragOverId] = useState<string | null>(null);
+  const dragIdRef = useRef<string | null>(null);
+
+  const handleDragStart = (e: React.DragEvent, id: string) => {
+    dragIdRef.current = id;
+    setDraggingId(id);
+    e.dataTransfer.effectAllowed = "move";
+  };
+
+  const handleDragEnter = (id: string) => {
+    if (dragIdRef.current && dragIdRef.current !== id) {
+      setDragOverId(id);
+    }
+  };
+
+  const handleDragOver = (e: React.DragEvent) => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "move";
+  };
+
+  const handleDrop = (e: React.DragEvent, targetId: string) => {
+    e.preventDefault();
+    const sourceId = dragIdRef.current;
+    if (!sourceId || sourceId === targetId || !onReorder) {
+      setDraggingId(null);
+      setDragOverId(null);
+      return;
+    }
+    const newItems = [...items];
+    const fromIdx = newItems.findIndex(x => x.id === sourceId);
+    const toIdx = newItems.findIndex(x => x.id === targetId);
+    const [moved] = newItems.splice(fromIdx, 1);
+    newItems.splice(toIdx, 0, moved);
+    onReorder(newItems);
+    setDraggingId(null);
+    setDragOverId(null);
+    dragIdRef.current = null;
+  };
+
+  const handleDragEnd = () => {
+    setDraggingId(null);
+    setDragOverId(null);
+    dragIdRef.current = null;
+  };
 
   return (
     <div className="space-y-2">
       {label && <label style={{ color: "rgba(255,255,255,0.5)", fontSize: 12, fontWeight: 600, letterSpacing: "0.04em", textTransform: "uppercase", display: "block", marginBottom: 8 }}>{label}</label>}
       {items.map((item, idx) => {
         const isOpen = expanded === item.id;
+        const isDragging = draggingId === item.id;
+        const isDragOver = dragOverId === item.id;
         return (
-          <div key={item.id} style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 12, overflow: "hidden" }}>
+          <div
+            key={item.id}
+            onDragEnter={() => handleDragEnter(item.id)}
+            onDragOver={handleDragOver}
+            onDrop={e => handleDrop(e, item.id)}
+            style={{
+              background: "rgba(255,255,255,0.04)",
+              border: `1px solid ${isDragOver ? "rgba(226,107,61,0.5)" : "rgba(255,255,255,0.1)"}`,
+              borderRadius: 12,
+              overflow: "hidden",
+              opacity: isDragging ? 0.4 : 1,
+              transition: "border-color 0.15s, opacity 0.15s",
+            }}
+          >
             <div
               className="flex items-center gap-3 p-3 cursor-pointer select-none"
               style={{ borderBottom: isOpen ? "1px solid rgba(255,255,255,0.08)" : "none" }}
               onClick={() => setExpanded(isOpen ? null : item.id)}
             >
-              <GripVertical className="w-4 h-4 flex-shrink-0" style={{ color: "rgba(255,255,255,0.2)" }} />
+              <div
+                draggable={!!onReorder}
+                onDragStart={e => { e.stopPropagation(); handleDragStart(e, item.id); }}
+                onDragEnd={handleDragEnd}
+                onClick={e => e.stopPropagation()}
+                style={{ cursor: onReorder ? "grab" : "default", lineHeight: 0, flexShrink: 0 }}
+                title={onReorder ? "Drag to reorder" : undefined}
+              >
+                <GripVertical className="w-4 h-4" style={{ color: onReorder ? "rgba(255,255,255,0.35)" : "rgba(255,255,255,0.15)" }} />
+              </div>
               <span style={{ color: "rgba(255,255,255,0.4)", fontSize: 11, fontWeight: 700, fontFamily: "'DM Mono', monospace" }}>#{idx + 1}</span>
               <span style={{ color: "rgba(255,255,255,0.7)", fontSize: 13, flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                {(item as Record<string, unknown>).title as string || (item as Record<string, unknown>).name as string || (item as Record<string, unknown>).question as string || `Item ${idx + 1}`}
+                {(item as Record<string, unknown>).title as string || (item as Record<string, unknown>).name as string || (item as Record<string, unknown>).question as string || (item as Record<string, unknown>).label as string || `Item ${idx + 1}`}
               </span>
               <button
                 type="button"

@@ -7,6 +7,7 @@ import Home from "@/pages/Home";
 import DatabricksPage from "@/pages/Databricks";
 import BlogPage from "@/pages/Blog";
 import ProjectsPage from "@/pages/Projects";
+import ProjectDetailPage from "@/pages/ProjectDetail";
 import ContactPage from "@/pages/Contact";
 import FAQPage from "@/pages/FAQ";
 import AdminLogin from "@/pages/admin/Login";
@@ -38,6 +39,7 @@ function PublicRoutes() {
     <Layout>
       <Switch>
         <Route path="/" component={Home} />
+        <Route path="/projects/:id" component={ProjectDetailPage} />
         <Route path="/projects" component={ProjectsPage} />
         <Route path="/contact" component={ContactPage} />
         <Route path="/faq" component={FAQPage} />

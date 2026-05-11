@@ -22,7 +22,7 @@ export default function ProjectsEditor() {
     items: [...data.items, {
       id: generateId(), industry: "Government & Public Sector", location: "Riyadh, Saudi Arabia",
       title: "New Project", description: "", outcomeValue: "", outcomeLabel: "",
-      features: [], color: "#E26B3D", published: false,
+      features: [], color: "#E26B3D", published: false, mediaUrl: "",
     }],
   });
   const removeProject = (id: string) => update({ items: data.items.filter(p => p.id !== id) });
@@ -43,7 +43,7 @@ export default function ProjectsEditor() {
             <TextareaField label="Page Subtitle" value={data.subtitle} onChange={v => update({ subtitle: v })} rows={2} />
           </SectionBox>
 
-          <SectionBox title="Case Studies" description="Each client case study shown on the projects page.">
+          <SectionBox title="Case Studies" description="Each client case study. Cards link to their own detail page at /projects/:id">
             <ArrayEditor
               items={data.items}
               onAdd={addProject}
@@ -63,6 +63,7 @@ export default function ProjectsEditor() {
                     <TextField label="Outcome Value" value={proj.outcomeValue} onChange={v => upd({ ...proj, outcomeValue: v })} placeholder="63%" />
                     <TextField label="Outcome Label" value={proj.outcomeLabel} onChange={v => upd({ ...proj, outcomeLabel: v })} placeholder="Faster reporting cycles" />
                   </FieldRow>
+                  <TextField label="Media URL" value={proj.mediaUrl ?? ""} onChange={v => upd({ ...proj, mediaUrl: v })} placeholder="https://example.com/image.png" hint="Optional image or screenshot URL shown on the project detail page" />
                   <TagsField label="Key Features" value={proj.features} onChange={v => upd({ ...proj, features: v })} hint="Press Enter to add a feature" />
                   <ColorField label="Accent Colour" value={proj.color} onChange={v => upd({ ...proj, color: v })} />
                 </>

@@ -22,10 +22,14 @@ export default function CTAEditor() {
             <TextareaField label="Subtitle" value={data.subtitle} onChange={v => update({ subtitle: v })} rows={2} />
           </SectionBox>
 
-          <SectionBox title="Buttons">
+          <SectionBox title="Buttons" description="Primary and secondary call-to-action buttons.">
             <FieldRow>
-              <TextField label="Primary Button" value={data.button1Label} onChange={v => update({ button1Label: v })} placeholder="Book a Free Demo" />
-              <TextField label="Secondary Button" value={data.button2Label} onChange={v => update({ button2Label: v })} placeholder="View Case Studies" />
+              <TextField label="Primary Button Label" value={data.button1Label} onChange={v => update({ button1Label: v })} placeholder="Book a Free Demo" />
+              <TextField label="Primary Button URL" value={data.button1Url} onChange={v => update({ button1Url: v })} placeholder="#contact" />
+            </FieldRow>
+            <FieldRow>
+              <TextField label="Secondary Button Label" value={data.button2Label} onChange={v => update({ button2Label: v })} placeholder="View Case Studies" />
+              <TextField label="Secondary Button URL" value={data.button2Url} onChange={v => update({ button2Url: v })} placeholder="/projects" />
             </FieldRow>
           </SectionBox>
         </div>

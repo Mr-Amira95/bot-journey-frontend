@@ -12,9 +12,10 @@ export default function HowItWorksEditor() {
   const handleSave = () => { contentStore.save("howItWorks", data); setDirty(false); setSaved(true); setTimeout(() => setSaved(false), 2500); };
   const handleReset = () => { setData(contentStore.reset("howItWorks")); setDirty(false); setSaved(false); };
 
-  const addStep = () => update({ steps: [...data.steps, { id: generateId(), num: String(data.steps.length + 1).padStart(2, "0"), title: "New Step", description: "" }] });
+  const addStep = () => update({ steps: [...data.steps, { id: generateId(), icon: "✨", title: "New Step", description: "" }] });
   const removeStep = (id: string) => update({ steps: data.steps.filter(s => s.id !== id) });
   const updateStep = (id: string, s: Step) => update({ steps: data.steps.map(x => x.id === id ? s : x) });
+  const reorderSteps = (newSteps: Step[]) => update({ steps: newSteps });
 
   return (
     <AdminLayout title="How It Works" actions={<span style={{ fontSize: 12, color: "rgba(255,255,255,0.3)" }}>Homepage → How It Works</span>}>
@@ -25,18 +26,21 @@ export default function HowItWorksEditor() {
             <TextField label="Section Title" value={data.title} onChange={v => update({ title: v })} />
           </SectionBox>
 
-          <SectionBox title="Process Steps" description="Each step in the 4-step pipeline shown on the homepage.">
+          <SectionBox title="Process Steps" description="Drag the grip handle to reorder steps. Each step shows as a numbered tile on the homepage.">
             <ArrayEditor
               items={data.steps}
               onAdd={addStep}
               onRemove={removeStep}
               onUpdate={updateStep}
+              onReorder={reorderSteps}
               addLabel="Add Step"
               renderItem={(step, upd) => (
                 <>
-                  <div className="grid grid-cols-2 gap-3">
-                    <TextField label="Step Number" value={step.num} onChange={v => upd({ ...step, num: v })} placeholder="01" />
-                    <TextField label="Step Title" value={step.title} onChange={v => upd({ ...step, title: v })} placeholder="Connect" />
+                  <div className="grid grid-cols-3 gap-3">
+                    <TextField label="Icon (emoji)" value={step.icon ?? ""} onChange={v => upd({ ...step, icon: v })} placeholder="🔗" hint="Use an emoji or symbol" />
+                    <div className="col-span-2">
+                      <TextField label="Step Title" value={step.title} onChange={v => upd({ ...step, title: v })} placeholder="Connect" />
+                    </div>
                   </div>
                   <TextareaField label="Description" value={step.description} onChange={v => upd({ ...step, description: v })} rows={2} />
                 </>
