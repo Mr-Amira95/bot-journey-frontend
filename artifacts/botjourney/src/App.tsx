@@ -31,6 +31,7 @@ import { LanguageProvider } from "@/context/LanguageContext";
 import { StyleProvider } from "@/context/StyleContext";
 import { ChatWidget } from "@/components/ChatWidget";
 import { Layout } from "@/components/Layout";
+import { ScrollToTop } from "@/components/ScrollToTop";
 
 const queryClient = new QueryClient();
 
@@ -79,7 +80,12 @@ function AdminRoutes() {
 function Router() {
   const [location] = useLocation();
   const isAdmin = location.startsWith("/admin");
-  return isAdmin ? <AdminRoutes /> : <PublicRoutes />;
+  return (
+    <>
+      <ScrollToTop />
+      {isAdmin ? <AdminRoutes /> : <PublicRoutes />}
+    </>
+  );
 }
 
 function App() {
